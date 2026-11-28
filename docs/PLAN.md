@@ -93,3 +93,7 @@ Alle regler håndhæves i databasen med rækkesikkerhed (RLS), ikke kun på side
 - `test` indeholder den udskudte kontosletning. Datakorrekturer, brand og katalogforbedringer kan gennemgås på egne grene. En samlet release fra `test` afventer en afklaring af den udskudte ændring.
 - [Mail-login #6](https://github.com/GSGrimoire/conferencehub/pull/6), [katalog #7](https://github.com/GSGrimoire/conferencehub/pull/7) og [adgangsrettelser #8](https://github.com/GSGrimoire/conferencehub/pull/8) stod til uafhængig gennemgang 27. november. Kalenderfeed og redaktørens godkendelseskø mangler.
 - `sync.yml` kan starte på dataændringer på `main`. Følg Hub-reglerne om lokale kontroller og GitHub Actions, og verificér databasen særskilt, når katalogdata skal synkroniseres.
+
+## Godkendelseskø: afgrænset kladde 28. november
+
+- Offline forslagstriage er implementeret på `chatgpt/suggestion-triage-20261128`: dubletindikatorer, adresseflag og krav om manuel gennemgang. Se [triagekontrakt og resterende sikkerhedskrav](SUGGESTION_TRIAGE.md). 20 syntetiske tests bestået; ingen live brugerdata eller udgivelse. Fuld uafhængig gennemgang og live kø mangler. Ingen aktivering før sikkerhedsgennemgang.
