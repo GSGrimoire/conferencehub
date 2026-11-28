@@ -18,6 +18,7 @@
 
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { createHash } from "node:crypto";
+import { browserEnabled, fetchBrowser } from "./browser-fetch.mjs";
 
 const ROOT = process.env.CH_ROOT || ".";
 export const UA = "ConferenceHubBot/0.1 (+https://github.com/GSGrimoire/conferencehub)";
@@ -141,7 +142,7 @@ async function main() {
     const ed = t.edition_id ? editions[t.edition_id] : null;
     const st = state[t.url] || {};
     if (!isDue(t, ed, st, rotation)) { skipped++; continue; }
-    if (t.mode === "browser") { skipped++; continue; } // browserhentning kommer i næste trin
+    if (t.mode === "browser" && !browserEnabled()) { skipped++; continue; }
     if (!(await allowed(t.url))) {
       // Meldes kun første gang; siden må derefter tjekkes manuelt af Claude-redaktøren.
       if (!st.blocked) queue.push({ type: "blocked_by_robots", url: t.url, edition_id: t.edition_id ?? null, series_id: t.series_id ?? null, detected: now });
@@ -150,22 +151,33 @@ async function main() {
     }
     checked++;
     try {
-      const r = await fetch(t.url, { headers: { "user-agent": UA, "accept-language": "en,da;q=0.8" }, redirect: "follow", signal: AbortSignal.timeout(TIMEOUT_MS) });
-      if (!r.ok) throw new Error(`HTTP ${r.status}`);
-      const isPdf = t.mode === "pdf" || (r.headers.get("content-type") || "").includes("pdf");
-      const body = isPdf ? Buffer.from(await r.arrayBuffer()) : await r.text();
+      const mode = t.mode === "browser" ? "browser" : "static";
+      let finalUrl, isPdf = false, body;
+      if (mode === "browser") {
+        const rendered = await fetchBrowser(t.url);
+        finalUrl = rendered.url;
+        body = rendered.html;
+      } else {
+        const r = await fetch(t.url, { headers: { "user-agent": UA, "accept-language": "en,da;q=0.8" }, redirect: "follow", signal: AbortSignal.timeout(TIMEOUT_MS) });
+        if (!r.ok) throw new Error(`HTTP ${r.status}`);
+        finalUrl = r.url;
+        isPdf = t.mode === "pdf" || (r.headers.get("content-type") || "").includes("pdf");
+        body = isPdf ? Buffer.from(await r.arrayBuffer()) : await r.text();
+      }
+      // En ny hentemetode skal etablere sin egen basislinje, ikke en falsk ændring.
+      const comparable = st.hash && st.nv === NORM_VERSION && (st.mode || "static") === mode;
       const text = isPdf ? "" : normalize(body);
       const hash = sha(isPdf ? body : text);
       const file = `${ROOT}/state/pages/${urlId(t.url)}.txt`;
       if (!isPdf && text.length < 200) throw new Error("næsten tom side (kræver måske browserhentning)");
-      if (st.hash && st.hash !== hash && st.nv === NORM_VERSION) {
+      if (comparable && st.hash !== hash) {
         changed++;
         const prev = !isPdf && existsSync(file) ? readFileSync(file, "utf8") : "";
-        queue.push({ type: "changed", url: t.url, final_url: r.url, kind: t.kind, edition_id: t.edition_id ?? null,
+        queue.push({ type: "changed", url: t.url, final_url: finalUrl, kind: t.kind, edition_id: t.edition_id ?? null,
           series_id: t.series_id ?? null, detected: now, pdf: isPdf, ...(isPdf ? {} : lineDiff(prev, text)) });
       }
       if (!isPdf) writeFileSync(file, text + "\n");
-      state[t.url] = { hash, nv: NORM_VERSION, checked: now, changed: st.hash !== hash && st.nv === NORM_VERSION ? now : st.changed, fails: 0 };
+      state[t.url] = { hash, nv: NORM_VERSION, mode, checked: now, changed: comparable && st.hash !== hash ? now : st.changed, fails: 0 };
     } catch (err) {
       failed++;
       const fails = (st.fails || 0) + 1;
