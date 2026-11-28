@@ -1,6 +1,6 @@
 # ConferenceHub: plan, beslutninger og status
 
-Opdateret 23. november 2026.
+Opdateret 28. november 2026.
 
 - Opgaver og ansvarlige: Asana-projektet [ConferenceHub](https://app.asana.com/1/1199525921817881/project/1220566207179174)
 - Fuld plan for version 1: [plandokument](https://claude.ai/artifact/DdEGUCu7NkkLsE1WwgLfk7)
@@ -79,7 +79,7 @@ Alle regler håndhæves i databasen med rækkesikkerhed (RLS), ikke kun på side
 | Fase 1: læsbar side | Online |
 | Fase 2: overvågning (html, pdf) | Ugentlig fra 16. nov.; køres lokalt indtil redaktøren er planlagt |
 | Fase 2: redaktørens kontrol og godkendelsesliste | Bygget og testet lokalt 16. nov. |
-| Fase 2: redaktøren som planlagt opgave, seriesider, browserhentning | Mangler |
+| Fase 2: redaktøren som planlagt opgave, seriesider, browserhentning | Seriesider konfigureret i særskilt kandidatgren; første kørsel/integration samt køreplan og browserhentning mangler |
 | Fase 3 beta: login, grupper, deltagelse, Vis aktivitet, forslag | Google er slået fra i Supabase. Der var ingen registrerede konti ved kontrollen 27. nov. |
 | Privatlivsside og "slet min konto" | I gang på `test` |
 | Mail-login, personligt kalenderfeed, admin-side | Mangler |
@@ -93,3 +93,7 @@ Alle regler håndhæves i databasen med rækkesikkerhed (RLS), ikke kun på side
 - `test` indeholder den udskudte kontosletning. Datakorrekturer, brand og katalogforbedringer kan gennemgås på egne grene. En samlet release fra `test` afventer en afklaring af den udskudte ændring.
 - [Mail-login #6](https://github.com/GSGrimoire/conferencehub/pull/6), [katalog #7](https://github.com/GSGrimoire/conferencehub/pull/7) og [adgangsrettelser #8](https://github.com/GSGrimoire/conferencehub/pull/8) stod til uafhængig gennemgang 27. november. Kalenderfeed og redaktørens godkendelseskø mangler.
 - `sync.yml` kan starte på dataændringer på `main`. Følg Hub-reglerne om lokale kontroller og GitHub Actions, og verificér databasen særskilt, når katalogdata skal synkroniseres.
+
+## Handoff 28. november 2026: seriesider
+
+ChatGPT-1 | Implementer. Asana: [Overvågning: seriesider for næste udgave](https://app.asana.com/1/1199525921817881/project/1220566207179174/task/1220566157074873). Gren `chatgpt/series-watch-20261128` fra `test` ved `055842543c2d2f1d87510f67808b35db2d71f083`. Mini review: offentlig overvågningskonfiguration og redaktørprocedure, ingen ændring af kode, rettigheder, udgivelsesregler eller konferencedatoer. 8 eksisterende sider bevaret; 11 nye seriesider (alle 10 serier uden kommende udgave plus EBA). Kilder kontrolleret i offentlige søgeresultater og sider; strukturelle kontroller af JSON, unikke HTTPS-URL'er, serie- og udgavereferencer og dækning bestået. Første reelle watcher-kørsel, fuld lokal test/build og eventuelle robots-/hentefejl er ikke verificeret her. Næste aktør: redaktør/integrator kører lokalt, gennemgår første basislinje og forslag, og integrerer kun denne ændring efter kontrol; ingen samlefletning af `test` til `main`. Ingen GitHub Actions under budgetpausen.
