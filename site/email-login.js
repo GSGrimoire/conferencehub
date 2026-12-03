@@ -41,7 +41,7 @@
       captchaFail: "The security check could not load. Close the dialog and try again.",
     },
   };
-  const lang = () => (STR[window.CH_I18N?.lang] ? window.CH_I18N.lang : "da");
+  const lang = () => { const l = window.CH_I18N?.lang; return typeof l === "string" && Object.hasOwn(STR, l) ? l : "da"; };
   const tr = (key, vars) => STR[lang()][key].replace(/\{(\w+)\}/g, (m, k) => (vars && k in vars ? String(vars[k]) : m));
 
   function emailError(error, phase) {

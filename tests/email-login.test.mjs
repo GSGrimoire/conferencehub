@@ -237,3 +237,10 @@ test("with English selected, the messages are in English", async () => {
   await elements["login-email-verify"].onsubmit(event);
   assert.match(elements["login-msg"].textContent,/wrong or has expired/);
 });
+
+test("an unknown language value falls back to Danish instead of breaking login", async () => {
+  const {elements,event}=createHarness({signInWithOtp:async()=>({error:null})},undefined,"constructor");
+  elements["login-email-input"].value="colleague@regionh.dk";
+  await elements["login-email"].onsubmit(event);
+  assert.match(elements["login-msg"].textContent,/10 minutter/);
+});

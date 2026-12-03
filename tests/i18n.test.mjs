@@ -78,3 +78,12 @@ test("every key used by the page exists in both Danish and English", () => {
   const same = [...used].filter((k, i) => I.t(k) === da[i] && !/^(dl\.early|dl\.abstract\.short|row\.note|me\.sgUrl)/.test(k));
   assert.deepEqual(same, [], "these keys have no English text yet");
 });
+
+test("odd ?lang or saved values (e.g. constructor) fall back to a real language", () => {
+  assert.equal(load({ search: "?lang=constructor" }).I.lang, "da");
+  assert.equal(load({ saved: "__proto__", languages: ["en"] }).I.lang, "en");
+  const { I } = load();
+  I.set("toString");
+  assert.equal(I.lang, "da");
+  assert.equal(I.fmtDate("2027-05-03"), "3. maj 2027");
+});

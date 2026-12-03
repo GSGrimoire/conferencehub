@@ -69,7 +69,6 @@
       "email.findCode": "Find koden i din mail, og skriv den her.",
       "email.codeLabel": "Engangskode fra mailen",
       "email.confirm": "Log ind",
-      "email.resend": "Send ny kode",
       "email.reset": "Brug en anden e-mailadresse",
       // deltagelse
       "status.going": "Deltager", "status.considering": "Overvejer", "status.abstract_submitted": "Abstract indsendt",
@@ -151,7 +150,6 @@
       "email.findCode": "Find the code in your email and enter it here.",
       "email.codeLabel": "Code from the email",
       "email.confirm": "Sign in",
-      "email.resend": "Send a new code",
       "email.reset": "Use a different email address",
       "status.going": "Going", "status.considering": "Considering", "status.abstract_submitted": "Abstract submitted",
       "att.count": "{n} going", "att.colleague": "A colleague", "att.yours": "Your attendance", "att.remove": "Remove",
@@ -182,19 +180,22 @@
     },
   };
 
+  // Kun egne sprog, aldrig fx "constructor" fra en adresse eller browserlageret.
+  const known = (l) => typeof l === "string" && Object.hasOwn(STR, l);
+
   function store(key, value) {
     try { if (value === undefined) return localStorage.getItem(key); localStorage.setItem(key, value); } catch { /* privat vindue */ }
     return null;
   }
   function pick() {
     const asked = new URLSearchParams(location.search).get("lang");
-    if (asked && STR[asked]) return asked;
+    if (known(asked)) return asked;
     const saved = store("ch_lang");
-    if (saved && STR[saved]) return saved;
+    if (known(saved)) return saved;
     const wanted = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || "da"]);
     for (const l of wanted) {
       const base = String(l).toLowerCase().slice(0, 2);
-      if (STR[base]) return base;
+      if (known(base)) return base;
     }
     return "da";
   }
@@ -279,11 +280,12 @@
   });
 
   function set(next) {
-    if (!STR[next] || next === lang) { setOpen(false); return; }
+    if (!known(next) || next === lang) { setOpen(false); return; }
     lang = next;
     store("ch_lang", next);
     apply();
     renderSwitch();
+    setOpen(false);
     document.dispatchEvent(new CustomEvent("ch:lang", { detail: { lang } }));
   }
 
@@ -296,5 +298,5 @@
   apply();
   renderSwitch();
   // Med mus: menuen lukker, når musen forlader vælgeren (også hvis den blev åbnet med klik).
-  document.getElementById("lang")?.addEventListener("mouseleave", (ev) => { if (ev.pointerType !== "touch") setOpen(false); });
+  document.getElementById("lang")?.addEventListener("mouseleave", () => setOpen(false));
 })();
