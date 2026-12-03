@@ -29,6 +29,7 @@ En kurateret oversigt over konferencer i plastik- og rekonstruktiv kirurgi, hvor
 | 23. nov. 2026 | Pilotønske: bevar Google-login og tilbyd engangskode via e-mail (også @regionh.dk). Kode og test forberedt på særskilt udviklingsbranch; produktionsfunktion forbliver slået fra, indtil verificeret mailafsender, skabelon, integrationstest og Full review er gennemført. [Opsætning](EMAIL_LOGIN.md). |
 | 23. nov. 2026 | Claude gennemførte uafhængig Full review af e-mail-login (SHA 4cb9063): **REVISE PLAN**. Krav: nybruger-skabelon, kodeudløb 600 s, reel server-side rollback, genafsendelse og dialogreset. Disse rettelser er forberedt på samme featurebranch; **anden review og live-test mangler**. [Review](reviews/2026-11-23-pr6-claude.md). |
 | 3. dec. 2026 | E-mail-login udgives alene fra `main` (Gus' valg), uden kontosletningen fra `test`. Kildegodkendt af Claude på `bd7a9dc` (PR #6). Formularen vises først, når Turnstile-nøglen står i `site/config.js`. Privatlivssiden ligger stadig kun på `test` |
+| 3. dec. 2026 | Tidslinjen kan trækkes til fortid og fremtid: afholdte konferencer er grå på skraveret baggrund, en lodret linje markerer i dag, og knappen "Nu" fører tilbage. Første træk folder rammen ud til hele skærmbredden. Med mus bliver en etiket større, og naboerne viger. Senere milepæl: en globus, man kan dreje for at se konferencer i verden |
 
 ## Arkitektur
 

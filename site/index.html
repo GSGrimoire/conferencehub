@@ -24,7 +24,11 @@
   <section class="board wrap" aria-labelledby="board-title">
     <h1 id="board-title">De næste tolv måneder</h1>
     <p class="lede" id="next-deadline">Indlæser frister…</p>
-    <div class="strip-scroll" tabindex="0" aria-label="Tidslinje over konferencer de næste tolv måneder. Rul vandret for at se hele året.">
+    <div class="strip-bar">
+      <p class="strip-hint" id="strip-hint">Træk i tidslinjen for at se tidligere og senere konferencer.</p>
+      <button type="button" class="now" id="strip-now" aria-label="Nu, tilbage til i dag">Nu</button>
+    </div>
+    <div class="strip-scroll" id="strip-scroll" tabindex="0" aria-label="Tidslinje over konferencer. Træk, eller brug piletasterne, for at se tidligere og senere konferencer.">
       <div class="strip" id="strip"></div>
     </div>
   </section>
@@ -83,6 +87,7 @@
 <script src="vendor/supabase.js" defer></script>
 <script src="config.js" defer></script>
 <script src="app.js" defer></script>
+<script src="timeline.js" defer></script>
 <script src="email-login.js" defer></script>
 <script src="auth.js" defer></script>
 </body>

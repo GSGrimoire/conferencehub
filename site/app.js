@@ -79,41 +79,62 @@ function matches(e) {
 }
 
 // ---------- tidslinje ----------
+// Lærredet går fra det tidligste kendte møde (eller et kvartal før i dag) til et år frem,
+// i faste pixel pr. dag. Rammen viser et udsnit; site/timeline.js lader brugeren trække i det.
+const PX_PER_DAY = 2.6;
+const LANE_REM = 2.3;
+function stripRange() {
+  const t = new Date(state.today * 864e5);
+  let first = Date.UTC(t.getUTCFullYear(), t.getUTCMonth() - 3, 1) / 864e5;
+  let last = Date.UTC(t.getUTCFullYear(), t.getUTCMonth() + 13, 1) / 864e5;
+  for (const e of state.editions) {
+    first = Math.min(first, dayOf(e.start));
+    last = Math.max(last, dayOf(e.end || e.start));
+  }
+  const f = new Date(first * 864e5), l = new Date(last * 864e5);
+  const ws = Date.UTC(f.getUTCFullYear(), f.getUTCMonth(), 1) / 864e5;
+  const we = Date.UTC(l.getUTCFullYear(), l.getUTCMonth() + 1, 1) / 864e5;
+  return { ws, we };
+}
 function renderStrip() {
   const el = document.getElementById("strip");
-  const t = new Date(state.today * 864e5);
-  const y0 = t.getUTCFullYear(), m0 = t.getUTCMonth();
-  const ws = Date.UTC(y0, m0, 1) / 864e5, we = Date.UTC(y0, m0 + 12, 1) / 864e5;
-  const pct = (day) => ((day - ws) / (we - ws)) * 100;
+  const { ws, we } = stripRange();
+  const x = (day) => Math.round((day - ws) * PX_PER_DAY);
 
   let months = "";
-  for (let i = 0; i < 12; i++) {
-    const m = (m0 + i) % 12, y = y0 + Math.floor((m0 + i) / 12);
-    months += `<span class="${m === 0 ? "jan" : ""}">${MONTHS[m]}${m === 0 || i === 0 ? " " + y : ""}</span>`;
+  for (let d = new Date(ws * 864e5); d.getTime() / 864e5 < we; d = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 1))) {
+    const start = d.getTime() / 864e5, m = d.getUTCMonth(), y = d.getUTCFullYear();
+    const end = Date.UTC(y, m + 1, 1) / 864e5;
+    const label = `${MONTHS[m]}${m === 0 || start === ws ? " " + y : ""}`;
+    months += `<span class="${m === 0 ? "jan" : ""}${end <= state.today ? " gone" : ""}" style="left:${x(start)}px;width:${x(end) - x(start)}px">${label}</span>`;
   }
 
   const items = state.editions
     .filter((e) => matches(e) && dayOf(e.end || e.start) >= ws && dayOf(e.start) < we)
     .sort((a, b) => a.start.localeCompare(b.start));
-  // Fordel flag på baner, så etiketterne ikke overlapper (ca. 2,45 px pr. dag ved min. bredde).
+  // Fordel flag på baner, så etiketterne ikke overlapper.
   const lanes = [];
   const bars = items.map((e) => {
     const s = state.series[e.series] || {};
     const label = s.short_name || e.name;
     const startDay = Math.max(dayOf(e.start), ws);
-    const labelDays = (label.length * 7.4 + 22) / 2.45;
+    const labelDays = (label.length * 7.4 + 22) / PX_PER_DAY;
     let lane = lanes.findIndex((end) => end < startDay);
     if (lane === -1) { lane = lanes.length; lanes.push(0); }
     lanes[lane] = startDay + labelDays;
     const done = dayOf(e.end || e.start) < state.today;
-    return `<a class="bar${done ? " done" : ""}" href="#e-${esc(e.id)}" style="left:${pct(startDay).toFixed(2)}%;top:${lane * 2.3}rem"
+    return `<a class="bar${done ? " done" : ""}" href="#e-${esc(e.id)}" data-lane="${lane}" style="left:${x(startDay)}px;top:${lane * LANE_REM}rem"
       title="${esc(e.name)}, ${esc(fmtRange(e.start, e.end))}${done ? " (afholdt)" : ""}">${esc(label)}</a>`;
   }).join("");
 
-  const height = Math.max(lanes.length, 1) * 2.3 + 0.3;
-  el.innerHTML = `<div class="months">${months}</div>
+  const height = Math.max(lanes.length, 1) * LANE_REM + 0.3;
+  const todayX = x(state.today);
+  el.style.width = `${x(we)}px`;
+  el.dataset.today = String(todayX);
+  el.innerHTML = `<div class="past-zone" style="width:${todayX}px" aria-hidden="true"></div>
+    <div class="months">${months}</div>
     <div class="lanes" style="height:${height}rem">${bars}</div>
-    <div class="today" style="left:${pct(state.today).toFixed(2)}%" aria-hidden="true"><span>I dag</span></div>`;
+    <div class="today" style="left:${todayX}px" aria-hidden="true"><span>I dag</span></div>`;
 }
 
 // ---------- rækker ----------
