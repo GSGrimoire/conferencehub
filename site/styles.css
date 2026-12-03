@@ -135,6 +135,8 @@ details[open] .chev { transform: rotate(90deg); }
 .past > summary h2 { display: inline-block; }
 .past > summary h2::after { content: "  vis"; font: 400 1rem var(--body); color: var(--drape); text-decoration: underline; }
 .past[open] > summary h2::after { content: "  skjul"; }
+:lang(en) .past > summary h2::after { content: "  show"; }
+:lang(en) .past[open] > summary h2::after { content: "  hide"; }
 .empty { padding: 1.5rem 0; color: var(--ink-soft); }
 
 .foot { margin-top: 3rem; border-top: 1px solid var(--rule); background: var(--sheet); color: var(--ink-soft); font-size: .9375rem; }
@@ -152,7 +154,8 @@ details[open] .chev { transform: rotate(90deg); }
 @media (prefers-reduced-motion: reduce) { .chev { transition: none; } }
 
 /* ---------- beta: konto, login, deltagelse, Min side ---------- */
-.account { margin-left: auto; display: flex; gap: .9rem; align-items: center; }
+.corner { margin-left: auto; display: flex; gap: .6rem; align-items: center; }
+.account { display: flex; gap: .9rem; align-items: center; }
 .account a { font-weight: 700; }
 .linklike { font: inherit; background: none; border: 0; padding: 0; color: var(--drape); text-decoration: underline; text-underline-offset: .18em; cursor: pointer; min-height: 1.5rem; }
 .btn.solid { background: var(--marker); color: #fff; }
@@ -198,3 +201,22 @@ fieldset.panel legend + * { clear: both; }
   padding: .7rem 1rem; border-radius: 6px; max-width: calc(100vw - 2rem); transition: transform .2s; z-index: 20; }
 .toast.show { transform: translateX(-50%) translateY(0); }
 @media (prefers-reduced-motion: reduce) { .toast { transition: none; } }
+
+/* ---------- sprogvælger: valgt flag i hjørnet, de andre folder sig ud ved hover, fokus eller tryk ---------- */
+.lang { position: relative; align-self: center; }
+.lang-current { display: grid; place-items: center; width: 2.75rem; height: 2.5rem; padding: 0; border: 1px solid transparent;
+  border-radius: 6px; background: none; cursor: pointer; }
+.lang-current:hover, .lang.open .lang-current { border-color: var(--rule); background: var(--paper); }
+.lang svg { display: block; width: 1.75rem; height: 1.25rem; border-radius: 2px; box-shadow: 0 0 0 1px rgb(24 34 46 / .18); }
+/* padding-top er en usynlig bro, så musen kan nå menuen uden at den lukker. */
+.lang-menu { position: absolute; right: 0; top: 100%; z-index: 15; list-style: none; margin: 0; padding: .35rem 0 0;
+  visibility: hidden; opacity: 0; transform: translateY(-.35rem);
+  transition: opacity 140ms ease-out, transform 140ms ease-out, visibility 0s linear 140ms; }
+.lang-menu li { background: var(--sheet); border: 1px solid var(--rule); border-radius: 6px; box-shadow: 0 6px 18px rgb(24 34 46 / .12); }
+.lang-menu li + li { margin-top: .25rem; }
+.lang-menu button { display: flex; align-items: center; gap: .55rem; min-height: 2.5rem; padding: .35rem .75rem; width: 100%;
+  font: inherit; font-size: .9375rem; color: var(--ink); background: none; border: 0; border-radius: 6px; cursor: pointer; white-space: nowrap; }
+.lang-menu button:hover { background: var(--marker-tint); }
+@media (hover: hover) { .lang:hover .lang-menu { visibility: visible; opacity: 1; transform: none; transition-delay: 0s; } }
+.lang.open .lang-menu { visibility: visible; opacity: 1; transform: none; transition-delay: 0s; }
+@media (prefers-reduced-motion: reduce) { .lang-menu { transition: none; } }

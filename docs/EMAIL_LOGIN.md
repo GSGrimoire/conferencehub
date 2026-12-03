@@ -6,7 +6,7 @@ Status 23. november 2026: koden er rettet efter Claudes første uafhængige Full
 
 ## Formål
 
-Behold Google-login og tilbyd e-mail-login via en sekscifret engangskode. Kollegers `@regionh.dk`-adresser skal kunne anvendes, men er ikke et krav for at logge ind, og domænet alene giver **ingen** adgang til en gruppe. Gruppemedlemskab styres fortsat af invitationslink/kode.
+Behold Google-login og tilbyd e-mail-login via en engangskode på 6–10 cifre (Supabase-indstillingen "Email OTP Length"; det live projekt sender 8 cifre, konstateret 3. dec. 2026). Kollegers `@regionh.dk`-adresser skal kunne anvendes, men er ikke et krav for at logge ind, og domænet alene giver **ingen** adgang til en gruppe. Gruppemedlemskab styres fortsat af invitationslink/kode.
 
 Brugeren angiver sin mailadresse, modtager en kode og indtaster den på samme side. En mail-klient, der følger links automatisk, kan derfor ikke bruge koden ved blot at besøge et link. Supabase sørger for kodevalidering, udløb og sessionsstyring.
 
@@ -49,9 +49,13 @@ Kilder:
 
 Supabase Auth-konfiguration (afsender, SMTP-tjeneste og Magic Link-email-skabelon) gælder for **hele Supabase-projektet**, ikke kun ConferenceHubs frontend. Efterfølgende gennemgang 23. november af den kildegendannede GS QR Bar Site-version 6 (`GSGrimoire/gs-qr-bar`, branch `recovery/existing-site-source-20261109`, `docs/SOURCE_RECOVERY.md` og `docs/ARCHITECTURE.md`) viser **ChatGPT-hostet login og Cloudflare D1**, ikke Supabase Auth. Det taler imod at den dokumenterede QR Bar-version deler ConferenceHubs `auth.users`, men runtime-konfigurationen og eventuelle senere ændringer er ikke uafhængigt bekræftet. Afklar eventuelle øvrige apps på samme Supabase-projekt, før den globale e-mailskabelon ændres, og gennemfør uafhængig Full review. Ingen globale Auth-ændringer er udført.
 
+## Sprog (3. dec. 2026)
+
+Siden findes på dansk og engelsk (`site/i18n.js`, sprogvælger med flag i hjørnet). Supabase har én skabelon pr. mailtype og kender ikke brugerens sprog, så begge kodeskabeloner er **tosprogede**: koden øverst, derefter dansk og engelsk tekst. Emnefeltet sættes i Supabase → Authentication → Email Templates: `ConferenceHub: din engangskode / your sign-in code`. Skabelonerne i repo'et skal kopieres ind i Supabase i hånden; de udrulles ikke automatisk.
+
 ## Tekniske noter
 
-- `site/email-login.js` sender en ny Turnstile-token med `signInWithOtp` ved hver første afsendelse og genafsendelse. Den sekscifrede kode verificeres med `verifyOtp`. Ved lukning eller afslutning af login ryddes e-mailadresse og kode. Genafsendelse kræver 60 sekunders ventetid samt den nye botkontrol.
+- `site/email-login.js` sender en ny Turnstile-token med `signInWithOtp` ved hver første afsendelse og genafsendelse. Koden (6–10 cifre; mellemrum og bindestreger fjernes) verificeres med `verifyOtp`. Indtil 3. dec. 2026 accepterede siden kun 6 cifre, så en gyldig 8-cifret kode blev afvist i browseren. Ved lukning eller afslutning af login ryddes e-mailadresse og kode. Genafsendelse kræver 60 sekunders ventetid samt den nye botkontrol.
 - Der indføres **ingen** automatisk domæneafgrænsning, ingen rolle baseret på e-maildomænet og ingen nye databasegrants. Maildomæner må ikke i sig selv give site-admin- eller gruppemedlemskab.
 - Aktivér og overvåg passende e-mail-ratebegrænsning og botbeskyttelse før offentlig lancering. Supabase' indbyggede mailafsender sender som udgangspunkt kun til godkendte projektteamadresser og er ikke egnet til dette formål.
 - Loginændringer kræver uafhængig Full review efter `AGENTS.md`. **Bland ikke** denne release sammen med de særskilt uafsluttede ændringer til kontosletning og databasens rettigheder.

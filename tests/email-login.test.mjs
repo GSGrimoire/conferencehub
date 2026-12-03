@@ -5,10 +5,10 @@ import { runInNewContext } from "node:vm";
 
 const src = readFileSync(new URL("../site/email-login.js", import.meta.url), "utf8");
 const ids = ["login-email", "login-email-verify", "login-email-input", "login-email-code", "login-email-send", "login-email-confirm", "login-email-resend", "login-email-reset", "login-email-target", "login-msg"];
-function createHarness(auth = {}, captcha = { getResponse: () => "verified-challenge", reset() {} }) {
+function createHarness(auth = {}, captcha = { getResponse: () => "verified-challenge", reset() {} }, lang) {
   const elements = Object.fromEntries(ids.map(id => [id, {value: "", textContent: "", hidden: false, disabled: false, focus() {this.focused = true;}}]));
   const doc = { getElementById: id => elements[id] };
-  const w = {};
+  const w = lang ? { CH_I18N: { lang } } : {};
   const timers = new Set();
   let ms = 0;
   const clock = { now: () => ms, setInterval: (fn, interval) => {assert.equal(interval,1000); timers.add(fn); return fn;}, clearInterval: id => timers.delete(id)};
@@ -61,7 +61,7 @@ test("invalid code is rejected before contacting server", async () => {
   elements["login-email-code"].value="12345";
   await elements["login-email-verify"].onsubmit(event);
   assert.equal(attempts,0);
-  assert.match(elements["login-msg"].textContent,/sekscifrede/);
+  assert.match(elements["login-msg"].textContent,/6–10 cifre/);
 });
 
 test("expired code displays Danish error and keeps verification enabled", async () => {
@@ -198,6 +198,42 @@ test("both new-user and returning-user email templates send a code valid for ten
     const content = readFileSync(new URL("../supabase/templates/" + name, import.meta.url), "utf8");
     assert.ok(content.includes("{{ .Token }}"));
     assert.ok(content.includes("10 minutter"));
+    assert.ok(content.includes("10 minutes"), "the email is bilingual: Danish and English");
     assert.ok(!content.includes("{{ .ConfirmationURL }}"));
   }
+});
+
+// 3 Dec 2026: the live Supabase project sends 8-digit codes. The page used to accept only 6,
+// so "Log ind" silently refused a valid code. Supabase allows 6–10 digits.
+test("an eight-digit code is accepted and sent to Supabase unchanged", async () => {
+  let verified;
+  const {elements,event}=createHarness({signInWithOtp:async()=>({error:null}),verifyOtp:async x=>{verified=x;return {error:null};}});
+  elements["login-email-input"].value="colleague@regionh.dk";
+  await elements["login-email"].onsubmit(event);
+  elements["login-email-code"].value="5302 5600";
+  await elements["login-email-verify"].onsubmit(event);
+  assert.equal(verified.token,"53025600");
+});
+
+test("codes outside 6–10 digits, or with letters, never reach Supabase", async () => {
+  let attempts=0;
+  const {elements,event}=createHarness({signInWithOtp:async()=>({error:null}),verifyOtp:async()=>{attempts++;return {error:null};}});
+  elements["login-email-input"].value="colleague@regionh.dk";
+  await elements["login-email"].onsubmit(event);
+  for (const bad of ["12345","12345678901","12345a","abcdef",""]) {
+    elements["login-email-code"].value=bad;
+    await elements["login-email-verify"].onsubmit(event);
+  }
+  assert.equal(attempts,0);
+});
+
+test("with English selected, the messages are in English", async () => {
+  const {elements,event}=createHarness({signInWithOtp:async()=>({error:null}),verifyOtp:async()=>({error:{code:"otp_expired",message:"Token has expired"}})},undefined,"en");
+  elements["login-email-input"].value="colleague@regionh.dk";
+  await elements["login-email"].onsubmit(event);
+  assert.match(elements["login-msg"].textContent,/valid for 10 minutes/);
+  assert.match(elements["login-email-resend"].textContent,/Send a new code \(60 s\)/);
+  elements["login-email-code"].value="12345678";
+  await elements["login-email-verify"].onsubmit(event);
+  assert.match(elements["login-msg"].textContent,/wrong or has expired/);
 });

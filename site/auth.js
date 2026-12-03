@@ -11,13 +11,11 @@
     auth: { persistSession: true, detectSessionInUrl: true, flowType: "pkce" },
   });
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const STATUS = { going: "Deltager", considering: "Overvejer", abstract_submitted: "Abstract indsendt" };
-  const VIS = [
-    ["group", "Min gruppe", "Kun medlemmer af dine grupper kan se, hvad du deltager i."],
-    ["all", "Alle", "Alle, der er logget ind på ConferenceHub, kan se det."],
-    ["none", "Ingen", "Kun du selv kan se det. Du vises heller ikke på gruppens liste."],
-  ];
-  const ROLES = [["", "Vælg"], ["doctor", "Læge"], ["nurse", "Sygeplejerske"], ["other", "Andet"]];
+  const t = window.CH_I18N.t;
+  const STATUSES = ["going", "considering", "abstract_submitted"];
+  const status = (k) => t("status." + k);
+  const VIS = ["group", "all", "none"];
+  const ROLES = [["", "role.choose"], ["doctor", "role.doctor"], ["nurse", "role.nurse"], ["other", "role.other"]];
 
   let me = null, profile = null, groups = [], mine = new Map(), crowd = new Map();
 
@@ -41,7 +39,7 @@
         const { error } = await sb.rpc("join_group", { code });
         try { sessionStorage.removeItem("ch_join"); } catch { /* ok */ }
         if (joinParam) history.replaceState(null, "", location.pathname + location.hash);
-        toast(error ? `Kunne ikke melde dig ind: ${error.message}` : "Du er nu medlem af gruppen.");
+        toast(error ? t("toast.joinFail", { msg: error.message }) : t("toast.joined"));
       }
       const [p, gm, att] = await Promise.all([
         sb.from("profiles").select("id,display_name,role,activity_visibility").eq("id", me.id).single(),
@@ -58,7 +56,7 @@
       const nameOf = Object.fromEntries(names.map((n) => [n.id, n.display_name]));
       for (const a of others) {
         if (!crowd.has(a.edition_id)) crowd.set(a.edition_id, []);
-        crowd.get(a.edition_id).push({ name: nameOf[a.user_id] || "En kollega", status: a.status });
+        crowd.get(a.edition_id).push({ name: nameOf[a.user_id] || null, status: a.status });
       }
     }
     renderAccount(); decorate(); renderMe();
@@ -67,12 +65,12 @@
   // ---------------------------------------------------------------- konto i toppen
   function renderAccount() {
     if (!me) {
-      account.innerHTML = `<button class="btn" type="button" data-login>Log ind</button>`;
+      account.innerHTML = `<button class="btn" type="button" data-login>${esc(t("login"))}</button>`;
       return;
     }
-    account.innerHTML = `<a href="#mig">${esc(profile?.display_name || "Min side")}</a>
-      <button class="linklike" type="button" id="logout">Log ud</button>`;
-    $("logout").onclick = async () => { await sb.auth.signOut(); location.hash = ""; await load(); toast("Du er logget ud."); };
+    account.innerHTML = `<a href="#mig">${esc(profile?.display_name || t("me"))}</a>
+      <button class="linklike" type="button" id="logout">${esc(t("logout"))}</button>`;
+    $("logout").onclick = async () => { await sb.auth.signOut(); location.hash = ""; await load(); toast(t("toast.loggedOut")); };
   }
 
   // ---------------------------------------------------------------- login
@@ -106,7 +104,7 @@
       const settings = await response.json();
       if (!dlg.open) return;
       if (settings.external?.google === false) {
-        $("login-msg").textContent = "Google-login er endnu ikke slået til. Du kan se konferencer og frister uden at logge ind.";
+        $("login-msg").textContent = t("login.googleOff");
         return;
       }
       const { error } = await sb.auth.signInWithOAuth({
@@ -115,7 +113,7 @@
       });
       if (error) throw error;
     } catch {
-      if (dlg.open) $("login-msg").textContent = "Kunne ikke starte Google-login. Prøv igen om lidt.";
+      if (dlg.open) $("login-msg").textContent = t("login.googleFail");
     } finally {
       googleButton.disabled = false;
     }
@@ -128,38 +126,38 @@
   function decorate() {
     document.querySelectorAll(".crowd[data-ed]").forEach((el) => {
       const n = (crowd.get(el.dataset.ed) || []).length + (mine.has(el.dataset.ed) ? 1 : 0);
-      el.textContent = n ? `${n} med` : "";
+      el.textContent = n ? t("att.count", { n }) : "";
     });
     document.querySelectorAll(".mine[data-ed]").forEach((el) => {
       const id = el.dataset.ed, past = el.dataset.past === "1";
       const others = crowd.get(id) || [];
       const list = others.length
-        ? `<p class="who">${others.map((o) => `${esc(o.name)} (${STATUS[o.status].toLowerCase()})`).join(", ")}</p>` : "";
+        ? `<p class="who">${others.map((o) => `${esc(o.name || t("att.colleague"))} (${esc(status(o.status).toLowerCase())})`).join(", ")}</p>` : "";
       if (!me) {
-        el.innerHTML = past ? "" : `<p class="hint"><button class="linklike" type="button" data-login>Log ind</button> for at melde din deltagelse og se, hvem fra din gruppe der skal med.</p>`;
+        el.innerHTML = past ? "" : `<p class="hint"><button class="linklike" type="button" data-login>${esc(t("login"))}</button> ${esc(t("att.loginRest"))}</p>`;
         return;
       }
       if (past) { el.innerHTML = list; return; }
       const cur = mine.get(id);
-      el.innerHTML = `<div class="choice" role="group" aria-label="Din deltagelse">
-          ${Object.entries(STATUS).map(([k, v]) => `<button type="button" data-att="${k}" data-ed="${esc(id)}" aria-pressed="${cur === k}">${v}</button>`).join("")}
-          ${cur ? `<button type="button" class="linklike" data-att="" data-ed="${esc(id)}">Fjern</button>` : ""}
+      el.innerHTML = `<div class="choice" role="group" aria-label="${esc(t("att.yours"))}">
+          ${STATUSES.map((k) => `<button type="button" data-att="${k}" data-ed="${esc(id)}" aria-pressed="${cur === k}">${esc(status(k))}</button>`).join("")}
+          ${cur ? `<button type="button" class="linklike" data-att="" data-ed="${esc(id)}">${esc(t("att.remove"))}</button>` : ""}
         </div>${list}
-        ${profile?.activity_visibility === "none" ? `<p class="hint">Din aktivitet er skjult for andre. Du kan ændre det under <a href="#mig">Min side</a>.</p>` : ""}`;
+        ${profile?.activity_visibility === "none" ? `<p class="hint">${t("att.hidden")}</p>` : ""}`;
     });
   }
   document.addEventListener("ch:rendered", decorate);
   document.addEventListener("click", async (ev) => {
     const b = ev.target.closest("[data-att]");
     if (!b || !me) return;
-    const id = b.dataset.ed, status = b.dataset.att;
-    const res = status
-      ? await sb.from("attendance").upsert({ user_id: me.id, edition_id: id, status, updated_at: new Date().toISOString() })
+    const id = b.dataset.ed, chosen = b.dataset.att;
+    const res = chosen
+      ? await sb.from("attendance").upsert({ user_id: me.id, edition_id: id, status: chosen, updated_at: new Date().toISOString() })
       : await sb.from("attendance").delete().eq("user_id", me.id).eq("edition_id", id);
-    if (res.error) { toast(`Kunne ikke gemme: ${res.error.message}`); return; }
-    if (status) mine.set(id, status); else mine.delete(id);
+    if (res.error) { toast(t("toast.saveFail", { msg: res.error.message })); return; }
+    if (chosen) mine.set(id, chosen); else mine.delete(id);
     decorate(); renderMe();
-    toast(status ? `Gemt: ${STATUS[status]}.` : "Din deltagelse er fjernet.");
+    toast(chosen ? t("toast.saved", { status: status(chosen) }) : t("toast.removed"));
   });
 
   // ---------------------------------------------------------------- Min side
@@ -169,65 +167,65 @@
     if (!show) { sec.hidden = true; return; }
     sec.hidden = false;
     if (!me) {
-      sec.innerHTML = `<h2 id="me-title">Min side</h2><p>Log ind for at se dine konferencer og grupper.</p>
-        <button class="btn" type="button" data-login>Log ind</button>`;
+      sec.innerHTML = `<h2 id="me-title">${esc(t("me"))}</h2><p>${esc(t("me.loggedOut"))}</p>
+        <button class="btn" type="button" data-login>${esc(t("login"))}</button>`;
       return;
     }
     const { state, fmtRange } = window.CH;
     const myEds = state.editions.filter((e) => mine.has(e.id)).sort((a, b) => a.start.localeCompare(b.start));
     const origin = location.origin + location.pathname;
     sec.innerHTML = `
-      <div class="me-head"><h2 id="me-title">Min side</h2><a href="#" class="linklike">Luk</a></div>
+      <div class="me-head"><h2 id="me-title">${esc(t("me"))}</h2><a href="#" class="linklike">${esc(t("close"))}</a></div>
       <div class="me-grid">
         <form id="me-profile" class="panel">
-          <h3>Profil</h3>
-          <label for="me-name">Navn, som kolleger ser det</label>
+          <h3>${esc(t("me.profile"))}</h3>
+          <label for="me-name">${esc(t("me.name"))}</label>
           <input id="me-name" required maxlength="80" value="${esc(profile?.display_name)}">
-          <label for="me-role">Rolle</label>
-          <select id="me-role">${ROLES.map(([k, v]) => `<option value="${k}" ${profile?.role === k || (!profile?.role && !k) ? "selected" : ""}>${v}</option>`).join("")}</select>
-          <button class="btn" type="submit">Gem profil</button>
+          <label for="me-role">${esc(t("me.role"))}</label>
+          <select id="me-role">${ROLES.map(([k, v]) => `<option value="${k}" ${profile?.role === k || (!profile?.role && !k) ? "selected" : ""}>${esc(t(v))}</option>`).join("")}</select>
+          <button class="btn" type="submit">${esc(t("me.saveProfile"))}</button>
         </form>
 
         <fieldset class="panel" id="me-vis">
-          <legend><h3>Vis aktivitet</h3></legend>
-          <p class="hint">Hvem kan se, hvilke konferencer du deltager i?</p>
-          ${VIS.map(([k, label, help]) => `<label class="radio"><input type="radio" name="vis" value="${k}" ${profile?.activity_visibility === k ? "checked" : ""}>
-            <span><strong>${label}</strong><br><span class="hint">${help}</span></span></label>`).join("")}
+          <legend><h3>${esc(t("me.vis"))}</h3></legend>
+          <p class="hint">${esc(t("me.visHelp"))}</p>
+          ${VIS.map((k) => `<label class="radio"><input type="radio" name="vis" value="${k}" ${profile?.activity_visibility === k ? "checked" : ""}>
+            <span><strong>${esc(t("vis." + k))}</strong><br><span class="hint">${esc(t("vis." + k + ".help"))}</span></span></label>`).join("")}
         </fieldset>
 
         <section class="panel" aria-labelledby="me-groups-title">
-          <h3 id="me-groups-title">Mine grupper</h3>
+          <h3 id="me-groups-title">${esc(t("me.groups"))}</h3>
           ${groups.length ? `<ul class="plain">${groups.map((g) => `<li>
               <strong>${esc(g.name)}</strong>${g.myRole === "admin" ? " (admin)" : ""}<br>
-              <span class="hint">Invitationslink:</span> <code>${esc(origin)}?join=${esc(g.invite_code)}</code>
-              <button class="linklike" type="button" data-copy="${esc(origin)}?join=${esc(g.invite_code)}">Kopiér</button>
-              <button class="linklike" type="button" data-leave="${esc(g.id)}">Forlad</button></li>`).join("")}</ul>`
-            : `<p>Du er ikke med i nogen gruppe endnu. Brug et invitationslink fra en kollega, eller opret gruppen for din afdeling.</p>`}
+              <span class="hint">${esc(t("me.invite"))}</span> <code>${esc(origin)}?join=${esc(g.invite_code)}</code>
+              <button class="linklike" type="button" data-copy="${esc(origin)}?join=${esc(g.invite_code)}">${esc(t("me.copy"))}</button>
+              <button class="linklike" type="button" data-leave="${esc(g.id)}">${esc(t("me.leave"))}</button></li>`).join("")}</ul>`
+            : `<p>${esc(t("me.noGroups"))}</p>`}
           <form id="me-join" class="inline-form">
-            <label for="me-code">Invitationskode</label>
-            <div class="inline"><input id="me-code" required autocomplete="off"><button class="btn" type="submit">Bliv medlem</button></div>
+            <label for="me-code">${esc(t("me.code"))}</label>
+            <div class="inline"><input id="me-code" required autocomplete="off"><button class="btn" type="submit">${esc(t("me.join"))}</button></div>
           </form>
           <form id="me-create" class="inline-form">
-            <label for="me-gname">Opret ny gruppe</label>
-            <div class="inline"><input id="me-gname" required maxlength="80" placeholder="Fx Herlev Plastik"><button class="btn" type="submit">Opret</button></div>
+            <label for="me-gname">${esc(t("me.newGroup"))}</label>
+            <div class="inline"><input id="me-gname" required maxlength="80" placeholder="${esc(t("me.groupPlaceholder"))}"><button class="btn" type="submit">${esc(t("me.create"))}</button></div>
           </form>
         </section>
 
         <section class="panel" aria-labelledby="me-confs-title">
-          <h3 id="me-confs-title">Mine konferencer</h3>
+          <h3 id="me-confs-title">${esc(t("me.confs"))}</h3>
           ${myEds.length ? `<ul class="plain">${myEds.map((e) => `<li><a href="#e-${esc(e.id)}">${esc(e.name)}</a><br>
-            <span class="hint">${esc(fmtRange(e.start, e.end))}, ${STATUS[mine.get(e.id)].toLowerCase()}</span></li>`).join("")}</ul>`
-            : `<p>Du har ikke meldt dig til noget endnu. Åbn en konference i listen og vælg Deltager eller Overvejer.</p>`}
+            <span class="hint">${esc(fmtRange(e.start, e.end))}, ${esc(status(mine.get(e.id)).toLowerCase())}</span></li>`).join("")}</ul>`
+            : `<p>${esc(t("me.noConfs"))}</p>`}
         </section>
 
         <form id="me-suggest" class="panel">
-          <h3>Foreslå en konference</h3>
-          <p class="hint">Udfyld navn, link eller begge dele. Forslaget tjekkes, før det kommer på listen.</p>
-          <label for="sg-name">Navn</label><input id="sg-name" maxlength="200">
-          <label for="sg-url">Link</label><input id="sg-url" type="url" placeholder="https://">
-          <label for="sg-note">Note (valgfri)</label><textarea id="sg-note" rows="2" maxlength="1000"></textarea>
+          <h3>${esc(t("me.suggest"))}</h3>
+          <p class="hint">${esc(t("me.suggestHelp"))}</p>
+          <label for="sg-name">${esc(t("me.sgName"))}</label><input id="sg-name" maxlength="200">
+          <label for="sg-url">${esc(t("me.sgUrl"))}</label><input id="sg-url" type="url" placeholder="https://">
+          <label for="sg-note">${esc(t("me.sgNote"))}</label><textarea id="sg-note" rows="2" maxlength="1000"></textarea>
           <p class="error" id="sg-err" role="alert"></p>
-          <button class="btn" type="submit">Send forslag</button>
+          <button class="btn" type="submit">${esc(t("me.sgSend"))}</button>
         </form>
       </div>`;
 
@@ -235,47 +233,47 @@
       ev.preventDefault();
       const upd = { display_name: $("me-name").value.trim(), role: $("me-role").value || null };
       const { error } = await sb.from("profiles").update(upd).eq("id", me.id);
-      if (error) return toast(`Kunne ikke gemme: ${error.message}`);
-      Object.assign(profile, upd); renderAccount(); toast("Profilen er gemt.");
+      if (error) return toast(t("toast.saveFail", { msg: error.message }));
+      Object.assign(profile, upd); renderAccount(); toast(t("toast.profileSaved"));
     };
     $("me-vis").onchange = async (ev) => {
       const v = ev.target.value;
       const { error } = await sb.from("profiles").update({ activity_visibility: v }).eq("id", me.id);
-      if (error) return toast(`Kunne ikke gemme: ${error.message}`);
+      if (error) return toast(t("toast.saveFail", { msg: error.message }));
       profile.activity_visibility = v; decorate();
-      toast(`Vis aktivitet: ${VIS.find((x) => x[0] === v)[1]}.`);
+      toast(t("toast.vis", { name: t("vis." + v) }));
     };
     $("me-join").onsubmit = async (ev) => {
       ev.preventDefault();
       const code = $("me-code").value.trim().replace(/^.*[?&]join=/, "");
       const { error } = await sb.rpc("join_group", { code });
-      if (error) return toast(`Kunne ikke melde dig ind: ${error.message}`);
-      toast("Du er nu medlem af gruppen."); await load();
+      if (error) return toast(t("toast.joinFail", { msg: error.message }));
+      toast(t("toast.joined")); await load();
     };
     $("me-create").onsubmit = async (ev) => {
       ev.preventDefault();
       const { error } = await sb.rpc("create_group", { group_name: $("me-gname").value });
-      if (error) return toast(`Kunne ikke oprette gruppen: ${error.message}`);
-      toast("Gruppen er oprettet. Del invitationslinket med dine kolleger."); await load();
+      if (error) return toast(t("toast.createFail", { msg: error.message }));
+      toast(t("toast.created")); await load();
     };
     $("me-suggest").onsubmit = async (ev) => {
       ev.preventDefault();
       const name = $("sg-name").value.trim(), url = $("sg-url").value.trim(), note = $("sg-note").value.trim();
-      if (!name && !url) { $("sg-err").textContent = "Skriv et navn eller indsæt et link."; $("sg-name").setAttribute("aria-describedby", "sg-err"); $("sg-name").focus(); return; }
+      if (!name && !url) { $("sg-err").textContent = t("me.sgMissing"); $("sg-name").setAttribute("aria-describedby", "sg-err"); $("sg-name").focus(); return; }
       $("sg-err").textContent = "";
       const { error } = await sb.from("suggestions").insert({ user_id: me.id, name: name || null, url: url || null, note: note || null });
-      if (error) return toast(`Kunne ikke sende forslaget: ${error.message}`);
-      ev.target.reset(); toast("Tak. Forslaget er sendt.");
+      if (error) return toast(t("toast.suggestFail", { msg: error.message }));
+      ev.target.reset(); toast(t("toast.suggested"));
     };
   }
   document.addEventListener("click", async (ev) => {
     const c = ev.target.closest("[data-copy]");
-    if (c) { try { await navigator.clipboard.writeText(c.dataset.copy); toast("Invitationslinket er kopieret."); } catch { toast("Kopiér linket manuelt."); } }
+    if (c) { try { await navigator.clipboard.writeText(c.dataset.copy); toast(t("toast.copied")); } catch { toast(t("toast.copyFail")); } }
     const l = ev.target.closest("[data-leave]");
     if (l && me) {
       const { error } = await sb.from("group_members").delete().eq("group_id", l.dataset.leave).eq("user_id", me.id);
-      if (error) return toast(`Kunne ikke forlade gruppen: ${error.message}`);
-      toast("Du har forladt gruppen."); await load();
+      if (error) return toast(t("toast.leaveFail", { msg: error.message }));
+      toast(t("toast.left")); await load();
     }
   });
   window.addEventListener("hashchange", () => { renderMe(); if (location.hash === "#mig") $("mig").scrollIntoView({ block: "start" }); });
@@ -290,4 +288,14 @@
     }
   });
   load().then(() => { loaded = true; });
+
+  // Sprogskift: kontoen, deltagelsesknapper, Min side og login-dialogens tæller i det nye sprog.
+  // Det, der er tastet i felterne på Min side, bevares.
+  const FIELDS = ["me-name", "me-role", "me-code", "me-gname", "sg-name", "sg-url", "sg-note"];
+  document.addEventListener("ch:lang", () => {
+    const typed = Object.fromEntries(FIELDS.map((id) => [id, $(id)?.value]).filter(([, v]) => v !== undefined));
+    renderAccount(); decorate(); renderMe();
+    for (const [id, v] of Object.entries(typed)) if ($(id)) $(id).value = v;
+    emailLogin?.refresh();
+  });
 })();

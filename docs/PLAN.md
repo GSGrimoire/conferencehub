@@ -83,4 +83,6 @@ Alle regler håndhæves i databasen med rækkesikkerhed (RLS), ikke kun på side
 | Fase 3 beta: login, grupper, deltagelse, Vis aktivitet, forslag | Bygget; Google-login slået til i Supabase 3. dec. 2026 |
 | Privatlivsside og "slet min konto" | I gang på `test` |
 | Mail-login, personligt kalenderfeed, admin-side | E-mail-kode-login udgivet på `main` 3. dec. 2026 (kildegodkendt på `bd7a9dc`). Vises, når Turnstile-nøglen står i `site/config.js`, og kræver Gmail-SMTP, skabeloner og Attack Protection i Supabase (`docs/EMAIL_LOGIN.md`). Kalenderfeed og admin-side mangler. |
+| Dansk og engelsk | Udgivet 3. dec. 2026: `site/i18n.js`, sprogvælger med flag i hjørnet (valget huskes; `?lang=en`). Kodemails er tosprogede. Konferencedata (noter, steder) står fortsat kun på dansk |
+| Admin-side | Mangler. Gus ønsker (3. dec.) at redigere konferencer og hjælpe brugere (fx tilføje til grupper). Afventer afgrænsning |
 | Supabase-synkronisering | Venter på GitHub Actions-minutter (1. dec.); siden læser data direkte fra repo'et og påvirkes ikke |

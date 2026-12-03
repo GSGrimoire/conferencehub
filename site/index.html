@@ -10,82 +10,86 @@
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<a class="skip" href="#liste">Gå til konferencelisten</a>
+<a class="skip" href="#liste" data-i18n="skip">Gå til konferencelisten</a>
 <header class="top">
   <div class="wrap top-inner">
     <p class="brand">ConferenceHub</p>
-    <p class="scope">Plastik- og rekonstruktiv kirurgi</p>
-    <div class="account" id="account"></div>
+    <p class="scope" data-i18n="scope">Plastik- og rekonstruktiv kirurgi</p>
+    <div class="corner">
+      <div class="account" id="account"></div>
+      <div class="lang" id="lang"></div>
+    </div>
   </div>
 </header>
 
 <main>
   <section class="me wrap" id="mig" hidden aria-labelledby="me-title"></section>
   <section class="board wrap" aria-labelledby="board-title">
-    <h1 id="board-title">De næste tolv måneder</h1>
-    <p class="lede" id="next-deadline">Indlæser frister…</p>
+    <h1 id="board-title" data-i18n="board.title">De næste tolv måneder</h1>
+    <p class="lede" id="next-deadline" data-i18n="lede.loading">Indlæser frister…</p>
     <div class="strip-bar">
-      <p class="strip-hint" id="strip-hint">Træk i tidslinjen for at se tidligere og senere konferencer.</p>
-      <button type="button" class="now" id="strip-now" aria-label="Nu, tilbage til i dag">Nu</button>
+      <p class="strip-hint" id="strip-hint" data-i18n="strip.hint">Træk i tidslinjen for at se tidligere og senere konferencer.</p>
+      <button type="button" class="now" id="strip-now" aria-label="Nu, tilbage til i dag" data-i18n="strip.now" data-i18n-attr="aria-label:strip.nowLabel">Nu</button>
     </div>
-    <div class="strip-scroll" id="strip-scroll" tabindex="0" aria-label="Tidslinje over konferencer. Træk, eller brug piletasterne, for at se tidligere og senere konferencer.">
+    <div class="strip-scroll" id="strip-scroll" tabindex="0" data-i18n-attr="aria-label:strip.label" aria-label="Tidslinje over konferencer. Træk, eller brug piletasterne, for at se tidligere og senere konferencer.">
       <div class="strip" id="strip"></div>
     </div>
   </section>
 
-  <section class="wrap" id="liste" aria-label="Konferencer">
+  <section class="wrap" id="liste" aria-label="Konferencer" data-i18n-attr="aria-label:list.label">
     <div class="tools">
-      <div class="chips" role="group" aria-label="Filtrér efter emne" id="chips"></div>
+      <div class="chips" role="group" aria-label="Filtrér efter emne" data-i18n-attr="aria-label:chips.label" id="chips"></div>
       <label class="search">
-        <span>Søg</span>
-        <input type="search" id="q" placeholder="Fx DSPR, Barcelona, mikrokirurgi" autocomplete="off">
+        <span data-i18n="search">Søg</span>
+        <input type="search" id="q" placeholder="Fx DSPR, Barcelona, mikrokirurgi" data-i18n-attr="placeholder:search.placeholder" autocomplete="off">
       </label>
     </div>
 
-    <h2 id="h-soon">Snarligt <span class="count" id="c-soon"></span></h2>
-    <p class="section-note">Starter inden for de næste otte måneder.</p>
+    <h2 id="h-soon"><span data-i18n="h.soon">Snarligt</span> <span class="count" id="c-soon"></span></h2>
+    <p class="section-note" data-i18n="soon.note">Starter inden for de næste otte måneder.</p>
     <ol class="rows" id="soon" aria-labelledby="h-soon"></ol>
 
-    <h2 id="h-far">Senere <span class="count" id="c-far"></span></h2>
+    <h2 id="h-far"><span data-i18n="h.far">Senere</span> <span class="count" id="c-far"></span></h2>
     <ol class="rows" id="far" aria-labelledby="h-far"></ol>
 
     <details class="past">
-      <summary><h2 id="h-past">Overstået <span class="count" id="c-past"></span></h2></summary>
+      <summary><h2 id="h-past"><span data-i18n="h.past">Overstået</span> <span class="count" id="c-past"></span></h2></summary>
       <ol class="rows" id="past" aria-labelledby="h-past"></ol>
     </details>
 
-    <p class="empty" id="empty" hidden>Ingen konferencer passer på filteret. Vælg "Alle" eller ret søgningen.</p>
+    <p class="empty" id="empty" hidden data-i18n="empty">Ingen konferencer passer på filteret. Vælg "Alle" eller ret søgningen.</p>
   </section>
 </main>
 
 <footer class="foot">
   <div class="wrap">
-    <p>Datoer og frister er hentet fra konferencernes egne sider. Tjek altid kilden, før du indsender eller booker.</p>
-    <p>Mangler der en konference? Log ind og foreslå den under <a href="#mig">Min side</a>.</p>
+    <p data-i18n="foot.source">Datoer og frister er hentet fra konferencernes egne sider. Tjek altid kilden, før du indsender eller booker.</p>
+    <p data-i18n-html="foot.suggest">Mangler der en konference? Log ind og foreslå den under <a href="#mig">Min side</a>.</p>
   </div>
 </footer>
 <dialog id="login-dialog" aria-labelledby="login-title">
-  <form method="dialog" class="dlg-close"><button aria-label="Luk">×</button></form>
-  <h2 id="login-title">Log ind</h2>
-  <p>Log ind for at melde din deltagelse og se, hvem fra dine grupper der skal afsted.</p>
-  <button class="btn solid" type="button" id="login-google">Fortsæt med Google</button>
+  <form method="dialog" class="dlg-close"><button aria-label="Luk" data-i18n-attr="aria-label:close">×</button></form>
+  <h2 id="login-title" data-i18n="login">Log ind</h2>
+  <p data-i18n="login.intro">Log ind for at melde din deltagelse og se, hvem fra dine grupper der skal afsted.</p>
+  <button class="btn solid" type="button" id="login-google" data-i18n="login.google">Fortsæt med Google</button>
   <form id="login-email" hidden>
-    <label for="login-email-input">Eller log ind med din e-mail (fx navn@regionh.dk)</label>
-    <div class="inline"><input type="email" id="login-email-input" required autocomplete="email" placeholder="navn@regionh.dk" maxlength="254"><button class="btn" type="submit" id="login-email-send">Send engangskode</button></div>
+    <label for="login-email-input" data-i18n="email.label">Eller log ind med din e-mail (fx navn@regionh.dk)</label>
+    <div class="inline"><input type="email" id="login-email-input" required autocomplete="email" placeholder="navn@regionh.dk" data-i18n-attr="placeholder:email.placeholder" maxlength="254"><button class="btn" type="submit" id="login-email-send" data-i18n="email.send">Send engangskode</button></div>
   </form>
   <div id="login-email-captcha" hidden></div>
   <form id="login-email-verify" hidden>
-    <p class="hint">Kode sendt til <strong id="login-email-target"></strong>. Find koden i din mail, og skriv den her.</p>
-    <label for="login-email-code">Sekscifret engangskode</label>
-    <div class="inline"><input id="login-email-code" inputmode="numeric" autocomplete="one-time-code" required><button class="btn" type="submit" id="login-email-confirm">Log ind</button></div>
+    <p class="hint"><span data-i18n="email.sentTo">Kode sendt til</span> <strong id="login-email-target"></strong>. <span data-i18n="email.findCode">Find koden i din mail, og skriv den her.</span></p>
+    <label for="login-email-code" data-i18n="email.codeLabel">Engangskode fra mailen</label>
+    <div class="inline"><input id="login-email-code" inputmode="numeric" autocomplete="one-time-code" maxlength="14" required><button class="btn" type="submit" id="login-email-confirm" data-i18n="email.confirm">Log ind</button></div>
     <button class="btn" type="button" id="login-email-resend" disabled>Send ny kode (60 s)</button>
-    <button class="linklike" type="button" id="login-email-reset">Brug en anden e-mailadresse</button>
+    <button class="linklike" type="button" id="login-email-reset" data-i18n="email.reset">Brug en anden e-mailadresse</button>
   </form>
   <p class="hint" id="login-msg" role="status"></p>
 </dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="vendor/supabase.js" defer></script>
 <script src="config.js" defer></script>
+<script src="i18n.js" defer></script>
 <script src="app.js" defer></script>
 <script src="timeline.js" defer></script>
 <script src="email-login.js" defer></script>
