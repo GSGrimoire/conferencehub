@@ -13,14 +13,15 @@ const db = new PGlite();
 
 // Supabase-lignende udgangspunkt: roller, auth.users, auth.uid() og standardrettigheder.
 await db.exec(`
-  create role anon nologin; create role authenticated nologin;
+  create role anon nologin; create role authenticated nologin; create role service_role nologin bypassrls;
   create schema auth;
   create table auth.users (id uuid primary key, email text, raw_user_meta_data jsonb not null default '{}');
   create function auth.uid() returns uuid language sql stable as $$
     select nullif(current_setting('request.jwt.claim.sub', true), '')::uuid $$;
   grant usage on schema public, auth to anon, authenticated;
   grant execute on function auth.uid() to anon, authenticated;
-  alter default privileges in schema public grant all on tables to anon, authenticated;
+  alter default privileges in schema public grant all on tables to anon, authenticated, service_role;
+  grant usage on schema public to service_role;
   alter default privileges in schema public grant all on sequences to anon, authenticated;
   alter default privileges in schema public grant execute on functions to anon, authenticated;
 `);
@@ -139,6 +140,75 @@ await check("gruppe med tre medlemmer: længst siddende bliver admin", async () 
   assert.equal(members.find(m => m.user_id === E).role, "admin");
   assert.equal(members.find(m => m.user_id === F).role, "member");
   assert.equal((await rows("select count(*)::int n from groups where id = $1", [g]))[0].n, 1);
+});
+
+// Synkronisering af kataloget (sync_catalogue_snapshot), kaldt som service_role.
+const sha = (c) => c.repeat(40);
+const snapshot = (rev, start, quote = "Kilde") => [
+  JSON.stringify(rev),
+  JSON.stringify([{ id: "x", name: "X" }]),
+  JSON.stringify([{ id: "x-2027", series_id: "x", name: "X 2027", start_date: start }]),
+  JSON.stringify([{ edition_id: "x-2027", field: "start", value: start, source_url: "https://x.example.org/", quote, fetched_at: "2026-12-01" }]),
+];
+const syncAs = async (role, args) => {
+  await db.exec(`set role ${role}`);
+  try { return (await db.query("select public.sync_catalogue_snapshot($1::jsonb, $2::jsonb, $3::jsonb, $4::jsonb) as r", args)).rows[0].r; }
+  finally { await db.exec("reset role"); }
+};
+const catalogue = async () => ({
+  start: (await rows("select start_date::text s from editions where id = 'x-2027'"))[0].s,
+  evidence: (await rows("select value, quote from evidence order by id")).map((r) => `${r.value}:${r.quote}`),
+  revision: (await rows("select revision_sha from catalogue_sync_state"))[0]?.revision_sha ?? null,
+});
+const r1 = { sha: sha("1"), committed_at: "2026-12-01T10:00:00+01:00" };
+const r0 = { sha: sha("0"), committed_at: "2026-11-30T10:00:00Z" };
+const r2 = { sha: sha("2"), committed_at: "2026-12-02T08:00:00Z" };
+
+await check("synkronisering: kun service_role kan kalde den, og tilstanden er skjult", async () => {
+  await assert.rejects(syncAs("anon", snapshot(r1, "2027-06-01")), /permission denied/);
+  await assert.rejects(syncAs("authenticated", snapshot(r1, "2027-06-01")), /permission denied/);
+  for (const role of ["anon", "authenticated"]) {
+    assert.equal((await rows("select has_table_privilege($1, 'public.catalogue_sync_state', 'SELECT') ok", [role]))[0].ok, false);
+  }
+  assert.equal(await syncAs("service_role", snapshot(r1, "2027-06-01")), "applied");
+  assert.deepEqual(await catalogue(), { start: "2027-06-01", evidence: ["2027-06-01:Kilde"], revision: sha("1") });
+});
+
+await check("synkronisering: ældre revision afvises uden ændringer; samme revision kan gentages", async () => {
+  assert.equal(await syncAs("service_role", snapshot(r0, "2027-05-01", "Gammel")), "stale");
+  assert.deepEqual(await catalogue(), { start: "2027-06-01", evidence: ["2027-06-01:Kilde"], revision: sha("1") });
+  assert.equal(await syncAs("service_role", snapshot(r1, "2027-06-01")), "applied");
+  await assert.rejects(syncAs("service_role", snapshot({ ...r1, sha: sha("9") }, "2027-06-01")), /conflicting_catalogue_revision/);
+  assert.equal(await syncAs("service_role", snapshot(r2, "2027-06-03", "Ny")), "applied");
+  assert.deepEqual(await catalogue(), { start: "2027-06-03", evidence: ["2027-06-03:Ny"], revision: sha("2") });
+});
+
+await check("synkronisering: ugyldige beviser ruller hele kataloget tilbage", async () => {
+  const before = await catalogue();
+  const r3 = { sha: sha("3"), committed_at: "2026-12-03T08:00:00Z" };
+  const bad = (mutate) => { const a = snapshot(r3, "2027-07-01"); const ev = JSON.parse(a[3]); mutate(ev[0]); a[3] = JSON.stringify(ev); return a; };
+  for (const mutate of [
+    (e) => { e.edition_id = "absent-from-source"; },
+    (e) => { e.value = "not a date"; },
+    (e) => { e.value = "2027-02-30"; },
+    (e) => { e.field = "venue"; e.value = "  "; },
+    (e) => { e.source_url = "https:// "; },
+    (e) => { e.source_url = "https://user:pw@x.example.org/"; },
+    (e) => { e.source_url = "https://127.0.0.1/"; },
+    (e) => { e.quote = "   "; },
+  ]) {
+    await assert.rejects(syncAs("service_role", bad(mutate)), /invalid_evidence_snapshot_row|invalid input syntax|out of range/);
+  }
+  await assert.rejects(syncAs("service_role", [JSON.stringify({ sha: "x", committed_at: "i går" }), ...snapshot(r3, "2027-07-01").slice(1)]), /invalid_catalogue_revision/);
+  await assert.rejects(syncAs("service_role", snapshot(r3, "2027-07-01").map((v, i) => i === 3 ? "[]" : v)), /invalid_evidence_snapshot_size/);
+  assert.deepEqual(await catalogue(), before);
+  // Historiske datoer og "ikke offentliggjort" (null) er gyldige beviser.
+  const ok = snapshot(r3, "2027-07-01");
+  ok[3] = JSON.stringify([
+    { edition_id: "x-2027", field: "abstract_deadline", value: "2026-01-15", source_url: "https://x.example.org/a", quote: "Deadline", fetched_at: "2026-12-01" },
+    { edition_id: "x-2027", field: "registration_deadline", value: null, source_url: "https://x.example.org/b", quote: "TBA", fetched_at: "2026-12-01" },
+  ]);
+  assert.equal(await syncAs("service_role", ok), "applied");
 });
 
 console.log(`\n${passed} databasetests bestået`);
