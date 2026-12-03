@@ -6,7 +6,6 @@ const MONTHS = ["jan.", "feb.", "mar.", "apr.", "maj", "jun.", "jul.", "aug.", "
 const MONTHS_LONG = ["januar", "februar", "marts", "april", "maj", "juni", "juli", "august", "september", "oktober", "november", "december"];
 const SOON_DAYS = 42;          // frister inden for 6 uger fremhæves
 const NEAR_MONTHS = 8;         // "Snarligt" = starter inden for 8 måneder
-const PAST_DAYS = 270;         // "Overstået" viser de sidste ca. 9 måneder
 
 const TOPICS = [
   { key: "all", label: "Alle" },
@@ -187,7 +186,7 @@ function render() {
   const soon = [], far = [], past = [];
   for (const e of list) {
     const end = dayOf(e.end || e.start), start = dayOf(e.start);
-    if (end < state.today) { if (state.today - end <= PAST_DAYS) past.push(e); }
+    if (end < state.today) past.push(e);
     else if (start <= nearEnd) soon.push(e);
     else far.push(e);
   }
