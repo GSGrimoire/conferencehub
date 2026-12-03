@@ -2,22 +2,61 @@
 "use strict";
 (() => {
   const RESEND_WAIT_MS = 60_000;
+  // Supabase lader projektet vælge kodelængde 6–10 cifre (Authentication → Providers → Email → OTP length).
+  // Det live projekt sender 8 cifre; vi accepterer hele intervallet, så siden ikke afhænger af indstillingen.
+  const CODE_PATTERN = /^\d{6,10}$/;
+
+  // Egne tekster, så modulet også virker (og kan testes) uden site/i18n.js. Sproget følger CH_I18N.
+  const STR = {
+    da: {
+      rate: "For mange forsøg. Vent mindst ét minut, før du prøver igen.",
+      badCode: "Koden er forkert eller udløbet. Kontrollér koden, eller bed om en ny.",
+      badEmail: "E-mailadressen er ikke gyldig. Kontrollér adressen og prøv igen.",
+      verifyFail: "Kunne ikke kontrollere koden. Prøv igen eller bed om en ny kode.",
+      sendFail: "Kunne ikke sende en kode. Kontrollér adressen og prøv senere.",
+      resend: "Send ny kode", resendWait: "Send ny kode ({s} s)",
+      wait: "Vent {s} sekunder, før du beder om en ny kode.",
+      captcha: "Gennemfør sikkerhedskontrollen, og prøv igen.",
+      sending: "Sender engangskode…",
+      sent: "Koden er sendt. Den er gyldig i 10 minutter.",
+      codeFormat: "Skriv koden fra din mail. Den består af 6–10 cifre.",
+      verifying: "Kontrollerer engangskode…",
+      done: "Du er logget ind.",
+      captchaFail: "Sikkerhedskontrollen kunne ikke indlæses. Luk dialogen, og prøv igen.",
+    },
+    en: {
+      rate: "Too many attempts. Wait at least one minute before you try again.",
+      badCode: "The code is wrong or has expired. Check the code, or ask for a new one.",
+      badEmail: "The email address is not valid. Check the address and try again.",
+      verifyFail: "Could not check the code. Try again or ask for a new code.",
+      sendFail: "Could not send a code. Check the address and try again later.",
+      resend: "Send a new code", resendWait: "Send a new code ({s} s)",
+      wait: "Wait {s} seconds before you ask for a new code.",
+      captcha: "Complete the security check and try again.",
+      sending: "Sending sign-in code…",
+      sent: "The code is sent. It is valid for 10 minutes.",
+      codeFormat: "Enter the code from your email. It has 6–10 digits.",
+      verifying: "Checking sign-in code…",
+      done: "You are signed in.",
+      captchaFail: "The security check could not load. Close the dialog and try again.",
+    },
+  };
+  const lang = () => (STR[window.CH_I18N?.lang] ? window.CH_I18N.lang : "da");
+  const tr = (key, vars) => STR[lang()][key].replace(/\{(\w+)\}/g, (m, k) => (vars && k in vars ? String(vars[k]) : m));
 
   function emailError(error, phase) {
     const code = String(error?.code || "").toLowerCase();
     const text = String(error?.message || "").toLowerCase();
     if (/rate_limit|too_many_requests|429/.test(code) || /rate limit|too many requests|after 60 seconds|seconds.*wait/.test(text)) {
-      return "For mange forsøg. Vent mindst ét minut, før du prøver igen.";
+      return tr("rate");
     }
     if (phase === "verify" && (/expired|invalid|token/.test(code) || /expired|invalid|token|otp/.test(text))) {
-      return "Koden er forkert eller udløbet. Kontrollér koden, eller bed om en ny.";
+      return tr("badCode");
     }
     if (phase === "send" && (/email_address_invalid/.test(code) || /invalid email/.test(text))) {
-      return "E-mailadressen er ikke gyldig. Kontrollér adressen og prøv igen.";
+      return tr("badEmail");
     }
-    return phase === "verify"
-      ? "Kunne ikke kontrollere koden. Prøv igen eller bed om en ny kode."
-      : "Kunne ikke sende en kode. Kontrollér adressen og prøv senere.";
+    return phase === "verify" ? tr("verifyFail") : tr("sendFail");
   }
 
   function setup(auth, { captcha, doc = document, clock = {} }) {
@@ -49,7 +88,7 @@
 
     function updateResend() {
       const remaining = Math.max(0, Math.ceil((resendAvailableAt - now()) / 1000));
-      resendButton.textContent = remaining ? `Send ny kode (${remaining} s)` : "Send ny kode";
+      resendButton.textContent = remaining ? tr("resendWait", { s: remaining }) : tr("resend");
       resendButton.disabled = remaining > 0 || sending || verifying;
       if (!remaining && timer !== null) {
         stopInterval(timer);
@@ -68,20 +107,20 @@
       if (sending || verifying || !email) return;
       const remaining = lastSentEmail === email ? Math.max(0, Math.ceil((resendAvailableAt - now()) / 1000)) : 0;
       if (remaining > 0) {
-        message.textContent = `Vent ${remaining} sekunder, før du beder om en ny kode.`;
+        message.textContent = tr("wait", { s: remaining });
         updateResend();
         return;
       }
       const captchaToken = captcha.getResponse();
       if (!captchaToken) {
-        message.textContent = "Gennemfør sikkerhedskontrollen, og prøv igen.";
+        message.textContent = tr("captcha");
         return;
       }
       const requestGeneration = generation;
       sending = true;
       sendButton.disabled = true;
       resendButton.disabled = true;
-      message.textContent = "Sender engangskode…";
+      message.textContent = tr("sending");
       try {
         const { error } = await auth.signInWithOtp({ email, options: { shouldCreateUser: true, captchaToken } });
         if (error) throw error;
@@ -94,7 +133,7 @@
         verifyForm.hidden = false;
         codeInput.value = "";
         codeInput.focus();
-        message.textContent = "Koden er sendt. Den er gyldig i 10 minutter.";
+        message.textContent = tr("sent");
         countdown();
       } catch (error) {
         if (requestGeneration === generation) message.textContent = emailError(error, "send");
@@ -133,21 +172,22 @@
 
     verifyForm.onsubmit = async (event) => {
       event.preventDefault();
-      const token = codeInput.value.replace(/\s/g, "");
+      // Mellemrum og bindestreger (fx "1234 5678" eller "1234-5678") fjernes før kontrollen.
+      const token = codeInput.value.replace(/[\s-]/g, "");
       if (verifying || sending) return;
-      if (!pendingEmail || !/^\d{6}$/.test(token)) {
-        message.textContent = "Skriv den sekscifrede kode fra din mail.";
+      if (!pendingEmail || !CODE_PATTERN.test(token)) {
+        message.textContent = tr("codeFormat");
         return;
       }
       const requestGeneration = generation;
       verifying = true;
       verifyButton.disabled = true;
       updateResend();
-      message.textContent = "Kontrollerer engangskode…";
+      message.textContent = tr("verifying");
       try {
         const { error } = await auth.verifyOtp({ email: pendingEmail, token, type: "email" });
         if (error) throw error;
-        if (requestGeneration === generation) message.textContent = "Du er logget ind.";
+        if (requestGeneration === generation) message.textContent = tr("done");
       } catch (error) {
         if (requestGeneration === generation) message.textContent = emailError(error, "verify");
       } finally {
@@ -161,7 +201,8 @@
     form.hidden = false;
     verifyForm.hidden = true;
     updateResend();
-    return { reset };
+    // Kaldes ved sprogskift, så knappen "Send ny kode" følger med.
+    return { reset, refresh: updateResend };
   }
 
   function createCaptcha(container, siteKey) {
@@ -198,13 +239,13 @@
           widget = api.render(container, {
             sitekey: siteKey,
             action: "email_code",
-            language: "da",
+            language: lang(),
             size: "compact",
             appearance: "interaction-only",
             "response-field": false,
           });
         } catch {
-          if (wanted) container.textContent = "Sikkerhedskontrollen kunne ikke indlæses. Luk dialogen, og prøv igen.";
+          if (wanted) container.textContent = tr("captchaFail");
         }
       },
       close() {
