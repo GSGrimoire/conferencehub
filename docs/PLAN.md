@@ -59,6 +59,7 @@ Alle regler håndhæves i databasen med rækkesikkerhed (RLS), ikke kun på side
 - Forslag kan ikke godkendes af brugeren selv.
 - Under review: Flyt kalendertokens til en ejerbeskyttet tabel, og begræns lister over gruppemedlemmer til brugerens egne grupper. Eksisterende kalendertokens overføres; der er endnu intet kalenderabonnement.
 - Under review: Databasen begrænser nye grupper til 10 pr. opretter og 250 i alt. Konferenceforslag begrænses til 5 pr. konto og 100 i alt pr. døgn (UTC). Forslag venter fortsat på manuel kontrol.
+- Under review: Gruppekvoten håndhæves af en trigger på `groups`, så også et gammelt `create_group`-kald under migrationen tæller med (`tests/db/cutover.check.mjs`). Forslag skal have et synligt navn uden styretegn og et link med et almindeligt domænenavn (ingen brugernavn, IP-adresse eller localhost). Links hentes aldrig automatisk; redaktøren læser dem.
 - Den publishable key i `site/config.js` er offentlig af design. Secret key ligger kun i GitHub-secrets.
 
 ## Overvågning
