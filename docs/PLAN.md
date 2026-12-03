@@ -1,6 +1,6 @@
 # ConferenceHub: plan, beslutninger og status
 
-Opdateret 16. november 2026.
+Opdateret 3. december 2026.
 
 - Opgaver og ansvarlige: Asana-projektet [ConferenceHub](https://app.asana.com/1/1199525921817881/project/1220566207179174)
 - Fuld plan for version 1: [plandokument](https://claude.ai/artifact/DdEGUCu7NkkLsE1WwgLfk7)
@@ -26,6 +26,9 @@ En kurateret oversigt over konferencer i plastik- og rekonstruktiv kirurgi, hvor
 | 16. nov. 2026 | Gratis drift: Cloudflare (siden) og Supabase gratis (login og database). GitHub Actions-minutterne er brugt op til 1. dec., så alt bygges og kontrolleres lokalt, og overvågningen kører i Claude-redaktørens opgave |
 | 16. nov. 2026 | Den månedlige Excel-opgave stoppes, når platformen er klar |
 | 16. nov. 2026 | Asana-opgaver til Gus lægges både i ConferenceHub → "Til Gus" og i Gustav Day To Day → "Vigtigste opgave, 25 min". Gus ser kun Day To Day |
+| 23. nov. 2026 | Pilotønske: bevar Google-login og tilbyd engangskode via e-mail (også @regionh.dk). Kode og test forberedt på særskilt udviklingsbranch; produktionsfunktion forbliver slået fra, indtil verificeret mailafsender, skabelon, integrationstest og Full review er gennemført. [Opsætning](EMAIL_LOGIN.md). |
+| 23. nov. 2026 | Claude gennemførte uafhængig Full review af e-mail-login (SHA 4cb9063): **REVISE PLAN**. Krav: nybruger-skabelon, kodeudløb 600 s, reel server-side rollback, genafsendelse og dialogreset. Disse rettelser er forberedt på samme featurebranch; **anden review og live-test mangler**. [Review](reviews/2026-11-23-pr6-claude.md). |
+| 3. dec. 2026 | E-mail-login udgives alene fra `main` (Gus' valg), uden kontosletningen fra `test`. Kildegodkendt af Claude på `bd7a9dc` (PR #6). Formularen vises først, når Turnstile-nøglen står i `site/config.js`. Privatlivssiden ligger stadig kun på `test` |
 
 ## Arkitektur
 
@@ -76,7 +79,7 @@ Alle regler håndhæves i databasen med rækkesikkerhed (RLS), ikke kun på side
 | Fase 2: overvågning (html, pdf) | Ugentlig fra 16. nov.; køres lokalt indtil redaktøren er planlagt |
 | Fase 2: redaktørens kontrol og godkendelsesliste | Bygget og testet lokalt 16. nov. |
 | Fase 2: redaktøren som planlagt opgave, seriesider, browserhentning | Mangler |
-| Fase 3 beta: login, grupper, deltagelse, Vis aktivitet, forslag | Bygget; Google-login er ikke slået til i Supabase (16. nov.: "provider is not enabled") |
+| Fase 3 beta: login, grupper, deltagelse, Vis aktivitet, forslag | Bygget; Google-login slået til i Supabase 3. dec. 2026 |
 | Privatlivsside og "slet min konto" | I gang på `test` |
-| Mail-login, personligt kalenderfeed, admin-side | Mangler |
+| Mail-login, personligt kalenderfeed, admin-side | E-mail-kode-login udgivet på `main` 3. dec. 2026 (kildegodkendt på `bd7a9dc`). Vises, når Turnstile-nøglen står i `site/config.js`, og kræver Gmail-SMTP, skabeloner og Attack Protection i Supabase (`docs/EMAIL_LOGIN.md`). Kalenderfeed og admin-side mangler. |
 | Supabase-synkronisering | Venter på GitHub Actions-minutter (1. dec.); siden læser data direkte fra repo'et og påvirkes ikke |
