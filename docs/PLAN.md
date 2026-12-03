@@ -81,6 +81,6 @@ Alle regler håndhæves i databasen med rækkesikkerhed (RLS), ikke kun på side
 | Fase 2: redaktørens kontrol og godkendelsesliste | Bygget og testet lokalt 16. nov. |
 | Fase 2: redaktøren som planlagt opgave, seriesider, browserhentning | Mangler |
 | Fase 3 beta: login, grupper, deltagelse, Vis aktivitet, forslag | Bygget; Google-login slået til i Supabase 3. dec. 2026 |
-| Privatlivsside og "slet min konto" | I gang på `test` |
+| Privatliv og kontosletning | Privatlivsoplysning og begrænset læseadgang til profilfelter gennemgås særskilt. Kontosletning afventer fortsat. Navn på den dataansvarlige, behandlingsgrundlag og opbevaringsperioder skal bekræftes inden invitationer til pilotgruppen. |
 | Mail-login, personligt kalenderfeed, admin-side | E-mail-kode-login udgivet på `main` 3. dec. 2026 (kildegodkendt på `bd7a9dc`). Vises, når Turnstile-nøglen står i `site/config.js`, og kræver Gmail-SMTP, skabeloner og Attack Protection i Supabase (`docs/EMAIL_LOGIN.md`). Kalenderfeed og admin-side mangler. |
 | Supabase-synkronisering | Venter på GitHub Actions-minutter (1. dec.); siden læser data direkte fra repo'et og påvirkes ikke |
