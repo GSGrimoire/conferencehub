@@ -78,7 +78,10 @@ function nextDeadline(e) {
   }
   return best;
 }
-const searchText = (s) => s.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "").replace(/ø/g, "o").replace(/æ/g, "ae");
+// Danske stavemåder uden særtegn: ø = oe = o, å = aa = a, æ = ae. Samme foldning bruges
+// på søgeord og tekst, så "Koebenhavn" finder København og "Aarhus" finder Århus.
+const searchText = (s) => s.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "")
+  .replace(/ø/g, "o").replace(/æ/g, "ae").replace(/oe/g, "o").replace(/aa/g, "a");
 function matches(e) {
   const topics = TOPIC_MAP[e.topic] || [];
   if (state.topic !== "all" && !topics.includes(state.topic)) return false;
@@ -141,15 +144,23 @@ function row(e) {
   else next = `<span class="none">Ingen kendt frist</span>`;
 
   // Kilde pr. felt: ordret citat fra konferencens egen side (data/evidence.json).
-  const src = (field) => {
-    const ev = state.evidence[`${e.id}|${field}`];
-    if (!ev) return "";
-    const url = webLink(ev.source_url);
-    return ` <details class="evidence"><summary>Se kilde</summary>
+  // Flere felter kan dele en linje (start og slut); samme citat fra samme side vises én gang.
+  const src = (...fields) => {
+    const seen = new Set();
+    return fields.map((field) => state.evidence[`${e.id}|${field}`]).filter((ev) => {
+      if (!ev) return false;
+      const key = `${ev.source_url}\n${ev.quote}`;
+      if (seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    }).map((ev) => {
+      const url = webLink(ev.source_url);
+      return ` <details class="evidence"><summary>Se kilde</summary>
       <blockquote>${esc(ev.quote)}</blockquote>${url ? `<a href="${esc(url)}" rel="noopener">Åbn kilden</a>` : ""}
     </details>`;
+    }).join("");
   };
-  const dl = [["Dato", esc(fmtRange(e.start, e.end)) + src("start")], ["Sted", esc(e.venue || "Ikke offentliggjort") + src("venue")]];
+  const dl = [["Dato", esc(fmtRange(e.start, e.end)) + src("start", "end")], ["Sted", esc(e.venue || "Ikke offentliggjort") + src("venue")]];
   if (e.status === "announced") dl.unshift(["Status", "Annonceret"]);
   for (const [field, label] of DEADLINES) {
     const note = (e.deadline_notes || {})[field.replace("_deadline", "")];
