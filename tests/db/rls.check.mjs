@@ -25,6 +25,12 @@ await db.exec(`
   alter default privileges in schema public grant all on tables to anon, authenticated;
   alter default privileges in schema public grant all on sequences to anon, authenticated;
   alter default privileges in schema public grant execute on functions to anon, authenticated;
+  -- Worst case for the private schema: it already exists and hands out everything by default.
+  -- The migrations must still keep its tables and functions away from the API roles.
+  create schema conferencehub_private;
+  grant usage on schema conferencehub_private to anon, authenticated;
+  alter default privileges in schema conferencehub_private grant all on tables to anon, authenticated;
+  alter default privileges in schema conferencehub_private grant execute on functions to anon, authenticated;
 `);
 const dir = new URL("../../supabase/migrations/", import.meta.url);
 for (const f of readdirSync(dir).filter((f) => f.endsWith(".sql")).sort()) {
@@ -208,6 +214,63 @@ await check("forslagsgrænser gælder pr. bruger og optæller kun gennemførte f
   `);
   await send(B, "Et forslag næste dag");
   assert.equal((await rows("select used from conferencehub_private.suggestion_daily_total"))[0].used, 1);
+});
+
+await check("kalendertoken forbliver privat ved Vis aktivitet: alle og fælles gruppe", async () => {
+  const D = "00000000-0000-4000-8000-0000000000d1";
+  await db.query("insert into auth.users (id, email) values ($1, 'd1@example.org')", [D]);
+  await db.query("update profiles set activity_visibility = 'all' where id = $1", [D]);
+  const g = (await one(D, "select create_group('Fælles') as id")).id;
+  await as(B, "select join_group($1)", [await code(g)]);
+  assert.equal((await one(B, "select display_name from profiles where id = $1", [D])).display_name, "d1");
+  assert.deepEqual((await as(B, "select user_id from calendar_tokens order by user_id")).rows, [{ user_id: B }]);
+  assert.equal((await as(B, "select token from calendar_tokens where user_id = $1", [D])).rows.length, 0);
+});
+
+await check("privat skema: ingen tabeladgang eller triggerkald for API-rollerne", async () => {
+  for (const t of ["group_creators", "group_creation_lock", "suggestion_daily_total", "suggestion_daily_by_user"]) {
+    for (const role of ["anon", "authenticated"]) {
+      for (const priv of ["SELECT", "INSERT", "UPDATE", "DELETE"]) {
+        assert.equal((await rows(`select has_table_privilege($1, $2, $3) as ok`, [role, `conferencehub_private.${t}`, priv]))[0].ok, false, `${role} ${priv} ${t}`);
+      }
+    }
+  }
+  await assert.rejects(as(B, "select * from conferencehub_private.group_creators"), /permission denied/);
+  await assert.rejects(as(B, "update conferencehub_private.suggestion_daily_by_user set used = 1"), /permission denied/);
+  for (const f of ["enforce_group_quota()", "limit_suggestion_write()", "create_calendar_token()"]) {
+    for (const role of ["anon", "authenticated"]) {
+      assert.equal((await rows(`select has_function_privilege($1, $2, 'EXECUTE') as ok`, [role, `conferencehub_private.${f}`]))[0].ok, false, `${role} ${f}`);
+    }
+  }
+});
+
+await check("grupper kan kun oprettes gennem create_group, og hver gruppe har en opretter", async () => {
+  await assert.rejects(as(B, "insert into groups (name) values ('Uden om')"), /permission denied/);
+  await assert.rejects(as(null, "insert into groups (name) values ('Uden om')"), /permission denied/);
+  // Kun grupper, hvis opretter har slettet sin konto, står uden opretter (og tæller ikke for nogen).
+  assert.deepEqual((await rows(`select name from groups g
+    where not exists (select 1 from conferencehub_private.group_creators c where c.group_id = g.id)
+    order by name`)).map((r) => r.name), ["Herlev Plastik", "Tre medlemmer"]);
+});
+
+await check("forslag: blanke navne, styretegn og usædvanlige links afvises", async () => {
+  const E = "00000000-0000-4000-8000-0000000000e1";
+  await db.query("insert into auth.users (id, email) values ($1, 'e1@example.org')", [E]);
+  const send = (name, url = null) =>
+    as(E, "insert into suggestions (user_id, name, url) values ($1, $2, $3)", [E, name, url]);
+  for (const name of ["\t\n", "   ", "\u00a0\u3000", "Navn\u0007", "Navn\nmed linjeskift"]) {
+    await assert.rejects(send(name), /suggestions_input_limits/, JSON.stringify(name));
+  }
+  for (const url of ["https://@", "https://:", "https://user:pw@example.org/", "https://@example.org",
+    "http://localhost/", "http://127.0.0.1/x", "https://[::1]/", "https://example", "https://-bad.example.org/",
+    "javascript:alert(1)", "https://example.org/a b", "ftp://example.org/", "https:// "]) {
+    await assert.rejects(send(null, url), /suggestions_input_limits/, url);
+  }
+  // Grænsen er fem pr. dag; ovenstående afvisninger har ikke brugt af kvoten.
+  await send("Nordisk kongres", "https://www.example.org/kongres-2027?sprog=da#program");
+  await send(null, "http://example.org:8080/");
+  await send("Æblekonference");
+  assert.equal((await rows("select used from conferencehub_private.suggestion_daily_by_user where user_id = $1", [E]))[0].used, 3);
 });
 
 console.log(`\n${passed} databasetests bestået`);
