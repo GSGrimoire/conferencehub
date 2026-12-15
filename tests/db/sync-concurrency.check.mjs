@@ -63,12 +63,14 @@ for (const f of readdirSync(dir).filter((f) => f.endsWith(".sql")).sort()) {
   await admin.query(readFileSync(new URL(f, dir), "utf8"));
 }
 
-const sync = (client, n, start) => client.query(
+// Revision n: commit "n" * 40 with generation n (see the migration). quote defaults to the
+// revision, so the same n always sends the same payload.
+const sync = (client, n, start, { generation = n, quote = `Revision ${n}` } = {}) => client.query(
   "select public.sync_catalogue_snapshot($1::jsonb, $2::jsonb, $3::jsonb, $4::jsonb) as r", [
-    JSON.stringify({ sha: String(n).repeat(40), committed_at: `2026-12-0${n}T10:00:00Z` }),
+    JSON.stringify({ sha: String(n).repeat(40), generation }),
     JSON.stringify([{ id: "x", name: "X" }]),
     JSON.stringify([{ id: "x-2027", series_id: "x", name: "X 2027", start_date: start }]),
-    JSON.stringify([{ edition_id: "x-2027", field: "start", value: start, source_url: "https://x.example.org/", quote: `Revision ${n}`, fetched_at: "2026-12-01" }]),
+    JSON.stringify([{ edition_id: "x-2027", field: "start", value: start, source_url: "https://x.example.org/", quote, fetched_at: "2026-12-01" }]),
   ]).then((r) => r.rows[0].r);
 const state = async () => {
   const { rows } = await admin.query(`select e.start_date::text start, v.value, v.quote, s.revision_sha
@@ -109,13 +111,49 @@ try {
     const writer = await connect("service_role");
     await assert.rejects(writer.query(
       "select public.sync_catalogue_snapshot($1::jsonb, $2::jsonb, $3::jsonb, $4::jsonb)", [
-        JSON.stringify({ sha: "5".repeat(40), committed_at: "2026-12-05T10:00:00Z" }),
+        JSON.stringify({ sha: "5".repeat(40), generation: 5 }),
         JSON.stringify([{ id: "x", name: "X" }]),
         JSON.stringify([{ id: "x-2027", series_id: "missing-series", name: "X 2027", start_date: "2027-06-05" }]),
         JSON.stringify([{ edition_id: "x-2027", field: "start", value: "2027-06-05", source_url: "https://x.example.org/", quote: "Revision 5", fetched_at: "2026-12-01" }]),
       ]), /foreign key/);
     assert.equal((await state())[0].quote, "Revision 4");
     await writer.end();
+  });
+
+  await check("samme kørsel to gange samtidig: den ventende svarer 'unchanged'", async () => {
+    const first = await connect("service_role"), retry = await connect("service_role");
+    await first.query("begin");
+    assert.equal(await sync(first, 6, "2027-06-06"), "applied");
+    const late = sync(retry, 6, "2027-06-06");
+    await waitUntilBlocked(admin, retry.processID);
+    await first.query("commit");
+    assert.equal(await late, "unchanged");
+    assert.deepEqual(await state(), [{ start: "2027-06-06", value: "2027-06-06", quote: "Revision 6", revision_sha: "6".repeat(40) }]);
+    await Promise.all([first.end(), retry.end()]);
+  });
+
+  await check("samme kørsel, mens et første forsøg rulles tilbage: gentagelsen udgives", async () => {
+    const first = await connect("service_role"), retry = await connect("service_role");
+    await first.query("begin");
+    assert.equal(await sync(first, 7, "2027-06-07"), "applied");
+    const late = sync(retry, 7, "2027-06-07");
+    await waitUntilBlocked(admin, retry.processID);
+    await first.query("rollback");
+    assert.equal(await late, "applied");
+    assert.deepEqual(await state(), [{ start: "2027-06-07", value: "2027-06-07", quote: "Revision 7", revision_sha: "7".repeat(40) }]);
+    await Promise.all([first.end(), retry.end()]);
+  });
+
+  await check("to forskellige commits med samme generation samtidig: den anden afvises", async () => {
+    const one = await connect("service_role"), other = await connect("service_role");
+    await one.query("begin");
+    assert.equal(await sync(one, 8, "2027-06-08"), "applied");
+    const late = sync(other, 9, "2027-06-09", { generation: 8 });
+    await waitUntilBlocked(admin, other.processID);
+    await one.query("commit");
+    await assert.rejects(late, /conflicting_catalogue_revision/);
+    assert.deepEqual(await state(), [{ start: "2027-06-08", value: "2027-06-08", quote: "Revision 8", revision_sha: "8".repeat(40) }]);
+    await Promise.all([one.end(), other.end()]);
   });
 } finally {
   await admin.end();

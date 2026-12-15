@@ -18,19 +18,46 @@ const isCalendarDate = (value) => {
   return !Number.isNaN(date.getTime()) && date.toISOString().slice(0, 10) === value;
 };
 
-// The commit the data files were read from. The database refuses a snapshot whose
-// committer time is older than the one it already holds (see the migration).
+const SOURCE_REF = 'refs/heads/main';
+const DATA_FILES = ['data/series.json', 'data/editions.json', 'data/evidence.json'];
+const MAX_GENERATION = 999_999_999_999_999; // Matches the migration's 15-digit bound.
+const git = (args) => execFileSync('git', args, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
+
+// The commit the data files were read from, and its generation: the number of commits
+// reachable from it. Every descendant has a strictly larger generation, so a later
+// fast-forward of main is ordered after an earlier one even when committer clocks are
+// equal or reversed. The database orders snapshots by generation (see the migration).
 function checkRevision(revision) {
   if (!revision || !/^[0-9a-f]{40}$/.test(revision.sha || '') ||
-    !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(Z|[+-]\d{2}:\d{2})$/.test(revision.committed_at || '')) {
+    !Number.isSafeInteger(revision.generation) || revision.generation < 1 || revision.generation > MAX_GENERATION) {
     throw new Error('Invalid source revision');
   }
-  return { sha: revision.sha, committed_at: revision.committed_at };
+  return { sha: revision.sha, generation: revision.generation };
 }
 
-export function readGitRevision(run = (args) => execFileSync('git', args, { encoding: 'utf8' })) {
-  const [sha, committedAt] = run(['show', '-s', '--format=%H%n%cI', 'HEAD']).trim().split('\n');
-  return checkRevision({ sha, committed_at: committedAt });
+// Only a clean checkout of main is a production source. A shallow checkout (the default in
+// GitHub Actions) is completed first, because a generation counted on partial history is
+// wrong. Any failure here stops the run before the database is contacted.
+export function readGitRevision({ run = git, env = process.env } = {}) {
+  let ref = env.GITHUB_REF;
+  if (!ref) {
+    try { ref = run(['symbolic-ref', '-q', 'HEAD']).trim(); } catch { ref = 'detached HEAD'; }
+  }
+  if (ref !== SOURCE_REF) throw new Error(`Synchronization runs only from main, not ${ref}`);
+  const sha = run(['rev-parse', '--verify', 'HEAD^{commit}']).trim();
+  if (!/^[0-9a-f]{40}$/.test(sha)) throw new Error('Invalid source revision');
+  if (run(['status', '--porcelain', '--untracked-files=no', '--', ...DATA_FILES]).trim() !== '') {
+    throw new Error('Catalogue data has uncommitted changes; commit them or run from a clean checkout');
+  }
+  if (run(['rev-parse', '--is-shallow-repository']).trim() !== 'false') {
+    run(['fetch', '--quiet', '--no-tags', '--unshallow', 'origin', sha]);
+    if (run(['rev-parse', '--is-shallow-repository']).trim() !== 'false') {
+      throw new Error('Source history is incomplete; the generation cannot be counted');
+    }
+  }
+  const count = run(['--no-replace-objects', 'rev-list', '--count', sha]).trim();
+  if (!/^[1-9]\d{0,14}$/.test(count)) throw new Error('Invalid source revision');
+  return checkRevision({ sha, generation: Number(count) });
 }
 
 // editionIds: the editions in the same snapshot. Evidence for anything else is refused.
@@ -60,9 +87,13 @@ export function validateEvidenceSnapshot(raw, editionIds = null) {
     }
     let source;
     try { source = new URL(item.source_url); } catch { throw new Error(`Invalid evidence source URL in row ${index + 1}`); }
+    // The written link must be https://host followed by nothing or /, ? or #. That refuses
+    // every port, including :443, which the URL parser would otherwise drop silently.
+    const prefix = `https://${source.hostname}`;
+    const raw = item.source_url.toLowerCase();
     if (source.protocol !== 'https:' || source.username || source.password || source.port ||
       !PLAIN_HOST.test(source.hostname) || /[\s\u0000-\u001f\u007f]/.test(item.source_url) ||
-      !item.source_url.toLowerCase().startsWith(`https://${source.hostname}`)) {
+      !raw.startsWith(prefix) || !/^([/?#]|$)/.test(raw.slice(prefix.length))) {
       throw new Error(`Invalid evidence source URL in row ${index + 1}`);
     }
     return {
@@ -93,6 +124,8 @@ export async function runSync({
     throw new Error('Invalid Supabase endpoint');
   }
 
+  // The source revision first: the data files are read only from a clean checkout of main.
+  const revision = checkRevision(readRevision());
   // Validate *all* sources before the first remote write.
   const sourceSeries = readJson('data/series.json');
   const sourceEditions = readJson('data/editions.json');
@@ -104,7 +137,6 @@ export async function runSync({
     throw new Error('Invalid conference source arrays');
   }
   const evidence = validateEvidenceSnapshot(sourceEvidence, new Set(sourceEditions.map((e) => e.id)));
-  const revision = checkRevision(readRevision());
   const series = sourceSeries.map((s) => ({
     id: s.id, name: s.name, short_name: s.short_name ?? null,
     organiser: s.organiser ?? null, topics: s.topics ?? [], frequency: s.frequency ?? null,
@@ -116,7 +148,7 @@ export async function runSync({
     abstract_deadline: e.abstract_deadline ?? null, early_bird_deadline: e.early_bird_deadline ?? null,
     registration_deadline: e.registration_deadline ?? null, deadline_notes: e.deadline_notes ?? {},
     links: e.links ?? [], note: e.note ?? null, status: e.status ?? 'confirmed',
-    last_verified_at: e.last_verified_at ?? null, updated_at: new Date().toISOString(),
+    last_verified_at: e.last_verified_at ?? null,
   }));
   const headers = {
     apikey: key, 'content-type': 'application/json',
@@ -124,6 +156,8 @@ export async function runSync({
   };
   // One PostgREST function call is one database transaction: series, editions and
   // evidence are replaced together, or not at all. Older revisions are refused there.
+  // The payload depends only on the commit (the database sets updated_at), so a retry of
+  // the same commit sends the same payload and the database answers 'unchanged'.
   const response = await fetchImpl(`${url}/rest/v1/rpc/sync_catalogue_snapshot`, {
     method: 'POST', headers,
     body: JSON.stringify({ revision, series, editions, evidence }),
@@ -133,11 +167,15 @@ export async function runSync({
   const outcome = await response.json().catch(() => null);
   if (outcome === 'stale') {
     log(`Kilden ${revision.sha.slice(0, 7)} er ældre end den, databasen har; intet ændret.`);
-    return { skipped: false, stale: true, evidenceCount: 0 };
+    return { skipped: false, stale: true, unchanged: false, evidenceCount: 0 };
+  }
+  if (outcome === 'unchanged') {
+    log(`Kilden ${revision.sha.slice(0, 7)} er allerede synkroniseret; intet ændret.`);
+    return { skipped: false, stale: false, unchanged: true, evidenceCount: 0 };
   }
   if (outcome !== 'applied') throw new Error('Supabase synchronization returned an unexpected result');
   log(`series: ${series.length}, editions: ${editions.length}, evidence: ${evidence.length} rækker synkroniseret atomisk (${revision.sha.slice(0, 7)})`);
-  return { skipped: false, stale: false, evidenceCount: evidence.length };
+  return { skipped: false, stale: false, unchanged: false, evidenceCount: evidence.length };
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

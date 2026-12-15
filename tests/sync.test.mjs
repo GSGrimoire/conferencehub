@@ -1,7 +1,11 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdtempSync, mkdirSync, rmSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { runSync, validateEvidenceSnapshot, readGitRevision } from '../scripts/sync.mjs';
+import { acceptedSourceUrls, refusedSourceUrls } from './db/source-url-cases.mjs';
 
 const source = { edition_id: 'synthetic-2027', field: 'start', value: '2027-05-11',
   source_url: 'https://conference.example/2027', quote: 'Synthetic conference on 11 May 2027', fetched_at: '2026-11-28' };
@@ -13,7 +17,7 @@ const fixtureReader = (evidence = originals) => (path) => {
   if (path.endsWith('evidence.json')) return evidence;
   throw new Error('Unknown test source');
 };
-const revision = { sha: 'a'.repeat(40), committed_at: '2026-12-01T10:00:00+01:00' };
+const revision = { sha: 'a'.repeat(40), generation: 42 };
 const ok = (outcome = 'applied') => new Response(JSON.stringify(outcome), { status: 200, headers: { 'content-type': 'application/json' } });
 const use = (fetchImpl, readJson = fixtureReader(), readRevision = () => revision) =>
   runSync({ env, readJson, fetchImpl, readRevision, log: () => {} });
@@ -31,6 +35,8 @@ test('one RPC carries the revision and the whole catalogue; no table writes or D
   assert.deepEqual(body.revision, revision);
   assert.deepEqual(body.evidence, originals);
   assert.equal(body.editions[0].id, 'synthetic-2027');
+  // The database sets updated_at, so the payload depends only on the source commit.
+  assert.equal('updated_at' in body.editions[0], false);
   assert.equal(requests[0][1].headers.apikey, env.SUPABASE_SECRET_KEY);
   assert.equal(requests[0][1].headers.authorization, undefined);
 });
@@ -41,20 +47,119 @@ test('a snapshot the database reports as stale changes nothing and is not an err
   assert.equal(result.evidenceCount, 0);
 });
 
+test('same-commit retry: the payload is identical and "unchanged" is a success', async () => {
+  const bodies = [];
+  const fetchImpl = async (url, options) => { bodies.push(options.body); return ok(bodies.length === 1 ? 'applied' : 'unchanged'); };
+  const first = await use(fetchImpl);
+  await new Promise((r) => setTimeout(r, 5));
+  const retry = await use(fetchImpl);
+  assert.equal(bodies[0], bodies[1]);
+  assert.deepEqual([first.unchanged, retry.unchanged, retry.stale], [false, true, false]);
+  assert.equal(retry.evidenceCount, 0);
+});
+
 test('an unexpected RPC result is an error', async () => {
   await assert.rejects(use(async () => ok('maybe')), /unexpected result/);
   await assert.rejects(use(async () => new Response(null, { status: 204 })), /unexpected result/);
 });
 
-test('without a valid source revision nothing is sent', async () => {
-  let calls = 0;
-  for (const bad of [() => { throw new Error('not a git checkout'); }, () => ({ sha: 'abc', committed_at: 'now' })]) {
-    await assert.rejects(use(async () => { calls++; return ok(); }, fixtureReader(), bad));
+test('without a valid source revision nothing is read or sent', async () => {
+  let calls = 0, reads = 0;
+  const reader = (path) => { reads++; return fixtureReader()(path); };
+  for (const bad of [() => { throw new Error('not a git checkout'); }, () => ({ sha: 'abc', generation: 1 }),
+    () => ({ sha: 'b'.repeat(40), generation: 0 }), () => ({ sha: 'b'.repeat(40), generation: 1.5 }),
+    () => ({ sha: 'b'.repeat(40), generation: '7' }), () => ({ sha: 'b'.repeat(40), generation: 1e15 }),
+    () => ({ sha: 'b'.repeat(40), committed_at: '2026-12-01T09:00:00Z' })]) {
+    await assert.rejects(use(async () => { calls++; return ok(); }, reader, bad), /revision|git checkout/);
   }
-  assert.throws(() => readGitRevision(() => 'abc\nyesterday\n'), /revision/);
-  assert.deepEqual(readGitRevision(() => `${'b'.repeat(40)}\n2026-12-01T09:00:00Z\n`),
-    { sha: 'b'.repeat(40), committed_at: '2026-12-01T09:00:00Z' });
-  assert.equal(calls, 0);
+  assert.deepEqual([calls, reads], [0, 0]);
+});
+
+// A scripted git for readGitRevision. Answers by command; records every call.
+const fakeGit = ({ ref = 'refs/heads/main', dirty = '', shallow = ['false'], count = '17' } = {}) => {
+  const calls = [];
+  const run = (args) => {
+    calls.push(args.join(' '));
+    if (args[0] === 'symbolic-ref') { if (ref === null) throw new Error('detached'); return `${ref}\n`; }
+    if (args[0] === 'rev-parse' && args[1] === '--verify') return `${'b'.repeat(40)}\n`;
+    if (args[0] === 'status') return dirty;
+    if (args[1] === '--is-shallow-repository') return `${shallow.length > 1 ? shallow.shift() : shallow[0]}\n`;
+    if (args[0] === 'fetch') return '';
+    if (args[1] === 'rev-list') return `${count}\n`;
+    throw new Error(`unexpected git ${args.join(' ')}`);
+  };
+  return { run, calls };
+};
+
+test('the revision is the commit and its generation, read only from a clean main', () => {
+  assert.deepEqual(readGitRevision({ ...fakeGit(), env: {} }), { sha: 'b'.repeat(40), generation: 17 });
+  assert.deepEqual(readGitRevision({ ...fakeGit({ ref: 'refs/heads/other' }), env: { GITHUB_REF: 'refs/heads/main' } }),
+    { sha: 'b'.repeat(40), generation: 17 });
+  assert.throws(() => readGitRevision({ ...fakeGit(), env: { GITHUB_REF: 'refs/heads/test' } }), /only from main/);
+  assert.throws(() => readGitRevision({ ...fakeGit({ ref: 'refs/heads/feature' }), env: {} }), /only from main/);
+  assert.throws(() => readGitRevision({ ...fakeGit({ ref: null }), env: {} }), /only from main/);
+  assert.throws(() => readGitRevision({ ...fakeGit({ dirty: ' M data/evidence.json\n' }), env: {} }), /uncommitted/);
+  for (const count of ['0', '', 'x', '1000000000000000']) {
+    assert.throws(() => readGitRevision({ ...fakeGit({ count }), env: {} }), /revision/);
+  }
+});
+
+test('a shallow checkout is completed before counting, or the run stops', () => {
+  const completed = fakeGit({ shallow: ['true', 'false'] });
+  assert.equal(readGitRevision({ ...completed, env: {} }).generation, 17);
+  assert.ok(completed.calls.includes(`fetch --quiet --no-tags --unshallow origin ${'b'.repeat(40)}`));
+  assert.ok(completed.calls.indexOf(`fetch --quiet --no-tags --unshallow origin ${'b'.repeat(40)}`) <
+    completed.calls.findIndex((c) => c.includes('rev-list')));
+  const stuck = fakeGit({ shallow: ['true'] });
+  assert.throws(() => readGitRevision({ ...stuck, env: {} }), /incomplete/);
+  assert.equal(stuck.calls.some((c) => c.includes('rev-list')), false);
+});
+
+// Real git, synthetic history. Generations must rise along every fast-forward of main,
+// including same-second commits, a descendant with an earlier clock and a merge whose
+// first parent is a short side branch.
+test('real git: every descendant has a larger generation, whatever the committer clock', () => {
+  const root = mkdtempSync(join(tmpdir(), 'ch-gen-'));
+  try {
+    const repo = join(root, 'src');
+    mkdirSync(join(repo, 'data'), { recursive: true });
+    const g = (args, cwd = repo, date = '2026-12-01T10:00:00Z') => execFileSync('git', args, { cwd, encoding: 'utf8',
+      env: { ...process.env, GIT_AUTHOR_NAME: 'Synthetic', GIT_AUTHOR_EMAIL: 'synthetic@example.org',
+        GIT_COMMITTER_NAME: 'Synthetic', GIT_COMMITTER_EMAIL: 'synthetic@example.org',
+        GIT_AUTHOR_DATE: date, GIT_COMMITTER_DATE: date, GIT_CONFIG_NOSYSTEM: '1', HOME: root } });
+    const commit = (text, date) => {
+      writeFileSync(join(repo, 'data', 'evidence.json'), JSON.stringify(text));
+      g(['add', 'data/evidence.json']); g(['commit', '-q', '-m', text], repo, date);
+      return readGitRevision({ run: (args) => g(args), env: { GITHUB_REF: 'refs/heads/main' } });
+    };
+    g(['init', '-q', '-b', 'main']);
+    const r1 = commit('one', '2026-12-01T10:00:00Z');
+    const r2 = commit('two, same second', '2026-12-01T10:00:00Z');
+    const r3 = commit('three, clock 30 days behind', '2026-11-01T10:00:00Z');
+    assert.equal(g(['show', '-s', '--format=%ct', r2.sha]), g(['show', '-s', '--format=%ct', r1.sha]));
+    assert.ok(Number(g(['show', '-s', '--format=%ct', r3.sha])) < Number(g(['show', '-s', '--format=%ct', r2.sha])));
+    // Side branch from r1 with one commit; it merges main and main fast-forwards to the merge.
+    g(['checkout', '-q', '-b', 'side', r1.sha]);
+    writeFileSync(join(repo, 'side.txt'), 'side');
+    g(['add', 'side.txt']); g(['commit', '-q', '-m', 'side'], repo, '2026-10-01T10:00:00Z');
+    g(['merge', '-q', '--no-edit', 'main'], repo, '2026-10-01T10:00:00Z');
+    g(['checkout', '-q', 'main']); g(['merge', '-q', '--ff-only', 'side']);
+    const r4 = readGitRevision({ run: (args) => g(args), env: { GITHUB_REF: 'refs/heads/main' } });
+    // A first-parent count would not rise here (3 then 3); the reachable count does.
+    assert.equal(Number(g(['rev-list', '--first-parent', '--count', r4.sha])) <= r3.generation, true);
+    const gens = [r1, r2, r3, r4].map((r) => r.generation);
+    assert.deepEqual(gens, [1, 2, 3, 5]);
+    // A shallow clone (as actions/checkout makes) is completed and counts the same.
+    const shallow = join(root, 'shallow');
+    g(['clone', '-q', '--depth', '1', '--branch', 'main', `file://${repo}`, shallow], root);
+    assert.equal(g(['rev-list', '--count', 'HEAD'], shallow).trim(), '1');
+    assert.deepEqual(readGitRevision({ run: (args) => g(args, shallow), env: {} }), r4);
+    // Uncommitted catalogue data is refused.
+    writeFileSync(join(shallow, 'data', 'evidence.json'), '"edited"');
+    assert.throws(() => readGitRevision({ run: (args) => g(args, shallow), env: {} }), /uncommitted/);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
 });
 
 test('missing evidence source refuses all database writes', async () => {
@@ -76,7 +181,8 @@ test('empty, malformed and unexpected evidence are rejected before any request',
     [{ ...source, edition_id: 'absent-from-source' }], [{ ...source, value: 'not a date' }],
     [{ ...source, field: 'end', value: '2027-02-30' }], [{ ...source, field: 'venue', value: '   ' }],
     [{ ...source, source_url: 'https://127.0.0.1/x' }], [{ ...source, source_url: 'https://localhost/' }],
-    [{ ...source, source_url: 'https://conference.example/a b' }], [{ ...source, quote: ' \n ' }]]) {
+    [{ ...source, source_url: 'https://conference.example/a b' }], [{ ...source, quote: ' \n ' }],
+    [{ ...source, source_url: 'https://conference.example:443/2027' }]]) {
     await assert.rejects(use(async () => { calls++; return ok(); }, fixtureReader(value)));
   }
   assert.equal(calls, 0);
@@ -97,6 +203,15 @@ test('legitimate evidence: past dates, unpublished values and venues are accepte
     { ...source, field: 'venue', value: 'Bella Center, København' },
   ], new Set(['synthetic-2027']));
   assert.equal(rows.length, 3);
+});
+
+test('source links follow the shared cases, including the explicit :443 port', () => {
+  for (const source_url of acceptedSourceUrls) {
+    assert.equal(validateEvidenceSnapshot([{ ...source, source_url }]).length, 1, source_url);
+  }
+  for (const source_url of refusedSourceUrls) {
+    assert.throws(() => validateEvidenceSnapshot([{ ...source, source_url }]), /URL|row/, source_url);
+  }
 });
 
 test('bounded source rejects payloads with too many rows and oversized fields', () => {
@@ -121,7 +236,7 @@ test('overlapping runs each send their own revision; ordering is decided by the 
     await new Promise(resolve => setImmediate(resolve));
     return ok(position === 1 ? 'applied' : 'stale');
   };
-  const older = { sha: 'c'.repeat(40), committed_at: '2026-11-30T10:00:00Z' };
+  const older = { sha: 'c'.repeat(40), generation: 41 };
   const results = await Promise.all([use(fetchImpl), use(fetchImpl, fixtureReader(), () => older)]);
   assert.deepEqual(submissions, [revision, older]);
   assert.deepEqual(results.map((r) => r.stale), [false, true]);
@@ -133,14 +248,17 @@ test('no configured credentials skips synchronizer without reading data or makin
   assert.equal(result.skipped, true);
 });
 
-test('migration restricts execution, locks, and checks the revision under the lock', () => {
+test('migration restricts execution, locks, and checks the generation under the lock', () => {
   const sql = readFileSync(new URL('../supabase/migrations/20261128213000_atomic_evidence_sync.sql', import.meta.url), 'utf8');
   assert.match(sql, /SECURITY INVOKER/i);
   assert.match(sql, /REVOKE ALL ON FUNCTION public\.sync_catalogue_snapshot[^;]+FROM PUBLIC, anon, authenticated/i);
   assert.match(sql, /GRANT EXECUTE ON FUNCTION public\.sync_catalogue_snapshot[^;]+TO service_role/i);
   assert.match(sql, /REVOKE ALL ON public\.catalogue_sync_state FROM PUBLIC, anon, authenticated/i);
   const lock = sql.search(/pg_advisory_xact_lock/i);
-  assert.ok(lock > 0 && lock < sql.search(/rev_time < held\.revision_time/));
-  assert.ok(sql.search(/rev_time < held\.revision_time/) < sql.search(/INSERT INTO public\.series/));
+  const order = sql.search(/rev_generation < held\.revision_generation/);
+  assert.ok(lock > 0 && lock < sql.search(/SELECT \* INTO held/) && lock < order);
+  assert.ok(order > 0 && order < sql.search(/INSERT INTO public\.series/));
+  // Ordering never uses the committer clock.
+  assert.doesNotMatch(sql.replace(/--.*$/gm, ''), /committed_at|revision_time/);
   assert.match(sql, /DELETE FROM public\.evidence;[\s\S]*INSERT INTO public\.evidence/i);
 });

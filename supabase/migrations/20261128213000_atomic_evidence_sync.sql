@@ -2,12 +2,27 @@
 -- The synchronizer replaces the whole public catalogue (series, editions, evidence) in
 -- one transaction, and refuses a snapshot older than the one already applied. Invoker
 -- rights: only the existing service_role synchronizer may call it. No definer escalation.
+--
+-- Ordering (round 3): a snapshot is ordered by the generation of its source commit on
+-- main, the number of commits reachable from it (git rev-list --count, full history).
+-- Every descendant commit has a strictly larger generation, whatever its clock says, so a
+-- later fast-forward of main is never refused. Committer time is not used.
+-- Rules under the lock, against the held revision:
+--   lower generation, other commit            -> 'stale', nothing written
+--   higher generation, other commit           -> 'applied'
+--   same commit, same payload digest          -> 'unchanged', nothing written (a retry of
+--                                                 the same run or of the same commit)
+--   same commit, other payload digest         -> conflicting_catalogue_payload
+--   same generation, other commit, or the same
+--   commit with another generation            -> conflicting_catalogue_revision
+-- An error rolls back every write; the held revision and catalogue stay as they were.
 
 -- Which source revision the database holds. Nobody but service_role can read or change it.
 CREATE TABLE IF NOT EXISTS public.catalogue_sync_state (
   singleton boolean PRIMARY KEY DEFAULT true CHECK (singleton),
-  revision_time timestamptz NOT NULL,
+  revision_generation bigint NOT NULL CHECK (revision_generation > 0),
   revision_sha text NOT NULL CHECK (revision_sha ~ '^[0-9a-f]{40}$'),
+  payload_sha256 text NOT NULL CHECK (payload_sha256 ~ '^[0-9a-f]{64}$'),
   applied_at timestamptz NOT NULL DEFAULT now()
 );
 ALTER TABLE public.catalogue_sync_state ENABLE ROW LEVEL SECURITY;
@@ -27,22 +42,24 @@ SET search_path = pg_catalog, public
 AS $function$
 DECLARE
   rev_sha text;
-  rev_time timestamptz;
+  rev_generation bigint;
+  digest text;
   held public.catalogue_sync_state%ROWTYPE;
   row_count integer;
 BEGIN
-  -- Revision: the commit the snapshot was read from, and that commit's committer time.
-  -- On the fast-forward-only main branch a later commit has a later committer time.
+  -- Revision: the commit the snapshot was read from and its generation (see above).
+  -- Exactly these two keys; the generation is a positive integer below 2^53.
   IF jsonb_typeof(revision) IS DISTINCT FROM 'object'
+    OR (SELECT array_agg(k ORDER BY k) FROM jsonb_object_keys(revision) AS keys(k)) IS DISTINCT FROM ARRAY['generation', 'sha']
     OR jsonb_typeof(revision->'sha') IS DISTINCT FROM 'string'
     OR (revision->>'sha') !~ '^[0-9a-f]{40}$'
-    OR jsonb_typeof(revision->'committed_at') IS DISTINCT FROM 'string'
-    OR (revision->>'committed_at') !~ '^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(Z|[+-][0-9]{2}:[0-9]{2})$'
+    OR jsonb_typeof(revision->'generation') IS DISTINCT FROM 'number'
+    OR (revision->>'generation') !~ '^[1-9][0-9]{0,14}$'
   THEN
     RAISE EXCEPTION 'invalid_catalogue_revision' USING ERRCODE = '22023';
   END IF;
   rev_sha := revision->>'sha';
-  rev_time := (revision->>'committed_at')::timestamptz;
+  rev_generation := (revision->>'generation')::bigint;
 
   IF jsonb_typeof(series) IS DISTINCT FROM 'array' OR jsonb_array_length(series) NOT BETWEEN 1 AND 500
     OR jsonb_typeof(editions) IS DISTINCT FROM 'array' OR jsonb_array_length(editions) NOT BETWEEN 1 AND 2000
@@ -98,18 +115,31 @@ BEGIN
   WHERE (item->>'field') <> 'venue' AND item->>'value' IS NOT NULL;
   PERFORM (item->>'fetched_at')::date FROM jsonb_array_elements(evidence) AS entry(item);
 
+  -- The same commit always yields the same payload; jsonb text is normalized.
+  digest := encode(sha256(convert_to(jsonb_build_array(series, editions, evidence)::text, 'UTF8')), 'hex');
+
   -- Writers serialize. The revision check runs under the lock, so a delayed older run
   -- cannot overwrite a newer snapshot that committed while it waited.
   PERFORM pg_advisory_xact_lock(20261128, 10);
   SELECT * INTO held FROM public.catalogue_sync_state WHERE singleton;
   IF FOUND THEN
-    IF rev_time < held.revision_time THEN
+    IF rev_sha = held.revision_sha THEN
+      IF rev_generation <> held.revision_generation THEN
+        RAISE EXCEPTION 'conflicting_catalogue_revision' USING ERRCODE = '40001';
+      END IF;
+      IF digest <> held.payload_sha256 THEN
+        RAISE EXCEPTION 'conflicting_catalogue_payload' USING ERRCODE = '40001';
+      END IF;
+      -- Retry of the same commit (same run or a re-run): already held, nothing to write.
+      RETURN 'unchanged';
+    END IF;
+    IF rev_generation < held.revision_generation THEN
       RETURN 'stale';
     END IF;
-    IF rev_time = held.revision_time AND rev_sha <> held.revision_sha THEN
+    IF rev_generation = held.revision_generation THEN
+      -- Two different commits with one generation cannot both be on a fast-forward main.
       RAISE EXCEPTION 'conflicting_catalogue_revision' USING ERRCODE = '40001';
     END IF;
-    -- Same commit again (a retry) is applied again; the result is identical.
   END IF;
 
   INSERT INTO public.series (id, name, short_name, organiser, topics, frequency, official_domains)
@@ -143,10 +173,11 @@ BEGIN
     quote text, fetched_at text
   );
 
-  INSERT INTO public.catalogue_sync_state (singleton, revision_time, revision_sha, applied_at)
-  VALUES (true, rev_time, rev_sha, now())
+  INSERT INTO public.catalogue_sync_state (singleton, revision_generation, revision_sha, payload_sha256, applied_at)
+  VALUES (true, rev_generation, rev_sha, digest, now())
   ON CONFLICT (singleton) DO UPDATE SET
-    revision_time = excluded.revision_time, revision_sha = excluded.revision_sha, applied_at = excluded.applied_at;
+    revision_generation = excluded.revision_generation, revision_sha = excluded.revision_sha,
+    payload_sha256 = excluded.payload_sha256, applied_at = excluded.applied_at;
   -- Any cast, foreign-key or insert failure rolls back every write above.
   RETURN 'applied';
 END;
