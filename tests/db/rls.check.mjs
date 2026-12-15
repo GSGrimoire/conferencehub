@@ -25,9 +25,22 @@ await db.exec(`
   alter default privileges in schema public grant all on tables to anon, authenticated;
   alter default privileges in schema public grant all on sequences to anon, authenticated;
   alter default privileges in schema public grant execute on functions to anon, authenticated;
+  -- Worst case for the private schema: it already exists and hands out everything by default.
+  -- The migrations must still keep its tables and functions away from the API roles.
+  create schema conferencehub_private;
+  grant usage on schema conferencehub_private to anon, authenticated;
+  alter default privileges in schema conferencehub_private grant all on tables to anon, authenticated;
+  alter default privileges in schema conferencehub_private grant execute on functions to anon, authenticated;
 `);
 const dir = new URL("../../supabase/migrations/", import.meta.url);
+// L og M har forslag fra før inputreglerne, som de nye regler ville afvise.
+const L = "00000000-0000-4000-8000-0000000001e1", M = "00000000-0000-4000-8000-0000000001e2";
 for (const f of readdirSync(dir).filter((f) => f.endsWith(".sql")).sort()) {
+  if (f.endsWith("_bound_group_and_suggestion_writes.sql")) {
+    await db.query("insert into auth.users (id, email) values ($1, 'l@example.org'), ($2, 'm@example.org')", [L, M]);
+    await db.query(`insert into suggestions (user_id, name, url, note) values
+      ($1, '', null, null), ($1, 'Gammelt\u0007navn', 'http://localhost/', null), ($2, '   ', null, $3)`, [L, M, "x".repeat(1001)]);
+  }
   await db.exec(readFileSync(new URL(f, dir), "utf8"));
   if (f.endsWith("_auth_beta.sql")) {
     await db.query("insert into auth.users (id, email, raw_user_meta_data) values ($1, 'a@example.org', '{\"full_name\":\"Anna\"}')", [A]);
@@ -124,7 +137,7 @@ await check("A sletter sin konto: kun A forsvinder", async () => {
   for (const t of ["profiles where id", "attendance where user_id", "group_members where user_id", "follows where user_id", "calendar_tokens where user_id"]) {
     assert.equal((await rows(`select count(*)::int n from ${t} = $1`, [A]))[0].n, 0, t);
   }
-  assert.equal((await rows("select count(*)::int n from auth.users")).at(0).n, 2);
+  assert.equal((await rows("select count(*)::int n from auth.users where id <> all($1)", [[L, M]])).at(0).n, 2);
   assert.equal((await rows("select count(*)::int n from attendance where user_id = $1", [B]))[0].n, 1);
 });
 
@@ -208,6 +221,91 @@ await check("forslagsgrænser gælder pr. bruger og optæller kun gennemførte f
   `);
   await send(B, "Et forslag næste dag");
   assert.equal((await rows("select used from conferencehub_private.suggestion_daily_total"))[0].used, 1);
+});
+
+await check("kalendertoken forbliver privat ved Vis aktivitet: alle og fælles gruppe", async () => {
+  const D = "00000000-0000-4000-8000-0000000000d1";
+  await db.query("insert into auth.users (id, email) values ($1, 'd1@example.org')", [D]);
+  await db.query("update profiles set activity_visibility = 'all' where id = $1", [D]);
+  const g = (await one(D, "select create_group('Fælles') as id")).id;
+  await as(B, "select join_group($1)", [await code(g)]);
+  assert.equal((await one(B, "select display_name from profiles where id = $1", [D])).display_name, "d1");
+  assert.deepEqual((await as(B, "select user_id from calendar_tokens order by user_id")).rows, [{ user_id: B }]);
+  assert.equal((await as(B, "select token from calendar_tokens where user_id = $1", [D])).rows.length, 0);
+});
+
+await check("privat skema: ingen tabeladgang eller triggerkald for API-rollerne", async () => {
+  for (const t of ["group_creators", "group_creation_lock", "suggestion_daily_total", "suggestion_daily_by_user"]) {
+    for (const role of ["anon", "authenticated"]) {
+      for (const priv of ["SELECT", "INSERT", "UPDATE", "DELETE"]) {
+        assert.equal((await rows(`select has_table_privilege($1, $2, $3) as ok`, [role, `conferencehub_private.${t}`, priv]))[0].ok, false, `${role} ${priv} ${t}`);
+      }
+    }
+  }
+  await assert.rejects(as(B, "select * from conferencehub_private.group_creators"), /permission denied/);
+  await assert.rejects(as(B, "update conferencehub_private.suggestion_daily_by_user set used = 1"), /permission denied/);
+  for (const f of ["enforce_group_quota()", "limit_suggestion_write()", "check_suggestion_input()", "create_calendar_token()"]) {
+    for (const role of ["anon", "authenticated"]) {
+      assert.equal((await rows(`select has_function_privilege($1, $2, 'EXECUTE') as ok`, [role, `conferencehub_private.${f}`]))[0].ok, false, `${role} ${f}`);
+    }
+  }
+});
+
+await check("grupper kan kun oprettes gennem create_group, og hver gruppe har en opretter", async () => {
+  await assert.rejects(as(B, "insert into groups (name) values ('Uden om')"), /permission denied/);
+  await assert.rejects(as(null, "insert into groups (name) values ('Uden om')"), /permission denied/);
+  // Kun grupper, hvis opretter har slettet sin konto, står uden opretter (og tæller ikke for nogen).
+  assert.deepEqual((await rows(`select name from groups g
+    where not exists (select 1 from conferencehub_private.group_creators c where c.group_id = g.id)
+    order by name`)).map((r) => r.name), ["Herlev Plastik", "Tre medlemmer"]);
+});
+
+await check("forslag: blanke navne, styretegn og usædvanlige links afvises", async () => {
+  const E = "00000000-0000-4000-8000-0000000000e1";
+  await db.query("insert into auth.users (id, email) values ($1, 'e1@example.org')", [E]);
+  const send = (name, url = null) =>
+    as(E, "insert into suggestions (user_id, name, url) values ($1, $2, $3)", [E, name, url]);
+  for (const name of ["\t\n", "   ", "\u00a0\u3000", "Navn\u0007", "Navn\nmed linjeskift"]) {
+    await assert.rejects(send(name), /suggestions_input_limits/, JSON.stringify(name));
+  }
+  for (const url of ["https://@", "https://:", "https://user:pw@example.org/", "https://@example.org",
+    "http://localhost/", "http://127.0.0.1/x", "https://[::1]/", "https://example", "https://-bad.example.org/",
+    "javascript:alert(1)", "https://example.org/a b", "ftp://example.org/", "https:// "]) {
+    await assert.rejects(send(null, url), /suggestions_input_limits/, url);
+  }
+  // Grænsen er fem pr. dag; ovenstående afvisninger har ikke brugt af kvoten.
+  await send("Nordisk kongres", "https://www.example.org/kongres-2027?sprog=da#program");
+  await send(null, "http://example.org:8080/");
+  await send("Æblekonference");
+  assert.equal((await rows("select used from conferencehub_private.suggestion_daily_by_user where user_id = $1", [E]))[0].used, 3);
+});
+
+await check("gamle ugyldige forslag: kontosletning anonymiserer dem, og andres data bevares", async () => {
+  const legacy = async (id) => (await rows("select name, url, note, status from suggestions where user_id = $1 order by id", [id]));
+  const mBefore = await legacy(M);
+  assert.equal(mBefore.length, 1);
+  await as(L, "select delete_my_account()");
+  assert.equal((await rows("select count(*)::int n from auth.users where id = $1", [L]))[0].n, 0);
+  assert.equal((await rows("select count(*)::int n from suggestions where user_id = $1", [L]))[0].n, 0);
+  // L's forslag er bevaret uændret, nu uden afsender.
+  assert.deepEqual((await rows(`select name, url from suggestions where user_id is null and name in ('', 'Gammelt\u0007navn') order by id`)),
+    [{ name: "", url: null }, { name: "Gammelt\u0007navn", url: "http://localhost/" }]);
+  assert.deepEqual(await legacy(M), mBefore);
+  assert.equal((await rows("select count(*)::int n from profiles where id = $1", [M]))[0].n, 1);
+});
+
+await check("gamle ugyldige forslag: status kan ændres, men indhold kun til gyldigt indhold", async () => {
+  const id = (await rows("select id from suggestions where user_id = $1", [M]))[0].id;
+  await db.query("update suggestions set status = 'rejected' where id = $1", [id]);
+  await db.query("update suggestions set name = name, note = note where id = $1", [id]);
+  await assert.rejects(db.query("update suggestions set name = '\u00a0' where id = $1", [id]), /suggestions_input_limits/);
+  await assert.rejects(db.query("update suggestions set url = 'http://127.0.0.1/' where id = $1", [id]), /suggestions_input_limits/);
+  // Den gamle for lange note skal også rettes, før indholdet kan gemmes.
+  await assert.rejects(db.query("update suggestions set name = 'Gyldigt navn' where id = $1", [id]), /suggestions_input_limits/);
+  await db.query("update suggestions set name = 'Gyldigt navn', note = 'Kort note' where id = $1", [id]);
+  assert.deepEqual((await rows("select name, note, status from suggestions where id = $1", [id]))[0],
+    { name: "Gyldigt navn", note: "Kort note", status: "rejected" });
+  await assert.rejects(as(M, "update suggestions set name = 'Ændret' where id = $1", [id]), /permission denied/);
 });
 
 console.log(`\n${passed} databasetests bestået`);

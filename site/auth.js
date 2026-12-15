@@ -271,9 +271,21 @@
       const submit = form.querySelector("button[type=submit]");
       if (submit.disabled) return;
       const message = $("sg-err");
-      const name = $("sg-name").value.trim(), url = $("sg-url").value.trim(), note = $("sg-note").value.trim();
+      const name = $("sg-name").value.trim(), note = $("sg-note").value.trim();
+      let url = $("sg-url").value.trim();
       if (!name && !url) { message.textContent = "Skriv et navn eller indsæt et link."; $("sg-name").setAttribute("aria-describedby", "sg-err"); $("sg-name").focus(); return; }
-      if (url && !/^https?:\/\//i.test(url)) { message.textContent = "Linket skal begynde med https:// eller http://."; $("sg-url").focus(); return; }
+      if (url) {
+        // Samme regel som databasen: http(s), et almindeligt domænenavn, intet brugernavn eller adgangskode.
+        let parsed = null;
+        try { parsed = new URL(url); } catch {}
+        const plainHost = parsed && /^([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]([a-z0-9-]{0,61}[a-z0-9])?$/i.test(parsed.hostname);
+        if (!parsed || !/^https?:$/.test(parsed.protocol) || parsed.username || parsed.password || !plainHost) {
+          message.textContent = "Linket skal være en almindelig webadresse, der begynder med https:// eller http://.";
+          $("sg-url").focus();
+          return;
+        }
+        url = parsed.href;
+      }
       message.textContent = "";
       submit.disabled = true;
       try {
