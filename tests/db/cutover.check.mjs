@@ -149,6 +149,34 @@ try {
     assert.equal((await db.query("select count(*)::int n from conferencehub_private.group_creators where user_id = $1", [U2])).rows[0].n, 10);
     await Promise.all([u2.end(), holder.end(), racer.end(), db.end()]);
   });
+
+  await check("en afbrudt migration ruller helt tilbage", async () => {
+    const db = await database("rolled_back");
+    await db.query("insert into public.suggestions (user_id, name) values ($1, '')", [U2]);
+    await db.query("begin");
+    await db.query(quotaBody);
+    await db.query("rollback");
+    assert.equal((await db.query("select to_regclass('conferencehub_private.group_creators') as t")).rows[0].t, null);
+    assert.equal((await db.query("select count(*)::int n from pg_trigger where tgrelid = 'public.suggestions'::regclass and not tgisinternal")).rows[0].n, 0);
+    const u2 = await asUser("rolled_back", U2);
+    await u2.query("select create_group('Efter tilbagerulning')");
+    await u2.query("select public.delete_my_account()");
+    assert.deepEqual((await db.query("select user_id, name from public.suggestions")).rows, [{ user_id: null, name: "" }]);
+    await Promise.all([u2.end(), db.end()]);
+  });
+
+  await check("gammelt ugyldigt forslag: kontosletning efter migrationen anonymiserer det", async () => {
+    const db = await database("legacy_suggestion");
+    await db.query("insert into public.suggestions (user_id, name) values ($1, ''), ($2, '   ')", [U1, U2]);
+    await db.query(quotaSql);
+    const u1 = await asUser("legacy_suggestion", U1);
+    await u1.query("select public.delete_my_account()");
+    assert.deepEqual((await db.query("select user_id, name from public.suggestions order by id")).rows,
+      [{ user_id: null, name: "" }, { user_id: U2, name: "   " }]);
+    const u2 = await asUser("legacy_suggestion", U2);
+    await assert.rejects(u2.query("insert into public.suggestions (user_id, name) values ($1, '')", [U2]), /suggestions_input_limits/);
+    await Promise.all([u1.end(), u2.end(), db.end()]);
+  });
 } finally {
   await root.end();
   await pg.stop();

@@ -87,24 +87,47 @@ create table conferencehub_private.suggestion_daily_by_user (
   used integer not null check (used between 1 and 5)
 );
 
--- Existing records are retained. The constraint applies to future writes.
--- A name must contain a visible character and no control characters. A link must be
--- http(s) with a plain domain name: no user name or password, no IP address and no
--- localhost. Submitted links are never fetched by the database or the site; an editor
--- reads them by hand before anything is published.
-alter table public.suggestions add constraint suggestions_input_limits check (
-  (name is not null or url is not null)
-  and (name is null or (
-    char_length(name) <= 200
-    and name !~ '[[:cntrl:]]'
-    and name ~ '[^[:space:]\u00a0\u1680\u2000-\u200b\u2028\u2029\u202f\u205f\u3000\ufeff]'
-  ))
-  and (url is null or (
-    char_length(url) <= 2048
-    and url ~* '^https?://([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]([a-z0-9-]{0,61}[a-z0-9])?(:[0-9]{1,5})?([/?#][^[:space:][:cntrl:]]*)?$'
-  ))
-  and (note is null or char_length(note) <= 1000)
-) not valid;
+-- Input rules for suggestions. A name must contain a visible character and no control
+-- characters. A link must be http(s) with a plain domain name: no user name or password,
+-- no IP address and no localhost. Submitted links are never fetched by the database or
+-- the site; an editor reads them by hand before anything is published.
+--
+-- The rules are a trigger, not a CHECK constraint, because PostgreSQL re-checks a CHECK
+-- (even one added NOT VALID) on every UPDATE of a row. Existing records are retained as
+-- they are, and account deletion anonymizes them (user_id on delete set null), so the
+-- rules apply to every new submission and to every change of name, url or note, but not
+-- to updates that leave the content unchanged.
+create function conferencehub_private.check_suggestion_input() returns trigger
+language plpgsql set search_path = '' as $$
+begin
+  if tg_op = 'UPDATE' and (new.name, new.url, new.note) is not distinct from (old.name, old.url, old.note) then
+    return new;
+  end if;
+  if not coalesce(
+    (new.name is not null or new.url is not null)
+    and (new.name is null or (
+      char_length(new.name) <= 200
+      and new.name !~ '[[:cntrl:]]'
+      and new.name ~ '[^[:space:]\u00a0\u1680\u2000-\u200b\u2028\u2029\u202f\u205f\u3000\ufeff]'
+    ))
+    and (new.url is null or (
+      char_length(new.url) <= 2048
+      and new.url ~* '^https?://([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]([a-z0-9-]{0,61}[a-z0-9])?(:[0-9]{1,5})?([/?#][^[:space:][:cntrl:]]*)?$'
+    ))
+    and (new.note is null or char_length(new.note) <= 1000),
+    false
+  ) then
+    raise exception using errcode = '23514', table = 'suggestions', constraint = 'suggestions_input_limits',
+      message = 'Forslaget opfylder ikke kravene til navn, link og note (suggestions_input_limits)';
+  end if;
+  return new;
+end;
+$$;
+revoke execute on function conferencehub_private.check_suggestion_input() from public, anon, authenticated;
+-- Named so it fires before suggestions_write_limit: rejected input never touches the quota.
+create trigger suggestions_input_check
+  before insert or update of name, url, note on public.suggestions
+  for each row execute function conferencehub_private.check_suggestion_input();
 
 create function conferencehub_private.limit_suggestion_write() returns trigger
 language plpgsql security definer set search_path = '' as $$
