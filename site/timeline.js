@@ -19,6 +19,7 @@
   let viewDay = null;             // dagen ved venstre kant; bevares, når listen filtreres
   let programmatic = 0;           // rulninger vi selv sætter i gang, tæller ikke som engagement
   let expanded = 0;               // pixels rammen er foldet ud til venstre
+  let drag = null, glide = 0;
 
   const todayX = () => Number(strip.dataset.today || 0);
   const homeLeft = () => Math.max(0, todayX() - scroller.clientWidth * LEAD);
@@ -57,6 +58,7 @@
     syncNow();
   }
   function collapse() {
+    cancelAnimationFrame(glide);
     if (!board.classList.contains("engaged")) return;
     const keep = scroller.scrollLeft - expanded;
     board.classList.remove("engaged");
@@ -103,7 +105,6 @@
   });
 
   // ---------- træk med musen ----------
-  let drag = null, glide = 0;
   scroller.addEventListener("pointerdown", (ev) => {
     cancelAnimationFrame(glide);
     if (ev.pointerType !== "mouse" || ev.button !== 0) return;

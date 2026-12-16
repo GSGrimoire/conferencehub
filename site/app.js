@@ -7,7 +7,6 @@ const I18N = window.CH_I18N;
 const t = I18N.t;
 const SOON_DAYS = 42;          // frister inden for 6 uger fremhæves
 const NEAR_MONTHS = 8;         // "Snarligt" = starter inden for 8 måneder
-const PAST_DAYS = 270;         // "Overstået" viser de sidste ca. 9 måneder
 
 const TOPICS = ["all", "plastik", "bryst", "mikro", "forbr", "lymf", "postbar", "syge"];
 const TOPIC_MAP = {
@@ -167,7 +166,7 @@ function render() {
   const soon = [], far = [], past = [];
   for (const e of list) {
     const end = dayOf(e.end || e.start), start = dayOf(e.start);
-    if (end < state.today) { if (state.today - end <= PAST_DAYS) past.push(e); }
+    if (end < state.today) past.push(e);
     else if (start <= nearEnd) soon.push(e);
     else far.push(e);
   }
