@@ -19,7 +19,8 @@
     ],
     "note": null,
     "status": "confirmed",
-    "source": "conference-calendar skill, sidst verificeret okt.–nov. 2026"
+    "source": "conference-calendar skill, sidst verificeret okt.–nov. 2026",
+    "prices": null
   },
   {
     "id": "wsls-2026",
@@ -41,7 +42,8 @@
     ],
     "note": "Vært: Ohio State University",
     "status": "confirmed",
-    "source": "conference-calendar skill, sidst verificeret okt.–nov. 2026"
+    "source": "conference-calendar skill, sidst verificeret okt.–nov. 2026",
+    "prices": null
   },
   {
     "id": "ibsw-2026",
@@ -63,7 +65,8 @@
     ],
     "note": "Hvert andet år",
     "status": "confirmed",
-    "source": "conference-calendar skill, sidst verificeret okt.–nov. 2026"
+    "source": "conference-calendar skill, sidst verificeret okt.–nov. 2026",
+    "prices": null
   },
   {
     "id": "dspr-foraarsmoede-2026",
@@ -85,7 +88,8 @@
     ],
     "note": "Abstracts til dspr.ypk@gmail.com",
     "status": "confirmed",
-    "source": "conference-calendar skill, sidst verificeret okt.–nov. 2026"
+    "source": "conference-calendar skill, sidst verificeret okt.–nov. 2026",
+    "prices": null
   },
   {
     "id": "euraps-2026",
@@ -107,7 +111,8 @@
     ],
     "note": null,
     "status": "confirmed",
-    "source": "conference-calendar skill, sidst verificeret okt.–nov. 2026"
+    "source": "conference-calendar skill, sidst verificeret okt.–nov. 2026",
+    "prices": null
   },
   {
     "id": "scaplas-2026",
@@ -129,7 +134,8 @@
     ],
     "note": "Hvert andet år. 2028 i Sverige, dato ikke udmeldt",
     "status": "confirmed",
-    "source": "conference-calendar skill, sidst verificeret okt.–nov. 2026"
+    "source": "conference-calendar skill, sidst verificeret okt.–nov. 2026",
+    "prices": null
   },
   {
     "id": "efsm-2026",
@@ -151,7 +157,8 @@
     ],
     "note": null,
     "status": "confirmed",
-    "source": "conference-calendar skill, sidst verificeret okt.–nov. 2026"
+    "source": "conference-calendar skill, sidst verificeret okt.–nov. 2026",
+    "prices": null
   },
   {
     "id": "ifso-2026",
@@ -173,7 +180,8 @@
     ],
     "note": "Relevant for postbariatrisk kropskonturering",
     "status": "confirmed",
-    "source": "conference-calendar skill, sidst verificeret okt.–nov. 2026"
+    "source": "conference-calendar skill, sidst verificeret okt.–nov. 2026",
+    "prices": null
   },
   {
     "id": "espras-2026",
@@ -197,7 +205,8 @@
     ],
     "note": "Egen takst for sygeplejersker (400 EUR) og Trainees Academy",
     "status": "confirmed",
-    "source": "conference-calendar skill, sidst verificeret okt.–nov. 2026"
+    "source": "conference-calendar skill, sidst verificeret okt.–nov. 2026",
+    "prices": null
   },
   {
     "id": "london-breast-meeting-2026",
@@ -219,7 +228,8 @@
     ],
     "note": "Tema: pitfalls i æstetisk/rekonstruktiv brystkirurgi. 27 CPD-point",
     "status": "confirmed",
-    "source": "conference-calendar skill, sidst verificeret okt.–nov. 2026"
+    "source": "conference-calendar skill, sidst verificeret okt.–nov. 2026",
+    "prices": null
   },
   {
     "id": "dspr-efteraarsmoede-2026",
@@ -241,7 +251,8 @@
     ],
     "note": "To dages internatmøde",
     "status": "confirmed",
-    "source": "conference-calendar skill, sidst verificeret okt.–nov. 2026"
+    "source": "conference-calendar skill, sidst verificeret okt.–nov. 2026",
+    "prices": null
   },
   {
     "id": "asps-the-meeting-2026",
@@ -263,7 +274,8 @@
     ],
     "note": "DSPR har partnerskab med ASPS, hvilket giver medlemspris",
     "status": "confirmed",
-    "source": "conference-calendar skill, sidst verificeret okt.–nov. 2026"
+    "source": "conference-calendar skill, sidst verificeret okt.–nov. 2026",
+    "prices": null
   },
   {
     "id": "fsp-landskursus-2026",
@@ -285,7 +297,8 @@
     ],
     "note": "FS Plastikkirurgiske Sygeplejersker (DSR). Program: conferencemanager.dk/fs24-landskursus2026",
     "status": "confirmed",
-    "source": "conference-calendar skill, sidst verificeret okt.–nov. 2026"
+    "source": "conference-calendar skill, sidst verificeret okt.–nov. 2026",
+    "prices": null
   },
   {
     "id": "icals-2027",
@@ -308,7 +321,14 @@
     "note": "Abstract max 300 ord. Accepterede abstracts giver reduceret deltagergebyr",
     "status": "confirmed",
     "source": "conference-calendar skill, sidst verificeret okt.–nov. 2026",
-    "last_verified_at": "2026-11-16"
+    "last_verified_at": "2026-11-16",
+    "prices": {
+      "status": "unknown",
+      "checked_at": "2026-12-21",
+      "source_url": "https://www.icals2027.com/",
+      "note": "Official site mentions a reduced registration fee for accepted abstracts but publishes no amounts in the page text checked. Amounts found elsewhere were not on the official domain and conflicted on deadlines, so none are recorded.",
+      "tiers": []
+    }
   },
   {
     "id": "barcelona-breast-meeting-2027",
@@ -330,7 +350,14 @@
     ],
     "note": "25 % rabat ved samtidig LBM-deltagelse",
     "status": "confirmed",
-    "source": "conference-calendar skill, sidst verificeret okt.–nov. 2026"
+    "source": "conference-calendar skill, sidst verificeret okt.–nov. 2026",
+    "prices": {
+      "status": "unknown",
+      "checked_at": "2026-12-21",
+      "source_url": "https://bbm.cat/registration-contact/",
+      "note": "Official registration page publishes no amounts in the page text checked; an early-bird rate is announced on social media only, without an amount. No figures recorded.",
+      "tiers": []
+    }
   },
   {
     "id": "dusseldorf-breast-meeting-2027",
@@ -353,7 +380,14 @@
     "note": "Første udgave. Rekonstruktiv, onkologisk og æstetisk brystkirurgi. Abstract åbnede 19-10-2026, frist kl. 23.59 CET. Tilmelding: dusseldorf-breast-meeting.com/en/book",
     "status": "confirmed",
     "source": "conference-calendar skill, sidst verificeret okt.–nov. 2026",
-    "last_verified_at": "2026-11-27"
+    "last_verified_at": "2026-11-27",
+    "prices": {
+      "status": "unknown",
+      "checked_at": "2026-12-21",
+      "source_url": "https://dusseldorf-breast-meeting.com/en/book",
+      "note": "Official booking page says registration is open but publishes no amounts in the page text checked (amounts may sit in a booking widget). No figures recorded.",
+      "tiers": []
+    }
   },
   {
     "id": "ibsw-2027",
@@ -376,7 +410,14 @@
     "note": "Hvert andet år. Fokus på minimalt invasiv og robotassisteret brystkirurgi",
     "status": "confirmed",
     "source": "conference-calendar skill, sidst verificeret okt.–nov. 2026",
-    "last_verified_at": "2026-11-16"
+    "last_verified_at": "2026-11-16",
+    "prices": {
+      "status": "unknown",
+      "checked_at": "2026-12-21",
+      "source_url": "https://ibsw.it/registration/",
+      "note": "No 2027 registration fees found on the official site; fees still visible there belong to the 2026 edition and are not carried over.",
+      "tiers": []
+    }
   },
   {
     "id": "euraps-2027",
@@ -398,7 +439,244 @@
     ],
     "note": "Streng abstractudvælgelse (ca. 1 af 4)",
     "status": "confirmed",
-    "source": "conference-calendar skill, sidst verificeret okt.–nov. 2026"
+    "source": "conference-calendar skill, sidst verificeret okt.–nov. 2026",
+    "prices": {
+      "status": "published",
+      "checked_at": "2026-12-21",
+      "source_url": "https://www.euraps.org/meetings/upcoming-meeting/registration-fees/",
+      "note": "EURAPS Meeting only table. The combined EURAPS + Research Council table on the same page is not included. Column dates are read as the deadline for that rate; payment must be received before the stated date.",
+      "tiers": [
+        {
+          "kind": "member",
+          "phase": "early",
+          "label": "EURAPS / AAPS Member",
+          "amount": 625,
+          "currency": "EUR",
+          "deadline": "2027-03-21",
+          "includes": "Admittance to scientific sessions and exhibition area, congress bag, certificate of attendance, luncheons and coffee breaks, admittance to the EURAPS welcome reception, social dinner and farewell dinner.",
+          "source_url": "https://www.euraps.org/meetings/upcoming-meeting/registration-fees/",
+          "quote": "EURAPS / AAPS Member | € 625.00 (Early 21.03.2027)",
+          "last_verified": "2026-12-21"
+        },
+        {
+          "kind": "member",
+          "phase": "standard",
+          "label": "EURAPS / AAPS Member",
+          "amount": 725,
+          "currency": "EUR",
+          "deadline": "2027-04-22",
+          "includes": "Admittance to scientific sessions and exhibition area, congress bag, certificate of attendance, luncheons and coffee breaks, admittance to the EURAPS welcome reception, social dinner and farewell dinner.",
+          "source_url": "https://www.euraps.org/meetings/upcoming-meeting/registration-fees/",
+          "quote": "EURAPS / AAPS Member | € 725.00 (Standard 22.04.2027)",
+          "last_verified": "2026-12-21"
+        },
+        {
+          "kind": "member",
+          "phase": "late",
+          "label": "EURAPS / AAPS Member",
+          "amount": 825,
+          "currency": "EUR",
+          "deadline": "2027-05-22",
+          "includes": "Admittance to scientific sessions and exhibition area, congress bag, certificate of attendance, luncheons and coffee breaks, admittance to the EURAPS welcome reception, social dinner and farewell dinner.",
+          "source_url": "https://www.euraps.org/meetings/upcoming-meeting/registration-fees/",
+          "quote": "EURAPS / AAPS Member | € 825.00 (Late 22.05.2027)",
+          "last_verified": "2026-12-21"
+        },
+        {
+          "kind": "member",
+          "phase": "on_site",
+          "label": "EURAPS / AAPS Member",
+          "amount": 925,
+          "currency": "EUR",
+          "deadline": "2027-05-28",
+          "includes": "Admittance to scientific sessions and exhibition area, congress bag, certificate of attendance, luncheons and coffee breaks, admittance to the EURAPS welcome reception, social dinner and farewell dinner.",
+          "source_url": "https://www.euraps.org/meetings/upcoming-meeting/registration-fees/",
+          "quote": "EURAPS / AAPS Member | € 925.00 (On Site 28.05.2027)",
+          "last_verified": "2026-12-21"
+        },
+        {
+          "kind": "regular",
+          "phase": "early",
+          "label": "Non Member",
+          "amount": 925,
+          "currency": "EUR",
+          "deadline": "2027-03-21",
+          "includes": "Admittance to scientific sessions and exhibition area, congress bag, certificate of attendance, luncheons and coffee breaks, admittance to the EURAPS welcome reception, social dinner and farewell dinner.",
+          "source_url": "https://www.euraps.org/meetings/upcoming-meeting/registration-fees/",
+          "quote": "Non Member | € 925.00 (Early 21.03.2027)",
+          "last_verified": "2026-12-21",
+          "representative": true
+        },
+        {
+          "kind": "regular",
+          "phase": "standard",
+          "label": "Non Member",
+          "amount": 1025,
+          "currency": "EUR",
+          "deadline": "2027-04-22",
+          "includes": "Admittance to scientific sessions and exhibition area, congress bag, certificate of attendance, luncheons and coffee breaks, admittance to the EURAPS welcome reception, social dinner and farewell dinner.",
+          "source_url": "https://www.euraps.org/meetings/upcoming-meeting/registration-fees/",
+          "quote": "Non Member | € 1025.00 (Standard 22.04.2027)",
+          "last_verified": "2026-12-21"
+        },
+        {
+          "kind": "regular",
+          "phase": "late",
+          "label": "Non Member",
+          "amount": 1125,
+          "currency": "EUR",
+          "deadline": "2027-05-22",
+          "includes": "Admittance to scientific sessions and exhibition area, congress bag, certificate of attendance, luncheons and coffee breaks, admittance to the EURAPS welcome reception, social dinner and farewell dinner.",
+          "source_url": "https://www.euraps.org/meetings/upcoming-meeting/registration-fees/",
+          "quote": "Non Member | € 1125.00 (Late 22.05.2027)",
+          "last_verified": "2026-12-21"
+        },
+        {
+          "kind": "regular",
+          "phase": "on_site",
+          "label": "Non Member",
+          "amount": 1225,
+          "currency": "EUR",
+          "deadline": "2027-05-28",
+          "includes": "Admittance to scientific sessions and exhibition area, congress bag, certificate of attendance, luncheons and coffee breaks, admittance to the EURAPS welcome reception, social dinner and farewell dinner.",
+          "source_url": "https://www.euraps.org/meetings/upcoming-meeting/registration-fees/",
+          "quote": "Non Member | € 1225.00 (On Site 28.05.2027)",
+          "last_verified": "2026-12-21"
+        },
+        {
+          "kind": "other",
+          "phase": "early",
+          "label": "Resident in training",
+          "amount": 400,
+          "currency": "EUR",
+          "deadline": "2027-03-21",
+          "includes": "Admittance to scientific sessions and exhibition area, congress bag, certificate of attendance, luncheons and coffee breaks, admittance to the EURAPS welcome reception, social dinner and farewell dinner.",
+          "source_url": "https://www.euraps.org/meetings/upcoming-meeting/registration-fees/",
+          "quote": "Resident in training | € 400.00 (Early 21.03.2027)",
+          "last_verified": "2026-12-21"
+        },
+        {
+          "kind": "other",
+          "phase": "standard",
+          "label": "Resident in training",
+          "amount": 450,
+          "currency": "EUR",
+          "deadline": "2027-04-22",
+          "includes": "Admittance to scientific sessions and exhibition area, congress bag, certificate of attendance, luncheons and coffee breaks, admittance to the EURAPS welcome reception, social dinner and farewell dinner.",
+          "source_url": "https://www.euraps.org/meetings/upcoming-meeting/registration-fees/",
+          "quote": "Resident in training | € 450.00 (Standard 22.04.2027)",
+          "last_verified": "2026-12-21"
+        },
+        {
+          "kind": "other",
+          "phase": "late",
+          "label": "Resident in training",
+          "amount": 550,
+          "currency": "EUR",
+          "deadline": "2027-05-22",
+          "includes": "Admittance to scientific sessions and exhibition area, congress bag, certificate of attendance, luncheons and coffee breaks, admittance to the EURAPS welcome reception, social dinner and farewell dinner.",
+          "source_url": "https://www.euraps.org/meetings/upcoming-meeting/registration-fees/",
+          "quote": "Resident in training | € 550.00 (Late 22.05.2027)",
+          "last_verified": "2026-12-21"
+        },
+        {
+          "kind": "other",
+          "phase": "on_site",
+          "label": "Resident in training",
+          "amount": 650,
+          "currency": "EUR",
+          "deadline": "2027-05-28",
+          "includes": "Admittance to scientific sessions and exhibition area, congress bag, certificate of attendance, luncheons and coffee breaks, admittance to the EURAPS welcome reception, social dinner and farewell dinner.",
+          "source_url": "https://www.euraps.org/meetings/upcoming-meeting/registration-fees/",
+          "quote": "Resident in training | € 650.00 (On Site 28.05.2027)",
+          "last_verified": "2026-12-21"
+        },
+        {
+          "kind": "other",
+          "phase": "early",
+          "label": "Research Fellow",
+          "amount": 400,
+          "currency": "EUR",
+          "deadline": "2027-03-21",
+          "includes": "Admittance to scientific sessions and exhibition area, congress bag, certificate of attendance, luncheons and coffee breaks, admittance to the EURAPS welcome reception, social dinner and farewell dinner.",
+          "source_url": "https://www.euraps.org/meetings/upcoming-meeting/registration-fees/",
+          "quote": "Research Fellow | € 400.00 (Early 21.03.2027)",
+          "last_verified": "2026-12-21"
+        },
+        {
+          "kind": "other",
+          "phase": "standard",
+          "label": "Research Fellow",
+          "amount": 450,
+          "currency": "EUR",
+          "deadline": "2027-04-22",
+          "includes": "Admittance to scientific sessions and exhibition area, congress bag, certificate of attendance, luncheons and coffee breaks, admittance to the EURAPS welcome reception, social dinner and farewell dinner.",
+          "source_url": "https://www.euraps.org/meetings/upcoming-meeting/registration-fees/",
+          "quote": "Research Fellow | € 450.00 (Standard 22.04.2027)",
+          "last_verified": "2026-12-21"
+        },
+        {
+          "kind": "other",
+          "phase": "late",
+          "label": "Research Fellow",
+          "amount": 550,
+          "currency": "EUR",
+          "deadline": "2027-05-22",
+          "includes": "Admittance to scientific sessions and exhibition area, congress bag, certificate of attendance, luncheons and coffee breaks, admittance to the EURAPS welcome reception, social dinner and farewell dinner.",
+          "source_url": "https://www.euraps.org/meetings/upcoming-meeting/registration-fees/",
+          "quote": "Research Fellow | € 550.00 (Late 22.05.2027)",
+          "last_verified": "2026-12-21"
+        },
+        {
+          "kind": "other",
+          "phase": "on_site",
+          "label": "Research Fellow",
+          "amount": 650,
+          "currency": "EUR",
+          "deadline": "2027-05-28",
+          "includes": "Admittance to scientific sessions and exhibition area, congress bag, certificate of attendance, luncheons and coffee breaks, admittance to the EURAPS welcome reception, social dinner and farewell dinner.",
+          "source_url": "https://www.euraps.org/meetings/upcoming-meeting/registration-fees/",
+          "quote": "Research Fellow | € 650.00 (On Site 28.05.2027)",
+          "last_verified": "2026-12-21"
+        },
+        {
+          "kind": "other",
+          "phase": "early",
+          "label": "Non Member from North Macedonia, Bosnia, Ukraine, Serbia, and Albania (social events included)",
+          "amount": 620,
+          "currency": "EUR",
+          "deadline": "2027-03-21",
+          "includes": "Admittance to scientific sessions and exhibition area, congress bag, certificate of attendance, luncheons and coffee breaks, admittance to the EURAPS welcome reception, social dinner and farewell dinner.",
+          "source_url": "https://www.euraps.org/meetings/upcoming-meeting/registration-fees/",
+          "quote": "Non Member from North Macedonia, Bosnia, Ukraine, Serbia, and Albania (social events included) | € 620.00",
+          "last_verified": "2026-12-21"
+        },
+        {
+          "kind": "other",
+          "phase": "early",
+          "label": "Non Member from North Macedonia, Bosnia, Ukraine, Serbia, and Albania (social events excluded)",
+          "amount": 350,
+          "currency": "EUR",
+          "deadline": "2027-03-21",
+          "includes": null,
+          "source_url": "https://www.euraps.org/meetings/upcoming-meeting/registration-fees/",
+          "quote": "Non Member from North Macedonia, Bosnia, Ukraine, Serbia, and Albania (social events excluded) | € 350.00",
+          "last_verified": "2026-12-21"
+        },
+        {
+          "kind": "other",
+          "phase": "early",
+          "label": "Accompanying person(s) only Social Programme",
+          "amount": 400,
+          "currency": "EUR",
+          "deadline": "2027-03-21",
+          "includes": "Admittance to the EURAPS welcome reception, social dinner and farewell dinner.",
+          "source_url": "https://www.euraps.org/meetings/upcoming-meeting/registration-fees/",
+          "quote": "Accompanying person(s) only Social Programme | € 400.00",
+          "last_verified": "2026-12-21"
+        }
+      ]
+    }
   },
   {
     "id": "wsrm-2027",
@@ -421,7 +699,172 @@
     "note": "Hvert andet år",
     "status": "confirmed",
     "source": "conference-calendar skill, sidst verificeret okt.–nov. 2026",
-    "last_verified_at": "2026-11-16"
+    "last_verified_at": "2026-11-16",
+    "prices": {
+      "status": "published",
+      "checked_at": "2026-12-21",
+      "source_url": "https://www.wsrm2027.com/registration/",
+      "note": "Member discounts are mentioned on the page but no discounted amounts are published there, so no member tier is recorded. Regular fee has no published end date.",
+      "tiers": [
+        {
+          "kind": "early",
+          "phase": "early",
+          "label": "Physician",
+          "amount": 875,
+          "currency": "EUR",
+          "deadline": "2027-03-15",
+          "includes": "Scientific programme (except special sessions and pre-/post-congress), congress materials, welcome reception. 20% VAT is included in all fees.",
+          "source_url": "https://www.wsrm2027.com/registration/",
+          "quote": "Physician Early bird By 15 March 2027 €875",
+          "last_verified": "2026-12-21",
+          "representative": true
+        },
+        {
+          "kind": "regular",
+          "phase": "standard",
+          "label": "Physician",
+          "amount": 975,
+          "currency": "EUR",
+          "deadline": null,
+          "includes": "Scientific programme (except special sessions and pre-/post-congress), congress materials, welcome reception. 20% VAT is included in all fees.",
+          "source_url": "https://www.wsrm2027.com/registration/",
+          "quote": "Physician Regular fee From 16 March 2027 €975",
+          "last_verified": "2026-12-21"
+        },
+        {
+          "kind": "regular",
+          "phase": "on_site",
+          "label": "Physician",
+          "amount": 1075,
+          "currency": "EUR",
+          "deadline": "2027-05-28",
+          "includes": "Scientific programme (except special sessions and pre-/post-congress), congress materials, welcome reception. 20% VAT is included in all fees.",
+          "source_url": "https://www.wsrm2027.com/registration/",
+          "quote": "Physician On-site By 28 May 2027 €1,075",
+          "last_verified": "2026-12-21"
+        },
+        {
+          "kind": "other",
+          "phase": "early",
+          "label": "Resident",
+          "amount": 400,
+          "currency": "EUR",
+          "deadline": "2027-03-15",
+          "includes": "Scientific programme (except special sessions and pre-/post-congress), congress materials, welcome reception. 20% VAT is included in all fees.",
+          "source_url": "https://www.wsrm2027.com/registration/",
+          "quote": "Resident Early bird By 15 March 2027 €400",
+          "last_verified": "2026-12-21"
+        },
+        {
+          "kind": "other",
+          "phase": "standard",
+          "label": "Resident",
+          "amount": 500,
+          "currency": "EUR",
+          "deadline": null,
+          "includes": "Scientific programme (except special sessions and pre-/post-congress), congress materials, welcome reception. 20% VAT is included in all fees.",
+          "source_url": "https://www.wsrm2027.com/registration/",
+          "quote": "Resident Regular fee From 16 March 2027 €500",
+          "last_verified": "2026-12-21"
+        },
+        {
+          "kind": "other",
+          "phase": "on_site",
+          "label": "Resident",
+          "amount": 600,
+          "currency": "EUR",
+          "deadline": "2027-05-28",
+          "includes": "Scientific programme (except special sessions and pre-/post-congress), congress materials, welcome reception. 20% VAT is included in all fees.",
+          "source_url": "https://www.wsrm2027.com/registration/",
+          "quote": "Resident On-site By 28 May 2027 €600",
+          "last_verified": "2026-12-21"
+        },
+        {
+          "kind": "other",
+          "phase": "early",
+          "label": "Allied health pro",
+          "amount": 400,
+          "currency": "EUR",
+          "deadline": "2027-03-15",
+          "includes": "Scientific programme (except special sessions and pre-/post-congress), congress materials, welcome reception. 20% VAT is included in all fees.",
+          "source_url": "https://www.wsrm2027.com/registration/",
+          "quote": "Allied health pro Early bird By 15 March 2027 €400",
+          "last_verified": "2026-12-21"
+        },
+        {
+          "kind": "other",
+          "phase": "standard",
+          "label": "Allied health pro",
+          "amount": 500,
+          "currency": "EUR",
+          "deadline": null,
+          "includes": "Scientific programme (except special sessions and pre-/post-congress), congress materials, welcome reception. 20% VAT is included in all fees.",
+          "source_url": "https://www.wsrm2027.com/registration/",
+          "quote": "Allied health pro Regular fee From 16 March 2027 €500",
+          "last_verified": "2026-12-21"
+        },
+        {
+          "kind": "other",
+          "phase": "on_site",
+          "label": "Allied health pro",
+          "amount": 600,
+          "currency": "EUR",
+          "deadline": "2027-05-28",
+          "includes": "Scientific programme (except special sessions and pre-/post-congress), congress materials, welcome reception. 20% VAT is included in all fees.",
+          "source_url": "https://www.wsrm2027.com/registration/",
+          "quote": "Allied health pro On-site By 28 May 2027 €600",
+          "last_verified": "2026-12-21"
+        },
+        {
+          "kind": "other",
+          "phase": "early",
+          "label": "Developing countries",
+          "amount": 500,
+          "currency": "EUR",
+          "deadline": "2027-03-15",
+          "includes": "Scientific programme (except special sessions and pre-/post-congress), congress materials, welcome reception. 20% VAT is included in all fees.",
+          "source_url": "https://www.wsrm2027.com/registration/",
+          "quote": "Developing countries Early bird By 15 March 2027 €500",
+          "last_verified": "2026-12-21"
+        },
+        {
+          "kind": "other",
+          "phase": "standard",
+          "label": "Developing countries",
+          "amount": 600,
+          "currency": "EUR",
+          "deadline": null,
+          "includes": "Scientific programme (except special sessions and pre-/post-congress), congress materials, welcome reception. 20% VAT is included in all fees.",
+          "source_url": "https://www.wsrm2027.com/registration/",
+          "quote": "Developing countries Regular fee From 16 March 2027 €600",
+          "last_verified": "2026-12-21"
+        },
+        {
+          "kind": "other",
+          "phase": "on_site",
+          "label": "Developing countries",
+          "amount": 700,
+          "currency": "EUR",
+          "deadline": "2027-05-28",
+          "includes": "Scientific programme (except special sessions and pre-/post-congress), congress materials, welcome reception. 20% VAT is included in all fees.",
+          "source_url": "https://www.wsrm2027.com/registration/",
+          "quote": "Developing countries On-site By 28 May 2027 €700",
+          "last_verified": "2026-12-21"
+        },
+        {
+          "kind": "student",
+          "phase": "on_site",
+          "label": "Medical student",
+          "amount": 300,
+          "currency": "EUR",
+          "deadline": "2027-05-28",
+          "includes": "Scientific programme (except special sessions and pre-/post-congress), congress materials, welcome reception. 20% VAT is included in all fees.",
+          "source_url": "https://www.wsrm2027.com/registration/",
+          "quote": "Medical student On-site By 28 May 2027 €300",
+          "last_verified": "2026-12-21"
+        }
+      ]
+    }
   },
   {
     "id": "icoplast-2027",
@@ -444,7 +887,14 @@
     "note": "Vært: DGPRÄC. DSPR er ICOPLAST-medlem",
     "status": "confirmed",
     "source": "conference-calendar skill, sidst verificeret okt.–nov. 2026",
-    "last_verified_at": "2026-11-16"
+    "last_verified_at": "2026-11-16",
+    "prices": {
+      "status": "not_published",
+      "checked_at": "2026-12-21",
+      "source_url": "https://icoplast.org/congress/",
+      "note": "Official congress page still describes the 2025 congress; 2027 registration was announced as opening soon, with no fees published.",
+      "tiers": []
+    }
   },
   {
     "id": "eba-2027",
@@ -467,6 +917,13 @@
     "note": "Hvert andet år. Sted ikke annonceret. EMSB-kursus i Antwerpen 14-09-2027",
     "status": "confirmed",
     "source": "conference-calendar skill, sidst verificeret okt.–nov. 2026",
-    "last_verified_at": "2026-11-16"
+    "last_verified_at": "2026-11-16",
+    "prices": {
+      "status": "not_published",
+      "checked_at": "2026-12-21",
+      "source_url": "https://www.ebacongress.org/registration/",
+      "note": "Official registration page still shows the 2025 fees (\"you can register for 2025\"); 2027 fees are not yet published and 2025 amounts are not carried over.",
+      "tiers": []
+    }
   }
 ]

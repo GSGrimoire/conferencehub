@@ -39,3 +39,17 @@ Den foreslåede køreplan er mandag og torsdag kl. 06 dansk tid. Aktivering afve
 - Deltagelse, grupper og brugere røres aldrig af redaktøren.
 - Ingen hemmelige nøgler i repo'et, i Asana eller i beskeder.
 - Sider, der forbyder robotter (fx bbm.cat), tjekkes i hånden og ender i godkendelseslisten.
+
+## Priser (data/editions.json, feltet `prices`)
+
+Hver kommende udgave har `prices: { status, checked_at, source_url, note, tiers }`
+(skema og validering: `scripts/lib/prices.mjs`, test: `tests/prices.test.mjs`).
+`status` er `published` (takster fra arrangørens egen side), `not_published`
+(arrangøren har endnu ikke offentliggjort priser) eller `unknown` (tjekket, men
+beløb kunne ikke bekræftes på arrangørens egen side, fx kun i en booking-widget
+eller på sociale medier). Gæt aldrig et tal, og før aldrig forrige udgaves priser
+videre. Hver takst har `kind` (early/regular/member/student/other), `phase`
+(early/standard/late/on_site), arrangørens egen `label`, `amount`, `currency`,
+`deadline`, `includes`, `source_url`, ordret `quote` og `last_verified`. Præcis
+én takst pr. published udgave markeres `representative` (billigste almindeligt
+tilgængelige deltagertakst); den bruges til prisfilter og sammenligning.

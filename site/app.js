@@ -139,6 +139,15 @@ function row(e) {
       dl.push([label, `<span class="${passed ? "expired" : ""}">${fmtDate(e[field])}</span>${passed ? " (udløbet)" : ""}${src(field)}`]);
     } else if (note) dl.push([label, esc(note)]);
   }
+  if (e.prices) {
+    const rep = (e.prices.tiers || []).find((t) => t.representative);
+    const srcLink = ` <a class="src" href="${esc(e.prices.source_url)}" rel="noopener">kilde</a>`;
+    if (e.prices.status === "published" && rep) {
+      const cheapest = Math.min(...e.prices.tiers.map((t) => t.amount));
+      dl.push(["Pris", `fra ${cheapest} ${esc(rep.currency)} (${esc(rep.label)} ${rep.amount} ${esc(rep.currency)}${rep.deadline ? ", frist " + fmtDate(rep.deadline) : ""}; ${e.prices.tiers.length} takster)${srcLink}`]);
+    } else if (e.prices.status === "not_published") dl.push(["Pris", `Endnu ikke offentliggjort${srcLink}`]);
+    else dl.push(["Pris", `Ikke bekræftet på arrangørens side${srcLink}`]);
+  }
   if (e.note) dl.push(["Note", esc(e.note)]);
   const links = (e.links || []).map((l) => `<a href="${esc(l.url)}" rel="noopener">${esc(l.label)}</a>`).join("");
 
