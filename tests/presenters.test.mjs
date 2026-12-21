@@ -11,6 +11,7 @@ const data = JSON.parse(readFileSync(new URL("../data/presenters.json", import.m
 const today = Date.UTC(2026, 11, 21) / 864e5;
 
 const fixture = {
+  schema_version: 1, checked_at: "2026-12-21",
   people: [
     { id: "john-paoli", display_name: "John Paoli", normalized_name: "john paoli",
       name_variants: [], identity_status: "probable", affiliation_text: "Gothenburg, Sweden" },
@@ -41,6 +42,8 @@ const fixture = {
     { edition_id: "euraps-2027", status: "published", checked_at: "2026-12-21", checked_urls: ["https://example.org/programme"], note: null },
     { edition_id: "wsrm-2027", status: "faculty_only", checked_at: "2026-12-21", checked_urls: ["https://example.org/faculty"], note: null },
     { edition_id: "euraps-2026", status: "published", checked_at: "2026-12-21", checked_urls: ["https://example.org/old"], note: null },
+    ...["icals-2027","barcelona-breast-meeting-2027","dusseldorf-breast-meeting-2027","ibsw-2027","icoplast-2027","eba-2027"]
+      .map((edition_id) => ({ edition_id, status: "unknown", checked_at: "2026-12-21", checked_urls: ["https://example.org/"], note: null })),
   ],
 };
 
@@ -81,4 +84,24 @@ test("validator afviser bio/private felter og uofficiel kilde uden godkendelse",
   assert.ok(errors.some((e) => e.includes("editor_approved")), errors.join("; "));
   assert.ok(errors.some((e) => e.includes("confidence high")), errors.join("; "));
   assert.equal(normalizeName("Søren Åberg"), "soeren aaberg");
+});
+
+test("validator hardening: stuffing, past editions, coverage gaps", () => {
+  const base = structuredClone(fixture);
+  assert.ok(validatePresenters({ ...base, bio: "x" }, editions).length);
+  const stuffed = structuredClone(fixture);
+  stuffed.people[0].affiliation_text = "x".repeat(500);
+  assert.ok(validatePresenters(stuffed, editions).length);
+  const emailed = structuredClone(fixture);
+  emailed.presentations[0].talk_title = "contact a@b.example";
+  assert.ok(validatePresenters(emailed, editions).length);
+  const past = structuredClone(fixture);
+  past.presentations.push({ ...past.presentations[0], id: "p-past", edition_id: "euraps-2026" });
+  assert.ok(validatePresenters(past, editions).some((e) => e.includes("fortid")));
+  const gap = structuredClone(fixture);
+  gap.coverage = gap.coverage.filter((c) => c.edition_id !== "euraps-2027");
+  assert.ok(validatePresenters(gap, editions).some((e) => e.includes("coverage")));
+  assert.equal(CHPresenters.textMatches("anything", "!!!"), false);
+  assert.deepEqual(CHPresenters.searchPresenters(fixture, editions, "a", today), []);
+  assert.equal(CHPresenters.normalize("Weiß Łódź"), "weiss lodz");
 });

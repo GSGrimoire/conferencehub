@@ -80,11 +80,11 @@ const STRINGS = {
     priceNotConfirmed: "Ikke bekræftet på arrangørens side",
     areas: ["Alle områder", "Danmark", "Norden (uden DK)", "Europa (uden Norden)", "Uden for Europa", "Sted ukendt"],
     prices: ["Alle priser", "Op til 500 EUR", "Op til 750 EUR", "Op til 1.000 EUR", "Op til 1.500 EUR"],
-    presenters: "Oplægsholdere",
-    presentersNote: "Kommende oplæg fra offentlige programmer. Opført i programmet er ikke det samme som afholdt; tjek kilden.",
+    presenters: "Oplægsholdere", coverage: "Dækning", coverageStatus: { published: "program/faculty offentliggjort", faculty_only: "kun delvist offentliggjort", not_published: "ikke offentliggjort endnu", unknown: "ukendt" }, listed: "opførte",
+    presentersNote: "Oplægsholdere fra offentlige kilder (program/faculty/arrangør). Opført er ikke det samme som afholdt; tjek kilden. Dækning pr. konference vises nederst.",
     source: "kilde",
     unofficialSource: "uofficiel kilde",
-    confidence: { high: "bekræftet i program", medium: "middel sikkerhed", low: "lav sikkerhed" },
+    confidence: { high: "officiel kilde", medium: "middel sikkerhed", low: "lav sikkerhed" },
     roles: { speaker: "Oplæg", chair: "Chair", organiser: "Arrangør", panellist: "Panel", faculty: "Faculty" }
   },
   en: {
@@ -106,11 +106,11 @@ const STRINGS = {
     priceNotConfirmed: "Not confirmed on the organiser's page",
     areas: ["All areas", "Denmark", "Nordics (excl. DK)", "Europe (excl. Nordics)", "Outside Europe", "Venue unknown"],
     prices: ["All prices", "Up to EUR 500", "Up to EUR 750", "Up to EUR 1,000", "Up to EUR 1,500"],
-    presenters: "Presenters",
-    presentersNote: "Upcoming talks from public programmes. Listed in a programme is not the same as delivered; check the source.",
+    presenters: "Presenters", coverage: "Coverage", coverageStatus: { published: "programme/faculty published", faculty_only: "only partly published", not_published: "not published yet", unknown: "unknown" }, listed: "listed",
+    presentersNote: "Presenters from public sources (programme/faculty/organiser). Listed is not the same as delivered; check the source. Coverage per conference below.",
     source: "source",
     unofficialSource: "unofficial source",
-    confidence: { high: "confirmed in programme", medium: "medium confidence", low: "low confidence" },
+    confidence: { high: "official source", medium: "medium confidence", low: "low confidence" },
     roles: { speaker: "Talk", chair: "Chair", organiser: "Organiser", panellist: "Panel", faculty: "Faculty" }
   },
 };
@@ -281,6 +281,7 @@ function renderPresenters() {
     const title = pr.talk_title || pr.session_title;
     return `<li>${esc(fmtRange(edition.start, edition.end))} · <a href="#e-${esc(edition.id)}">${esc(edition.name)}</a>` +
       ` — ${esc(t.roles[pr.role] || pr.role)}${title ? `: ${esc(title)}` : ""}` +
+      (pr.affiliation_as_printed ? ` <span class="affiliation">(${esc(pr.affiliation_as_printed)})</span>` : "") +
       ` <a class="src" href="${esc(pr.source.url)}" rel="noopener" title="&#8220;${esc(pr.source.quote)}&#8221;">${unofficial ? t.unofficialSource : t.source}</a>` +
       ` <span class="confidence">(${esc(t.confidence[pr.confidence] || pr.confidence)})</span></li>`;
   };
@@ -288,8 +289,20 @@ function renderPresenters() {
     `<p class="section-note">${t.presentersNote}</p>` +
     results.map(({ person, talks }) =>
       `<div class="person"><h3>${esc(person.display_name)}</h3>` +
-      (person.affiliation_text ? `<p class="affiliation">${esc(person.affiliation_text)}</p>` : "") +
-      `<ul>${talks.map(talk).join("")}</ul></div>`).join("");
+      "" +
+      `<ul>${talks.map(talk).join("")}</ul></div>`).join("") +
+    coverageHtml(t);
+}
+
+function coverageHtml(t) {
+  const cov = state.presenters && state.presenters.coverage;
+  if (!cov) return "";
+  const counts = {};
+  for (const pr of state.presenters.presentations || []) counts[pr.edition_id] = (counts[pr.edition_id] || 0) + 1;
+  const nameOf = (id) => (state.editions.find((e) => e.id === id) || {}).name || id;
+  return `<p class="section-note">${t.coverage}: ` + cov.map((c) =>
+    `${esc(nameOf(c.edition_id))}: ${counts[c.edition_id] || 0} ${t.listed} (${esc(t.coverageStatus[c.status] || c.status)})`
+  ).join(" · ") + `</p>`;
 }
 
 function render() {
