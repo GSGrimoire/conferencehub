@@ -36,9 +36,34 @@
     <div class="tools">
       <div class="chips" role="group" aria-label="Filtrér efter emne" id="chips"></div>
       <label class="search">
-        <span>Søg</span>
+        <span id="lbl-search">Søg</span>
         <input type="search" id="q" placeholder="Fx DSPR, Barcelona, mikrokirurgi" autocomplete="off">
       </label>
+    </div>
+    <div class="tools filters" role="group" aria-label="Flere filtre" id="filters">
+      <label><span id="lbl-area">Område</span>
+        <select id="f-area">
+          <option value="all">Alle områder</option>
+          <option value="denmark">Danmark</option>
+          <option value="nordics">Norden (uden DK)</option>
+          <option value="europe">Europa (uden Norden)</option>
+          <option value="outside-europe">Uden for Europa</option>
+          <option value="unknown">Sted ukendt</option>
+        </select></label>
+      <label><span id="lbl-from">Fra</span> <input type="date" id="f-from"></label>
+      <label><span id="lbl-to">Til</span> <input type="date" id="f-to"></label>
+      <label><span id="lbl-price">Maks. pris</span>
+        <select id="f-price">
+          <option value="">Alle priser</option>
+          <option value="500">Op til 500 EUR</option>
+          <option value="750">Op til 750 EUR</option>
+          <option value="1000">Op til 1.000 EUR</option>
+          <option value="1500">Op til 1.500 EUR</option>
+        </select></label>
+      <label class="check"><input type="checkbox" id="f-unknown-price" checked>
+        <span id="lbl-unknown-price">Vis også uden kendt pris</span></label>
+      <label class="check"><input type="checkbox" id="f-soon">
+        <span id="lbl-soon">Frist inden for 6 uger</span></label>
     </div>
 
     <h2 id="h-soon">Snarligt <span class="count" id="c-soon"></span></h2>
@@ -78,6 +103,7 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="vendor/supabase.js" defer></script>
 <script src="config.js" defer></script>
+<script src="filter-logic.js" defer></script>
 <script src="app.js" defer></script>
 <script src="auth.js" defer></script>
 </body>
