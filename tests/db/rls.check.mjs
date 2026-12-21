@@ -141,4 +141,29 @@ await check("gruppe med tre medlemmer: længst siddende bliver admin", async () 
   assert.equal((await rows("select count(*)::int n from groups where id = $1", [g]))[0].n, 1);
 });
 
+// Fjern deltagelse på en aflyst konference: den samme forespørgsel som site/auth.js sender,
+// delete from attendance where user_id = <mig> and edition_id = <id>.
+await check("aflyst konference: kun egen deltagelse kan fjernes, og intet nyt oprettes", async () => {
+  const G = "00000000-0000-4000-8000-0000000000a7", H = "00000000-0000-4000-8000-0000000000a8";
+  await db.exec(`
+    insert into editions (id, series_id, name, start_date) values ('x-aflyst', 'x', 'X aflyst', '2027-09-01');
+    insert into auth.users (id, email) values ('${G}', 'g@example.org'), ('${H}', 'h@example.org');
+  `);
+  await as(G, "insert into attendance (user_id, edition_id, status) values ($1, 'x-aflyst', 'going')", [G]);
+  await as(H, "insert into attendance (user_id, edition_id, status) values ($1, 'x-aflyst', 'considering')", [H]);
+  await db.exec("update editions set status = 'cancelled' where id = 'x-aflyst'");
+  const marks = async () => (await rows("select user_id, status from attendance where edition_id = 'x-aflyst' order by user_id")).map((r) => `${r.user_id.slice(-2)}:${r.status}`);
+  assert.deepEqual(await marks(), ["a7:going", "a8:considering"]);
+
+  await assert.rejects(as(null, "delete from attendance where user_id = $1 and edition_id = 'x-aflyst'", [G]), /permission denied/);
+  assert.equal((await as(G, "delete from attendance where user_id = $1 and edition_id = 'x-aflyst'", [H])).affectedRows, 0);
+  assert.equal((await as(G, "delete from attendance where edition_id = 'x-aflyst'")).affectedRows, 1);
+  assert.deepEqual(await marks(), ["a8:considering"]);
+  assert.equal((await as(G, "delete from attendance where user_id = $1 and edition_id = 'x-aflyst'", [G])).affectedRows, 0);
+  assert.deepEqual(await marks(), ["a8:considering"]);
+  await assert.rejects(as(G, "insert into attendance (user_id, edition_id, status) values ($1, 'x-aflyst', 'going')", [H]), /row-level security/);
+  assert.equal((await as(G, "update attendance set status = 'going' where user_id = $1", [H])).affectedRows, 0);
+  assert.deepEqual(await marks(), ["a8:considering"]);
+});
+
 console.log(`\n${passed} databasetests bestået`);
