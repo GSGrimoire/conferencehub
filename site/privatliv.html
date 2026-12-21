@@ -18,24 +18,27 @@
 
 <main class="wrap prose">
   <h1>Privatliv</h1>
-  <p class="lede">Konferencedata kan læses uden login. Logger du ind, gemmer siden kun det, der skal til, for at du kan melde din deltagelse og se, hvem fra dine grupper der skal afsted. Du kan selv slette din konto. Forslag kan blive bevaret uden kontotilknytning.</p>
+  <p class="lede">Du kan se konferencer og frister uden at oprette en konto. En konto giver dig mulighed for at markere deltagelse, bruge grupper og foreslå konferencer. Du kan selv slette din konto. Forslag kan blive bevaret uden kontotilknytning.</p>
+
+  <h2>Login og profil</h2>
+  <p>Supabase håndterer login og gemmer din e-mailadresse. Vælger du Google, bruges dit navn fra Google til din profil, når det er tilgængeligt. Ved e-mail-login bruges første del af din adresse som profilnavn. Du kan ændre profilnavn og rolle under <a href="./#mig">Min side</a>. Din fulde loginadresse vises ikke i ConferenceHubs profilliste.</p>
+  <p>Din browser gemmer en login-session, så du forbliver logget ind, og dit valg af sprog (dansk eller engelsk). Når loginvinduet åbnes, kan Cloudflare Turnstile blive indlæst for at begrænse automatiske anmodninger om e-mailkoder. Selve websiden leveres af Cloudflare. Siden bruger ingen statistik, reklame eller sporing.</p>
 
   <h2>Det gemmer vi</h2>
   <ul>
-    <li><strong>Navn</strong> fra din Google-konto. Du kan rette det under Min side.</li>
-    <li><strong>E-mailadresse</strong>, kun til login. Den vises aldrig for andre brugere.</li>
+    <li><strong>Profilnavn</strong>, som beskrevet ovenfor. Du kan rette det under Min side.</li>
+    <li><strong>E-mailadresse</strong>, kun til login.</li>
     <li><strong>Rolle</strong> (læge, sygeplejerske eller andet), hvis du selv vælger den.</li>
     <li><strong>Grupper</strong>, du er medlem af.</li>
     <li><strong>Deltagelse</strong>: de konferencer, du har markeret som Deltager, Overvejer eller Abstract indsendt.</li>
-    <li><strong>Forslag</strong> til nye konferencer, som du har sendt.</li>
+    <li><strong>Forslag</strong> til nye konferencer, som du har sendt. Forslag gennemgås af redaktionen. Undlad at skrive patientoplysninger eller andre fortrolige personoplysninger i et forslag.</li>
   </ul>
-  <p>Siden bruger ingen statistik, reklame eller sporing. Din browser gemmer en login-nøgle, så du forbliver logget ind; den slettes, når du logger ud.</p>
 
   <h2>Hvem kan se hvad</h2>
-  <p>Din deltagelse følger din indstilling under <strong>Vis aktivitet</strong>: alle indloggede brugere, kun medlemmer af dine grupper (standard) eller kun dig. Reglen håndhæves i selve databasen, ikke kun på siden. Din e-mailadresse vises aldrig.</p>
+  <p>Din deltagelse følger din indstilling under <strong>Vis aktivitet</strong>: alle indloggede brugere, kun medlemmer af dine grupper (standard) eller kun dig. Reglen håndhæves i selve databasen, ikke kun på siden. Gruppemedlemskab registreres særskilt fra din deltagelse.</p>
 
   <h2>Hvor data ligger</h2>
-  <p>Login og database ligger hos Supabase. Den konkrete datacenterregion skal verificeres før lancering. Selve siden leveres af Cloudflare. Konferencedata (datoer, frister og links) er offentlige og hentes fra konferencernes egne sider.</p>
+  <p>Login og database ligger hos Supabase; ConferenceHubs Supabase-database ligger i London. Selve siden leveres af Cloudflare. Konferencedata (datoer, frister og links) er offentlige og hentes fra konferencernes egne sider.</p>
 
   <h2>Grundlag og opbevaring</h2>
   <p>Du giver selv oplysningerne, når du logger ind og bruger siden. Behandlingsgrundlaget skal bekræftes af den dataansvarlige før lancering. Kontosletning stopper den fremtidige behandling af kontooplysninger, men sletter ikke nødvendigvis tidligere driftslogfiler eller sikkerhedskopier. Oplysningerne gemmes, indtil du sletter din konto.</p>
@@ -45,13 +48,13 @@
 
   <p><strong>Vigtig advarsel om GS QR Bar:</strong> SurgicalConferenceHub og GS QR Bar anvender foreløbigt Supabase. Hvis du bruger den samme Supabase-brugerkonto i begge værktøjer, sletter kontosletning her også dit fælles login, så du mister din adgang til GS QR Bar. Sletning af login betyder ikke nødvendigvis, at QR-links, kampagner eller statistik hos GS QR Bar slettes. De præcise konsekvenser skal verificeres i den aktive Supabase-opsætning inden funktionen lanceres.</p>
 
-  <h2>Dine rettigheder</h2>
-  <p>Du har ret til indsigt i, rettelse og sletning af dine oplysninger. Du kan klage til <a href="https://www.datatilsynet.dk/" rel="noopener">Datatilsynet</a>.</p>
+  <h2>Dine rettigheder og kontakt</h2>
+  <p>Du har ret til indsigt i, rettelse og sletning af dine oplysninger. Skriv til projektet på <a href="mailto:surgicalconferencehub@gmail.com">surgicalconferencehub@gmail.com</a>, hvis du vil bede om indsigt, rettelse eller sletning eller har spørgsmål til brugen af dine oplysninger. Du kan klage til <a href="https://www.datatilsynet.dk/" rel="noopener">Datatilsynet</a>.</p>
 
   <h2>Dataansvarlig</h2>
   <p data-todo="dataansvarlig">Navn og kontakt på den dataansvarlige indsættes, før kolleger inviteres.</p>
 
-  <p class="hint">Senest opdateret 16. november 2026.</p>
+  <p class="hint">Senest opdateret 21. december 2026.</p>
 </main>
 
 <footer class="foot">
