@@ -6,7 +6,6 @@ const MONTHS = ["jan.", "feb.", "mar.", "apr.", "maj", "jun.", "jul.", "aug.", "
 const MONTHS_LONG = ["januar", "februar", "marts", "april", "maj", "juni", "juli", "august", "september", "oktober", "november", "december"];
 const SOON_DAYS = 42;          // frister inden for 6 uger fremhæves
 const NEAR_MONTHS = 8;         // "Snarligt" = starter inden for 8 måneder
-const PAST_DAYS = 270;         // "Overstået" viser de sidste ca. 9 måneder
 
 const TOPICS = [
   { key: "all", label: "Alle" },
@@ -81,19 +80,25 @@ function matches(e) {
 // ---------- tidslinje ----------
 function renderStrip() {
   const el = document.getElementById("strip");
-  const t = new Date(state.today * 864e5);
-  const y0 = t.getUTCFullYear(), m0 = t.getUTCMonth();
-  const ws = Date.UTC(y0, m0, 1) / 864e5, we = Date.UTC(y0, m0 + 12, 1) / 864e5;
+  // Tidslinjen viser ALLE konferencer, vi har data for: vinduet strækker sig
+  // fra den tidligste til den seneste udgave (og altid hen over i dag).
+  const days = state.editions.flatMap((e) => [dayOf(e.start), dayOf(e.end || e.start)]);
+  const first = new Date(Math.min(state.today, ...days) * 864e5);
+  const last = new Date(Math.max(state.today, ...days) * 864e5);
+  const y0 = first.getUTCFullYear(), m0 = first.getUTCMonth();
+  const monthCount = (last.getUTCFullYear() - y0) * 12 + (last.getUTCMonth() - m0) + 1;
+  const ws = Date.UTC(y0, m0, 1) / 864e5, we = Date.UTC(y0, m0 + monthCount, 1) / 864e5;
   const pct = (day) => ((day - ws) / (we - ws)) * 100;
+  el.style.minWidth = `${(monthCount * 56 / 12).toFixed(1)}rem`;
 
   let months = "";
-  for (let i = 0; i < 12; i++) {
+  for (let i = 0; i < monthCount; i++) {
     const m = (m0 + i) % 12, y = y0 + Math.floor((m0 + i) / 12);
     months += `<span class="${m === 0 ? "jan" : ""}">${MONTHS[m]}${m === 0 || i === 0 ? " " + y : ""}</span>`;
   }
 
   const items = state.editions
-    .filter((e) => matches(e) && dayOf(e.end || e.start) >= ws && dayOf(e.start) < we)
+    .filter((e) => matches(e))
     .sort((a, b) => a.start.localeCompare(b.start));
   // Fordel flag på baner, så etiketterne ikke overlapper (ca. 2,45 px pr. dag ved min. bredde).
   const lanes = [];
@@ -111,7 +116,7 @@ function renderStrip() {
   }).join("");
 
   const height = Math.max(lanes.length, 1) * 2.3 + 0.3;
-  el.innerHTML = `<div class="months">${months}</div>
+  el.innerHTML = `<div class="months" style="grid-template-columns:repeat(${monthCount},1fr)">${months}</div>
     <div class="lanes" style="height:${height}rem">${bars}</div>
     <div class="today" style="left:${pct(state.today).toFixed(2)}%" aria-hidden="true"><span>I dag</span></div>`;
 }
@@ -166,7 +171,7 @@ function render() {
   const soon = [], far = [], past = [];
   for (const e of list) {
     const end = dayOf(e.end || e.start), start = dayOf(e.start);
-    if (end < state.today) { if (state.today - end <= PAST_DAYS) past.push(e); }
+    if (end < state.today) past.push(e);
     else if (start <= nearEnd) soon.push(e);
     else far.push(e);
   }

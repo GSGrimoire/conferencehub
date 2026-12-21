@@ -23,3 +23,10 @@ test("tidslinjens overskrift siger alle konferencer, ikke tolv måneder", () => 
   assert.ok(!html.includes("De næste tolv måneder"));
   assert.ok(html.includes("Tidslinje over alle konferencer, tidligere og kommende"));
 });
+
+test("tidslinje og Overstået-liste udelukker ingen udgaver med dato", () => {
+  const app = readFileSync(new URL("../site/app.js", import.meta.url), "utf8");
+  assert.ok(!app.includes("PAST_DAYS"), "Overstået er stadig tidsbegrænset");
+  assert.ok(!app.includes("m0 + 12"), "tidslinjen har stadig et fast 12-måneders vindue");
+  assert.ok(app.includes("monthCount"), "tidslinjens vindue følger ikke data");
+});
