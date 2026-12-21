@@ -181,3 +181,10 @@ fieldset.panel legend + * { clear: both; }
 .filters label.check { display: flex; align-items: center; gap: .45rem; min-height: 2.5rem; }
 .filters label.check:has(input:disabled) { opacity: .55; }
 .filters .range-note { align-self: center; font-size: .875rem; }
+
+/* ---------- oplægsholdere (personsøgning) ---------- */
+.person { border-bottom: 1px solid var(--rule); padding: .75rem 0; }
+.person h3 { margin: 0; }
+.person .affiliation { margin: .15rem 0 .35rem; color: var(--ink-soft); }
+.person ul { margin: .25rem 0 0; padding-left: 1.2rem; }
+.person .confidence { color: var(--ink-soft); font-size: .875rem; }

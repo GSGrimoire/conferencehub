@@ -58,3 +58,27 @@ udgave markeres `representative` (billigste almindeligt tilgængelige
 deltagertakst); dens kategori bruges til prisfilter, prisvisning og
 sammenligning, altid med den fase, der gælder i dag, så en udløbet
 early-bird-pris ikke vises eller filtreres på, som om den stadig gjaldt.
+
+## Oplægsholdere (data/presenters.json)
+
+Hvem præsenterer hvor på kommende udgaver (skema og validering:
+`scripts/lib/presenters.mjs`, test: `tests/presenters.test.mjs`; søgning:
+`site/presenter-logic.js`). Kun offentlige, professionelle fakta fra
+programmet: navn som trykt, tilknytning som trykt (institution/by/land),
+rolle (speaker/chair/organiser/panellist/faculty), oplægs-/sessions titel
+og kilde med ordret evidenscitat pr. række. **Ingen bio**, e-mail, telefon,
+foto eller andre private oplysninger — validatoren afviser dem.
+`status` er altid `listed`: opført i programmet er ikke det samme som
+afholdt. Samme navn slås aldrig sammen alene; usikre identiteter forbliver
+adskilte personer med `identity_status: unresolved`, indtil en redaktør
+bekræfter dem ud fra tilknytning/speciale.
+
+Hver kommende udgave har en `coverage`-række (`published`, `faculty_only`,
+`not_published` eller `unknown`, med tjekkede URL'er og dato), så
+dækningsgraden altid kan angives med nævner. Er programmet ikke
+offentliggjort, er antallet 0 — forrige udgaves faculty føres aldrig videre.
+Officielt program foretrækkes altid. Uofficielle kilder (fx sociale medier)
+må kun bruges, når der ikke findes en officiel, og kun med
+`editor_approved: true`, confidence højst `medium` og synlig kilde- og
+sikkerhedsmarkering på siden. Rettelse/indvending fra en oplægsholder
+respekteres og må ikke genopstå ved næste ekstraktion.

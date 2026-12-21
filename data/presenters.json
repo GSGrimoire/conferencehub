@@ -1,0 +1,4755 @@
+{
+  "schema_version": 1,
+  "checked_at": "2026-12-21",
+  "people": [
+    {
+      "id": "abdallah-abdallah",
+      "display_name": "Abdallah Abdallah",
+      "normalized_name": "abdallah abdallah",
+      "name_variants": [],
+      "identity_status": "probable",
+      "affiliation_text": "Evangelisches Klinikum Gelsenkirchen"
+    },
+    {
+      "id": "adrien-daigeler",
+      "display_name": "Adrien Daigeler",
+      "normalized_name": "adrien daigeler",
+      "name_variants": [],
+      "identity_status": "probable",
+      "affiliation_text": "BG Klinik Tübingen, Germany"
+    },
+    {
+      "id": "ahmet-bicer",
+      "display_name": "Ahmet Biçer",
+      "normalized_name": "ahmet bicer",
+      "name_variants": [],
+      "identity_status": "probable",
+      "affiliation_text": "Türkiye"
+    },
+    {
+      "id": "ahmet-hamdi-sakarya",
+      "display_name": "Ahmet Hamdi Sakarya",
+      "normalized_name": "ahmet hamdi sakarya",
+      "name_variants": [],
+      "identity_status": "probable",
+      "affiliation_text": "Istanbul, Türkiye"
+    },
+    {
+      "id": "akitatsu-hayashi",
+      "display_name": "Akitatsu Hayashi",
+      "normalized_name": "akitatsu hayashi",
+      "name_variants": [],
+      "identity_status": "probable",
+      "affiliation_text": "Kameda Medical Center, Kamogawa, Japan"
+    },
+    {
+      "id": "albert-losken",
+      "display_name": "Albert Losken",
+      "normalized_name": "albert losken",
+      "name_variants": [],
+      "identity_status": "probable",
+      "affiliation_text": "USA"
+    },
+    {
+      "id": "alexander-d-bach",
+      "display_name": "Alexander D. Bach",
+      "normalized_name": "alexander d bach",
+      "name_variants": [],
+      "identity_status": "probable",
+      "affiliation_text": "St.-Antonius-Hospital Eschweiler"
+    },
+    {
+      "id": "alexander-f-mericli",
+      "display_name": "Alexander F. Mericli",
+      "normalized_name": "alexander f mericli",
+      "name_variants": [],
+      "identity_status": "probable",
+      "affiliation_text": "USA"
+    },
+    {
+      "id": "alexandre-munhoz",
+      "display_name": "Alexandre Munhoz",
+      "normalized_name": "alexandre munhoz",
+      "name_variants": [],
+      "identity_status": "probable",
+      "affiliation_text": "Brazil"
+    },
+    {
+      "id": "alexandru-blidaru",
+      "display_name": "Alexandru Blidaru",
+      "normalized_name": "alexandru blidaru",
+      "name_variants": [],
+      "identity_status": "probable",
+      "affiliation_text": "Institutul Oncologic Prof. Dr. Alexandru Trestioreanu"
+    },
+    {
+      "id": "alexandru-nistor",
+      "display_name": "Alexandru Nistor",
+      "normalized_name": "alexandru nistor",
+      "name_variants": [],
+      "identity_status": "probable",
+      "affiliation_text": "UZ Brussel, Belgium"
+    },
+    {
+      "id": "andreas-foustanos",
+      "display_name": "Andreas Foustanos",
+      "normalized_name": "andreas foustanos",
+      "name_variants": [],
+      "identity_status": "probable",
+      "affiliation_text": "Greece"
+    },
+    {
+      "id": "andreas-gravvanis",
+      "display_name": "Andreas Gravvanis",
+      "normalized_name": "andreas gravvanis",
+      "name_variants": [],
+      "identity_status": "probable",
+      "affiliation_text": "Greece"
+    },
+    {
+      "id": "andreas-wolter",
+      "display_name": "Andreas Wolter",
+      "normalized_name": "andreas wolter",
+      "name_variants": [],
+      "identity_status": "probable",
+      "affiliation_text": "Sana Krankenhaus Gerresheim, Düsseldorf"
+    },
+    {
+      "id": "angela-pitenis",
+      "display_name": "Angela Pitenis",
+      "normalized_name": "angela pitenis",
+      "name_variants": [],
+      "identity_status": "probable",
+      "affiliation_text": "USA"
+    },
+    {
+      "id": "antonio-tejerina",
+      "display_name": "Antonio Tejerina",
+      "normalized_name": "antonio tejerina",
+      "name_variants": [],
+      "identity_status": "probable",
+      "affiliation_text": "Spain"
+    },
+    {
+      "id": "arash-momeni",
+      "display_name": "Arash Momeni",
+      "normalized_name": "arash momeni",
+      "name_variants": [],
+      "identity_status": "probable",
+      "affiliation_text": "Stanford Medicine"
+    },
+    {
+      "id": "asl-datl",
+      "display_name": "Aslı Datlı",
+      "normalized_name": "asl datl",
+      "name_variants": [],
+      "identity_status": "probable",
+      "affiliation_text": "Istinye University, İstanbul"
+    },
+    {
+      "id": "aurelio-portincasa",
+      "display_name": "Aurelio Portincasa",
+      "normalized_name": "aurelio portincasa",
+      "name_variants": [],
+      "identity_status": "probable",
+      "affiliation_text": "Italy"
+    },
+    {
+      "id": "barbara-cagli",
+      "display_name": "Barbara Cagli",
+      "normalized_name": "barbara cagli",
+      "name_variants": [],
+      "identity_status": "probable",
+      "affiliation_text": "Policlinico Universitario Campus Bio-Medico, Rome, Italy"
+    },
+    {
+      "id": "bassem-daniel",
+      "display_name": "Bassem Daniel",
+      "normalized_name": "bassem daniel",
+      "name_variants": [],
+      "identity_status": "probable",
+      "affiliation_text": "Germany"
+    },
+    {
+      "id": "bauback-safa",
+      "display_name": "Bauback Safa",
+      "normalized_name": "bauback safa",
+      "name_variants": [],
+      "identity_status": "probable",
+      "affiliation_text": "The Buncke Clinic, San Francisco"
+    },
+    {
+      "id": "beatrix-munder",
+      "display_name": "Beatrix Munder",
+      "normalized_name": "beatrix munder",
+      "name_variants": [],
+      "identity_status": "probable",
+      "affiliation_text": "Sana Krankenhaus Gerresheim, Dusseldorf"
+    },
+    {
+      "id": "bianca-baican",
+      "display_name": "Bianca Baican",
+      "normalized_name": "bianca baican",
+      "name_variants": [],
+      "identity_status": "probable",
+      "affiliation_text": "Plastische Chirurgie Frankfurt | Hochtaunus, Oberursel"
+    },
+    {
+      "id": "bilsev-ince",
+      "display_name": "Bilsev İnce",
+      "normalized_name": "bilsev ince",
+      "name_variants": [],
+      "identity_status": "probable",
+      "affiliation_text": "Karşıyaka, İzmir, Türkiye"
+    },
+    {
+      "id": "bjorn-behr",
+      "display_name": "Björn Behr",
+      "normalized_name": "bjorn behr",
+      "name_variants": [],
+      "identity_status": "probable",
+      "affiliation_text": "KEM | Evang. Kliniken Essen-Mitte, Essen"
+    },
+    {
+      "id": "bjorn-wieland-lisboa",
+      "display_name": "Björn-Wieland Lisboa",
+      "normalized_name": "bjorn wieland lisboa",
+      "name_variants": [],
+      "identity_status": "probable",
+      "affiliation_text": "Sana Krankenhaus Gerresheim, Dusseldorf"
+    },
+    {
+      "id": "burak-yasar",
+      "display_name": "Burak Yaşar",
+      "normalized_name": "burak yasar",
+      "name_variants": [],
+      "identity_status": "probable",
+      "affiliation_text": "Türkiye"
+    },
+    {
+      "id": "burak-ozkan",
+      "display_name": "Burak Özkan",
+      "normalized_name": "burak ozkan",
+      "name_variants": [],
+      "identity_status": "probable",
+      "affiliation_text": "Türkiye"
+    },
+    {
+      "id": "burcu-celet-ozden",
+      "display_name": "Burcu Çelet Özden",
+      "normalized_name": "burcu celet ozden",
+      "name_variants": [],
+      "identity_status": "probable",
+      "affiliation_text": "Istanbul Breast Clinic, Istanbul"
+    },
+    {
+      "id": "bulent-sacak",
+      "display_name": "Bülent Saçak",
+      "normalized_name": "bulent sacak",
+      "name_variants": [],
+      "identity_status": "probable",
+      "affiliation_text": "Türkiye"
+    },
+    {
+      "id": "carrie-chu",
+      "display_name": "Carrie Chu",
+      "normalized_name": "carrie chu",
+      "name_variants": [],
+      "identity_status": "probable",
+      "affiliation_text": "USA"
+    },
+    {
+      "id": "chao-chen",
+      "display_name": "Chao Chen",
+      "normalized_name": "chao chen",
+      "name_variants": [],
+      "identity_status": "probable",
+      "affiliation_text": "Shandong Provincial Hospital, China"
+    },
+    {
+      "id": "christian-witzel",
+      "display_name": "Christian Witzel",
+      "normalized_name": "christian witzel",
+      "name_variants": [],
+      "identity_status": "probable",
+      "affiliation_text": "Luzerner Kantonsspital (LUKS), Lucerne"
+    },
+    {
+      "id": "christoph-andree",
+      "display_name": "Christoph Andree",
+      "normalized_name": "christoph andree",
+      "name_variants": [],
+      "identity_status": "probable",
+      "affiliation_text": "Sana Kliniken Düsseldorf-Gerresheim, Düsseldorf"
+    },
+    {
+      "id": "christoph-heitmann",
+      "display_name": "Christoph Heitmann",
+      "normalized_name": "christoph heitmann",
+      "name_variants": [],
+      "identity_status": "probable",
+      "affiliation_text": "SENO MVZ und Brustzentrum München Bogenhausen, Munich"
+    },
+    {
+      "id": "daniel-maliszewski",
+      "display_name": "Daniel Maliszewski",
+      "normalized_name": "daniel maliszewski",
+      "name_variants": [],
+      "identity_status": "probable",
+      "affiliation_text": "Wojewódzki Szpital Specjalistyczny im. J. Korczaka, Słupsk, Poland"
+    },
+    {
+      "id": "demetris-stavrou",
+      "display_name": "Demetris Stavrou",
+      "normalized_name": "demetris stavrou",
+      "name_variants": [],
+      "identity_status": "probable",
+      "affiliation_text": "European Institute of Plastic Surgery, Nicosia and Limassol, Cyprus"
+    },
+    {
+      "id": "demosthenes-panagiotakos",
+      "display_name": "Demosthenes Panagiotakos",
+      "normalized_name": "demosthenes panagiotakos",
+      "name_variants": [],
+      "identity_status": "probable",
+      "affiliation_text": "Greece"
+    },
+    {
+      "id": "dennis-c-hammond",
+      "display_name": "Dennis C. Hammond",
+      "normalized_name": "dennis c hammond",
+      "name_variants": [],
+      "identity_status": "probable",
+      "affiliation_text": "Partners in Plastic Surgery of West Michigan, Grand Rapids, Michigan"
+    },
+    {
+      "id": "dicle-aksoyler",
+      "display_name": "Dicle Aksöyler",
+      "normalized_name": "dicle aksoyler",
+      "name_variants": [],
+      "identity_status": "probable",
+      "affiliation_text": "Türkiye"
+    },
+    {
+      "id": "dietmar-ulrich",
+      "display_name": "Dietmar Ulrich",
+      "normalized_name": "dietmar ulrich",
+      "name_variants": [],
+      "identity_status": "probable",
+      "affiliation_text": "Austria"
+    },
+    {
+      "id": "dimitrios-antonopoulos",
+      "display_name": "Dimitrios Antonopoulos",
+      "normalized_name": "dimitrios antonopoulos",
+      "name_variants": [],
+      "identity_status": "probable",
+      "affiliation_text": "Greece"
+    },
+    {
+      "id": "dimitrios-dionyssiou",
+      "display_name": "Dimitrios Dionyssiou",
+      "normalized_name": "dimitrios dionyssiou",
+      "name_variants": [],
+      "identity_status": "probable",
+      "affiliation_text": "Greece"
+    },
+    {
+      "id": "dirk-f-richter",
+      "display_name": "Dirk F. Richter",
+      "normalized_name": "dirk f richter",
+      "name_variants": [],
+      "identity_status": "probable",
+      "affiliation_text": "Institut UNIQ, Bergisch Gladbach"
+    },
+    {
+      "id": "dirk-j-schaefer",
+      "display_name": "Dirk J. Schaefer",
+      "normalized_name": "dirk j schaefer",
+      "name_variants": [],
+      "identity_status": "probable",
+      "affiliation_text": "Universitätsspital Basel, Basel"
+    },
+    {
+      "id": "dirk-richter",
+      "display_name": "Dirk Richter",
+      "normalized_name": "dirk richter",
+      "name_variants": [],
+      "identity_status": "probable",
+      "affiliation_text": "Germany"
+    },
+    {
+      "id": "dominic-power",
+      "display_name": "Dominic Power",
+      "normalized_name": "dominic power",
+      "name_variants": [],
+      "identity_status": "probable",
+      "affiliation_text": "Queen Elizabeth Hospital, University Hospitals Birmingham, UK"
+    },
+    {
+      "id": "dong-won-lee",
+      "display_name": "Dong Won Lee",
+      "normalized_name": "dong won lee",
+      "name_variants": [],
+      "identity_status": "probable",
+      "affiliation_text": "Severance Hospital, Seoul"
+    },
+    {
+      "id": "dora-evangelidou",
+      "display_name": "Dora Evangelidou",
+      "normalized_name": "dora evangelidou",
+      "name_variants": [],
+      "identity_status": "probable",
+      "affiliation_text": "CosmeSurge Hospital, Dubai, UAE"
+    },
+    {
+      "id": "edward-chang",
+      "display_name": "Edward Chang",
+      "normalized_name": "edward chang",
+      "name_variants": [],
+      "identity_status": "probable",
+      "affiliation_text": "United States"
+    },
+    {
+      "id": "efterpi-demiri",
+      "display_name": "Efterpi Demiri",
+      "normalized_name": "efterpi demiri",
+      "name_variants": [],
+      "identity_status": "probable",
+      "affiliation_text": "Greece"
+    },
+    {
+      "id": "elias-athanasopoulos",
+      "display_name": "Elias Athanasopoulos",
+      "normalized_name": "elias athanasopoulos",
+      "name_variants": [],
+      "identity_status": "probable",
+      "affiliation_text": "Greece"
+    },
+    {
+      "id": "eric-santamaria",
+      "display_name": "Eric Santamaria",
+      "normalized_name": "eric santamaria",
+      "name_variants": [],
+      "identity_status": "probable",
+      "affiliation_text": "Hospital General Dr. Manuel Gea González, Mexico City"
+    },
+    {
+      "id": "erol-kozanoglu",
+      "display_name": "Erol Kozanoğlu",
+      "normalized_name": "erol kozanoglu",
+      "name_variants": [],
+      "identity_status": "probable",
+      "affiliation_text": "Istanbul University, Istanbul Faculty of Medicine"
+    },
+    {
+      "id": "eva-maria-baur",
+      "display_name": "Eva-Maria Baur",
+      "normalized_name": "eva maria baur",
+      "name_variants": [],
+      "identity_status": "probable",
+      "affiliation_text": "Germany"
+    },
+    {
+      "id": "evangelos-keramidas",
+      "display_name": "Evangelos Keramidas",
+      "normalized_name": "evangelos keramidas",
+      "name_variants": [],
+      "identity_status": "probable",
+      "affiliation_text": "Greece"
+    },
+    {
+      "id": "fabio-santanelli-di-pompeo",
+      "display_name": "Fabio Santanelli di Pompeo",
+      "normalized_name": "fabio santanelli di pompeo",
+      "name_variants": [],
+      "identity_status": "probable",
+      "affiliation_text": "Italy"
+    },
+    {
+      "id": "farid-meybodi",
+      "display_name": "Farid Meybodi",
+      "normalized_name": "farid meybodi",
+      "name_variants": [],
+      "identity_status": "probable",
+      "affiliation_text": "Westmead Breast Cancer Institute, Sydney"
+    },
+    {
+      "id": "farid-rezaeian",
+      "display_name": "Farid Rezaeian",
+      "normalized_name": "farid rezaeian",
+      "name_variants": [],
+      "identity_status": "probable",
+      "affiliation_text": null
+    },
+    {
+      "id": "fatih-kabakas",
+      "display_name": "Fatih Kabakaş",
+      "normalized_name": "fatih kabakas",
+      "name_variants": [],
+      "identity_status": "probable",
+      "affiliation_text": "Özel Gebze Medicalpark Hospital, Kocaeli, Türkiye"
+    },
+    {
+      "id": "gabriel-del-corral",
+      "display_name": "Gabriel Del Corral",
+      "normalized_name": "gabriel del corral",
+      "name_variants": [],
+      "identity_status": "probable",
+      "affiliation_text": "MedStar Georgetown University Medical Center, USA"
+    },
+    {
+      "id": "gabriele-giunta",
+      "display_name": "Gabriele Giunta",
+      "normalized_name": "gabriele giunta",
+      "name_variants": [],
+      "identity_status": "probable",
+      "affiliation_text": "Belgium"
+    },
+    {
+      "id": "georgia-koulermou",
+      "display_name": "Georgia Koulermou",
+      "normalized_name": "georgia koulermou",
+      "name_variants": [],
+      "identity_status": "probable",
+      "affiliation_text": "Cyprus"
+    },
+    {
+      "id": "georgios-pafitanis",
+      "display_name": "Georgios Pafitanis",
+      "normalized_name": "georgios pafitanis",
+      "name_variants": [],
+      "identity_status": "probable",
+      "affiliation_text": "Barts Health and UCLH, London, United Kingdom"
+    },
+    {
+      "id": "georgios-psaras",
+      "display_name": "Georgios Psaras",
+      "normalized_name": "georgios psaras",
+      "name_variants": [],
+      "identity_status": "probable",
+      "affiliation_text": "Cyprus"
+    },
+    {
+      "id": "giada-pozzi",
+      "display_name": "Giada Pozzi",
+      "normalized_name": "giada pozzi",
+      "name_variants": [],
+      "identity_status": "probable",
+      "affiliation_text": null
+    },
+    {
+      "id": "giovanni-bistoni",
+      "display_name": "Giovanni Bistoni",
+      "normalized_name": "giovanni bistoni",
+      "name_variants": [],
+      "identity_status": "probable",
+      "affiliation_text": "Consorcio Hospital General Universitario de Valencia, Valencia"
+    },
+    {
+      "id": "giuseppe-lombardo",
+      "display_name": "Giuseppe Lombardo",
+      "normalized_name": "giuseppe lombardo",
+      "name_variants": [],
+      "identity_status": "probable",
+      "affiliation_text": "Italy"
+    },
+    {
+      "id": "giuseppe-visconti",
+      "display_name": "Giuseppe Visconti",
+      "normalized_name": "giuseppe visconti",
+      "name_variants": [],
+      "identity_status": "probable",
+      "affiliation_text": "Fondazione Policlinico Gemelli IRCCS, Rome, Italy"
+    },
+    {
+      "id": "gretha-grilz",
+      "display_name": "Gretha Grilz",
+      "normalized_name": "gretha grilz",
+      "name_variants": [],
+      "identity_status": "probable",
+      "affiliation_text": "Ospedale Cottolengo, Turin"
+    },
+    {
+      "id": "gokhan-sert",
+      "display_name": "Gökhan Sert",
+      "normalized_name": "gokhan sert",
+      "name_variants": [],
+      "identity_status": "probable",
+      "affiliation_text": "Türkiye"
+    },
+    {
+      "id": "gunter-germann",
+      "display_name": "Günter Germann",
+      "normalized_name": "gunter germann",
+      "name_variants": [],
+      "identity_status": "probable",
+      "affiliation_text": "ETHIANUM Klinik Heidelberg, Heidelberg"
+    },
+    {
+      "id": "h-p-van-not",
+      "display_name": "H.P. van Not",
+      "normalized_name": "h p van not",
+      "name_variants": [],
+      "identity_status": "probable",
+      "affiliation_text": "Admiraal De Ruyter Ziekenhuis (Adrz), Zeeland"
+    },
+    {
+      "id": "hari-venkatramani",
+      "display_name": "Hari Venkatramani",
+      "normalized_name": "hari venkatramani",
+      "name_variants": [],
+      "identity_status": "probable",
+      "affiliation_text": "Ganga Hospital, Coimbatore, India"
+    },
+    {
+      "id": "hee-chul-shin",
+      "display_name": "Hee-Chul Shin",
+      "normalized_name": "hee chul shin",
+      "name_variants": [],
+      "identity_status": "probable",
+      "affiliation_text": "Seoul National University Bundang Hospital, Seongnam"
+    },
+    {
+      "id": "henrique-cintra",
+      "display_name": "Henrique Cintra",
+      "normalized_name": "henrique cintra",
+      "name_variants": [],
+      "identity_status": "probable",
+      "affiliation_text": "Brazil"
+    },
+    {
+      "id": "horacio-mayer",
+      "display_name": "Horacio Mayer",
+      "normalized_name": "horacio mayer",
+      "name_variants": [],
+      "identity_status": "probable",
+      "affiliation_text": "Argentina"
+    },
+    {
+      "id": "hyun-ho-han",
+      "display_name": "Hyun Ho Han",
+      "normalized_name": "hyun ho han",
+      "name_variants": [],
+      "identity_status": "probable",
+      "affiliation_text": "Asan Medical Center, Seoul"
+    },
+    {
+      "id": "ioannis-giannas",
+      "display_name": "Ioannis Giannas",
+      "normalized_name": "ioannis giannas",
+      "name_variants": [],
+      "identity_status": "probable",
+      "affiliation_text": "Greece"
+    },
+    {
+      "id": "jan-jeroen-vranckx",
+      "display_name": "Jan Jeroen Vranckx",
+      "normalized_name": "jan jeroen vranckx",
+      "name_variants": [],
+      "identity_status": "probable",
+      "affiliation_text": "Belgium"
+    },
+    {
+      "id": "jane-shen",
+      "display_name": "Jane Shen",
+      "normalized_name": "jane shen",
+      "name_variants": [],
+      "identity_status": "probable",
+      "affiliation_text": "Children's Hospital of Soochow University, Suzhou, China"
+    },
+    {
+      "id": "jaroslaw-krupa",
+      "display_name": "Jaroslaw Krupa",
+      "normalized_name": "jaroslaw krupa",
+      "name_variants": [],
+      "identity_status": "probable",
+      "affiliation_text": "University Hospitals of Leicester NHS Trust, Leicester"
+    },
+    {
+      "id": "jaume-masia",
+      "display_name": "Jaume Masià",
+      "normalized_name": "jaume masia",
+      "name_variants": [],
+      "identity_status": "probable",
+      "affiliation_text": "Hospital de la Santa Creu i Sant Pau, Barcelona"
+    },
+    {
+      "id": "jerzy-kolasinski",
+      "display_name": "Jerzy Kolasinski",
+      "normalized_name": "jerzy kolasinski",
+      "name_variants": [],
+      "identity_status": "probable",
+      "affiliation_text": "Poland"
+    },
+    {
+      "id": "jian-farhadi",
+      "display_name": "Jian Farhadi",
+      "normalized_name": "jian farhadi",
+      "name_variants": [],
+      "identity_status": "probable",
+      "affiliation_text": "Plastic Surgery Group, Zurich"
+    },
+    {
+      "id": "jin-sup-eom",
+      "display_name": "Jin Sup Eom",
+      "normalized_name": "jin sup eom",
+      "name_variants": [],
+      "identity_status": "probable",
+      "affiliation_text": "Asan Medical Center, Seoul"
+    },
+    {
+      "id": "johnson-chia-shen-yang",
+      "display_name": "Johnson Chia-Shen Yang",
+      "normalized_name": "johnson chia shen yang",
+      "name_variants": [],
+      "identity_status": "probable",
+      "affiliation_text": "Kaohsiung Chang Gung Memorial Hospital, Taiwan"
+    },
+    {
+      "id": "joon-pio-hong",
+      "display_name": "Joon-Pio Hong",
+      "normalized_name": "joon pio hong",
+      "name_variants": [],
+      "identity_status": "probable",
+      "affiliation_text": "Asan Medical Center, Seoul, Korea"
+    },
+    {
+      "id": "juan-carlos-zambrano",
+      "display_name": "Juan Carlos Zambrano",
+      "normalized_name": "juan carlos zambrano",
+      "name_variants": [],
+      "identity_status": "probable",
+      "affiliation_text": "Hospital Universitario San Ignacio, Bogotá"
+    },
+    {
+      "id": "juan-larsson",
+      "display_name": "Juan Larsson",
+      "normalized_name": "juan larsson",
+      "name_variants": [],
+      "identity_status": "probable",
+      "affiliation_text": "Argentina"
+    },
+    {
+      "id": "juliane-horner-rieber",
+      "display_name": "Juliane Hörner-Rieber",
+      "normalized_name": "juliane horner rieber",
+      "name_variants": [],
+      "identity_status": "probable",
+      "affiliation_text": "Universitätsklinikum Düsseldorf, Düsseldorf"
+    },
+    {
+      "id": "jutta-liebau",
+      "display_name": "Jutta Liebau",
+      "normalized_name": "jutta liebau",
+      "name_variants": [],
+      "identity_status": "probable",
+      "affiliation_text": "Florence-Nightingale-Krankenhaus, Kaiserswerther Diakonie, Dusseldorf"
+    },
+    {
+      "id": "jorn-lohmeyer",
+      "display_name": "Jörn Lohmeyer",
+      "normalized_name": "jorn lohmeyer",
+      "name_variants": [],
+      "identity_status": "probable",
+      "affiliation_text": "AGAPLESION DIAKONIEKLINIKUM HAMBURG, Hamburg"
+    },
+    {
+      "id": "jurgen-terhaag",
+      "display_name": "Jürgen Terhaag",
+      "normalized_name": "jurgen terhaag",
+      "name_variants": [],
+      "identity_status": "probable",
+      "affiliation_text": null
+    },
+    {
+      "id": "kan-hwee",
+      "display_name": "Kan Hwee",
+      "normalized_name": "kan hwee",
+      "name_variants": [],
+      "identity_status": "probable",
+      "affiliation_text": "USA"
+    },
+    {
+      "id": "karl-hasenohrl",
+      "display_name": "Karl Hasenöhrl",
+      "normalized_name": "karl hasenohrl",
+      "name_variants": [],
+      "identity_status": "probable",
+      "affiliation_text": "Austria"
+    },
+    {
+      "id": "katrin-seidenstucker",
+      "display_name": "Katrin Seidenstücker",
+      "normalized_name": "katrin seidenstucker",
+      "name_variants": [],
+      "identity_status": "probable",
+      "affiliation_text": "Sana Krankenhaus Gerresheim, Dusseldorf"
+    },
+    {
+      "id": "khiem-pham",
+      "display_name": "Khiem Pham",
+      "normalized_name": "khiem pham",
+      "name_variants": [],
+      "identity_status": "probable",
+      "affiliation_text": "Vietnam"
+    },
+    {
+      "id": "konstantinos-benetatos",
+      "display_name": "Konstantinos Benetatos",
+      "normalized_name": "konstantinos benetatos",
+      "name_variants": [],
+      "identity_status": "probable",
+      "affiliation_text": "Greece"
+    },
+    {
+      "id": "liesl-de-graeve",
+      "display_name": "Liesl De Graeve",
+      "normalized_name": "liesl de graeve",
+      "name_variants": [],
+      "identity_status": "probable",
+      "affiliation_text": "Ghent University Hospital (UZ Gent), Ghent"
+    },
+    {
+      "id": "liu-lingfeng",
+      "display_name": "Liu Lingfeng",
+      "normalized_name": "liu lingfeng",
+      "name_variants": [],
+      "identity_status": "probable",
+      "affiliation_text": null
+    },
+    {
+      "id": "lorenz-larcher",
+      "display_name": "Lorenz Larcher",
+      "normalized_name": "lorenz larcher",
+      "name_variants": [],
+      "identity_status": "probable",
+      "affiliation_text": "Praxis Dr. Lorenz Larcher, Bolzano"
+    },
+    {
+      "id": "marc-thill",
+      "display_name": "Marc Thill",
+      "normalized_name": "marc thill",
+      "name_variants": [],
+      "identity_status": "probable",
+      "affiliation_text": "AGAPLESION MARKUS KRANKENHAUS, Frankfurt am Main"
+    },
+    {
+      "id": "marcus-lehnhardt",
+      "display_name": "Marcus Lehnhardt",
+      "normalized_name": "marcus lehnhardt",
+      "name_variants": [],
+      "identity_status": "probable",
+      "affiliation_text": "BG Universitätsklinikum Bergmannsheil, Bochum"
+    },
+    {
+      "id": "mark-venturi",
+      "display_name": "Mark Venturi",
+      "normalized_name": "mark venturi",
+      "name_variants": [],
+      "identity_status": "probable",
+      "affiliation_text": "USA"
+    },
+    {
+      "id": "mark-w-clemens",
+      "display_name": "Mark W. Clemens",
+      "normalized_name": "mark w clemens",
+      "name_variants": [],
+      "identity_status": "probable",
+      "affiliation_text": "USA"
+    },
+    {
+      "id": "martin-lhuaire",
+      "display_name": "Martin Lhuaire",
+      "normalized_name": "martin lhuaire",
+      "name_variants": [],
+      "identity_status": "probable",
+      "affiliation_text": "Hôpital européen Georges-Pompidou (AP-HP), Paris"
+    },
+    {
+      "id": "marzia-moio",
+      "display_name": "Marzia Moio",
+      "normalized_name": "marzia moio",
+      "name_variants": [],
+      "identity_status": "probable",
+      "affiliation_text": "Clinica Ruesch, Naples"
+    },
+    {
+      "id": "marzia-salgarello",
+      "display_name": "Marzia Salgarello",
+      "normalized_name": "marzia salgarello",
+      "name_variants": [],
+      "identity_status": "probable",
+      "affiliation_text": "Fondazione Policlinico Universitario Agostino Gemelli IRCCS, Rome"
+    },
+    {
+      "id": "matthias-reichenberger",
+      "display_name": "Matthias Reichenberger",
+      "normalized_name": "matthias reichenberger",
+      "name_variants": [],
+      "identity_status": "probable",
+      "affiliation_text": "THE Q — Klinik für Plastische und Ästhetische Chirurgie, Mannheim"
+    },
+    {
+      "id": "maurice-nahabedian",
+      "display_name": "Maurice Nahabedian",
+      "normalized_name": "maurice nahabedian",
+      "name_variants": [],
+      "identity_status": "probable",
+      "affiliation_text": "USA"
+    },
+    {
+      "id": "mazen-hagouan",
+      "display_name": "Mazen Hagouan",
+      "normalized_name": "mazen hagouan",
+      "name_variants": [],
+      "identity_status": "probable",
+      "affiliation_text": "Sana Krankenhaus Gerresheim, Düsseldorf"
+    },
+    {
+      "id": "mehmet-armangil",
+      "display_name": "Mehmet Armangil",
+      "normalized_name": "mehmet armangil",
+      "name_variants": [],
+      "identity_status": "probable",
+      "affiliation_text": "Türkiye"
+    },
+    {
+      "id": "mehmet-bayramicli",
+      "display_name": "Mehmet Bayramiçli",
+      "normalized_name": "mehmet bayramicli",
+      "name_variants": [],
+      "identity_status": "probable",
+      "affiliation_text": "Marmara University School of Medicine, Istanbul"
+    },
+    {
+      "id": "michail-sorotos",
+      "display_name": "Michail Sorotos",
+      "normalized_name": "michail sorotos",
+      "name_variants": [],
+      "identity_status": "probable",
+      "affiliation_text": "Italy"
+    },
+    {
+      "id": "michal-lewandowicz",
+      "display_name": "Michal Lewandowicz",
+      "normalized_name": "michal lewandowicz",
+      "name_variants": [],
+      "identity_status": "probable",
+      "affiliation_text": "Poland"
+    },
+    {
+      "id": "mikkel-herly",
+      "display_name": "Mikkel Herly",
+      "normalized_name": "mikkel herly",
+      "name_variants": [],
+      "identity_status": "probable",
+      "affiliation_text": "Denmark"
+    },
+    {
+      "id": "naomi-lammens",
+      "display_name": "Naomi Lammens",
+      "normalized_name": "naomi lammens",
+      "name_variants": [],
+      "identity_status": "probable",
+      "affiliation_text": "Centre for Surgical Technologies, KU Leuven, Belgium"
+    },
+    {
+      "id": "nikolaos-papadopoulos",
+      "display_name": "Nikolaos Papadopoulos",
+      "normalized_name": "nikolaos papadopoulos",
+      "name_variants": [],
+      "identity_status": "probable",
+      "affiliation_text": "Greece"
+    },
+    {
+      "id": "oliver-c-thamm",
+      "display_name": "Oliver C. Thamm",
+      "normalized_name": "oliver c thamm",
+      "name_variants": [],
+      "identity_status": "probable",
+      "affiliation_text": "Helios Klinikum Berlin-Buch, Berlin"
+    },
+    {
+      "id": "paolo-montemurro",
+      "display_name": "Paolo Montemurro",
+      "normalized_name": "paolo montemurro",
+      "name_variants": [],
+      "identity_status": "probable",
+      "affiliation_text": "Akademikliniken, Stockholm"
+    },
+    {
+      "id": "paolo-persichetti",
+      "display_name": "Paolo Persichetti",
+      "normalized_name": "paolo persichetti",
+      "name_variants": [],
+      "identity_status": "probable",
+      "affiliation_text": "Italy"
+    },
+    {
+      "id": "paolo-vittorini",
+      "display_name": "Paolo Vittorini",
+      "normalized_name": "paolo vittorini",
+      "name_variants": [],
+      "identity_status": "probable",
+      "affiliation_text": "Italy"
+    },
+    {
+      "id": "patrick-garvey",
+      "display_name": "Patrick Garvey",
+      "normalized_name": "patrick garvey",
+      "name_variants": [],
+      "identity_status": "probable",
+      "affiliation_text": "USA"
+    },
+    {
+      "id": "patrick-mallucci",
+      "display_name": "Patrick Mallucci",
+      "normalized_name": "patrick mallucci",
+      "name_variants": [],
+      "identity_status": "probable",
+      "affiliation_text": "Private practice, London"
+    },
+    {
+      "id": "paul-harris",
+      "display_name": "Paul Harris",
+      "normalized_name": "paul harris",
+      "name_variants": [],
+      "identity_status": "probable",
+      "affiliation_text": "United Kingdom"
+    },
+    {
+      "id": "pedro-cavadas",
+      "display_name": "Pedro Cavadas",
+      "normalized_name": "pedro cavadas",
+      "name_variants": [],
+      "identity_status": "probable",
+      "affiliation_text": "Clínica Cavadas, Valencia, Spain"
+    },
+    {
+      "id": "peter-g-cordeiro",
+      "display_name": "Peter G. Cordeiro",
+      "normalized_name": "peter g cordeiro",
+      "name_variants": [
+        "Peter Cordeiro"
+      ],
+      "identity_status": "probable",
+      "affiliation_text": "Memorial Sloan Kettering Cancer Center, New York"
+    },
+    {
+      "id": "phillip-blondeel",
+      "display_name": "Phillip Blondeel",
+      "normalized_name": "phillip blondeel",
+      "name_variants": [],
+      "identity_status": "probable",
+      "affiliation_text": "Ghent University Hospital (UZ Gent), Ghent"
+    },
+    {
+      "id": "pierluigi-tos",
+      "display_name": "Pierluigi Tos",
+      "normalized_name": "pierluigi tos",
+      "name_variants": [],
+      "identity_status": "probable",
+      "affiliation_text": "Gaetano Pini – CTO Hospital, Milan, Italy"
+    },
+    {
+      "id": "pietro-berrino",
+      "display_name": "Pietro Berrino",
+      "normalized_name": "pietro berrino",
+      "name_variants": [],
+      "identity_status": "probable",
+      "affiliation_text": "Italy"
+    },
+    {
+      "id": "radu-ionescu",
+      "display_name": "Radu Ionescu",
+      "normalized_name": "radu ionescu",
+      "name_variants": [],
+      "identity_status": "probable",
+      "affiliation_text": "Monza Metropolitan Hospital, Bucharest"
+    },
+    {
+      "id": "raymund-e-horch",
+      "display_name": "Raymund E. Horch",
+      "normalized_name": "raymund e horch",
+      "name_variants": [],
+      "identity_status": "probable",
+      "affiliation_text": "Germany"
+    },
+    {
+      "id": "richard-c-baynosa",
+      "display_name": "Richard C. Baynosa",
+      "normalized_name": "richard c baynosa",
+      "name_variants": [],
+      "identity_status": "probable",
+      "affiliation_text": "USA"
+    },
+    {
+      "id": "rieka-taghizadeh",
+      "display_name": "Rieka Taghizadeh",
+      "normalized_name": "rieka taghizadeh",
+      "name_variants": [],
+      "identity_status": "probable",
+      "affiliation_text": "Whiston Hospital, Mersey and West Lancashire Teaching Hospitals NHS Trust"
+    },
+    {
+      "id": "roberto-adani",
+      "display_name": "Roberto Adani",
+      "normalized_name": "roberto adani",
+      "name_variants": [],
+      "identity_status": "probable",
+      "affiliation_text": null
+    },
+    {
+      "id": "roger-wixtrom",
+      "display_name": "Roger Wixtrom",
+      "normalized_name": "roger wixtrom",
+      "name_variants": [],
+      "identity_status": "probable",
+      "affiliation_text": "PhaseOne Health, Nashville"
+    },
+    {
+      "id": "roy-de-vita",
+      "display_name": "Roy de Vita",
+      "normalized_name": "roy de vita",
+      "name_variants": [],
+      "identity_status": "probable",
+      "affiliation_text": "Istituto Nazionale Tumori Regina Elena, Rome"
+    },
+    {
+      "id": "samuel-j-lin",
+      "display_name": "Samuel J. Lin",
+      "normalized_name": "samuel j lin",
+      "name_variants": [],
+      "identity_status": "probable",
+      "affiliation_text": "USA"
+    },
+    {
+      "id": "scott-levin",
+      "display_name": "Scott Levin",
+      "normalized_name": "scott levin",
+      "name_variants": [],
+      "identity_status": "probable",
+      "affiliation_text": "University of Pennsylvania, Philadelphia, USA"
+    },
+    {
+      "id": "sonia-fertsch",
+      "display_name": "Sonia Fertsch",
+      "normalized_name": "sonia fertsch",
+      "name_variants": [],
+      "identity_status": "probable",
+      "affiliation_text": "Sana Krankenhaus Gerresheim, Dusseldorf"
+    },
+    {
+      "id": "stefan-winsauer",
+      "display_name": "Stefan Winsauer",
+      "normalized_name": "stefan winsauer",
+      "name_variants": [],
+      "identity_status": "probable",
+      "affiliation_text": null
+    },
+    {
+      "id": "stefano-pompei",
+      "display_name": "Stefano Pompei",
+      "normalized_name": "stefano pompei",
+      "name_variants": [],
+      "identity_status": "probable",
+      "affiliation_text": "Fakeeh University Hospital, Dubai"
+    },
+    {
+      "id": "stephan-madel",
+      "display_name": "Stephan Madel",
+      "normalized_name": "stephan madel",
+      "name_variants": [],
+      "identity_status": "probable",
+      "affiliation_text": "WESTPRESS, Hamm"
+    },
+    {
+      "id": "stephen-mcculley",
+      "display_name": "Stephen McCulley",
+      "normalized_name": "stephen mcculley",
+      "name_variants": [],
+      "identity_status": "probable",
+      "affiliation_text": "Nottingham City Hospital (Nottingham University Hospitals NHS Trust), Nottingham"
+    },
+    {
+      "id": "theodore-nanidis",
+      "display_name": "Theodore Nanidis",
+      "normalized_name": "theodore nanidis",
+      "name_variants": [],
+      "identity_status": "probable",
+      "affiliation_text": "United Kingdom"
+    },
+    {
+      "id": "thomas-kremer",
+      "display_name": "Thomas Kremer",
+      "normalized_name": "thomas kremer",
+      "name_variants": [],
+      "identity_status": "probable",
+      "affiliation_text": "Klinikum St. Georg, Leipzig"
+    },
+    {
+      "id": "ulrich-kneser",
+      "display_name": "Ulrich Kneser",
+      "normalized_name": "ulrich kneser",
+      "name_variants": [],
+      "identity_status": "probable",
+      "affiliation_text": "BG Klinik Ludwigshafen, Ludwigshafen"
+    },
+    {
+      "id": "william-watfa",
+      "display_name": "William Watfa",
+      "normalized_name": "william watfa",
+      "name_variants": [],
+      "identity_status": "probable",
+      "affiliation_text": "Lebanon"
+    },
+    {
+      "id": "wouter-van-der-pot",
+      "display_name": "Wouter van der Pot",
+      "normalized_name": "wouter van der pot",
+      "name_variants": [],
+      "identity_status": "probable",
+      "affiliation_text": null
+    },
+    {
+      "id": "xin-wang",
+      "display_name": "Xin Wang",
+      "normalized_name": "xin wang",
+      "name_variants": [],
+      "identity_status": "probable",
+      "affiliation_text": "Ningbo No. 6 Hospital, Ningbo, China"
+    },
+    {
+      "id": "yelena-akelina",
+      "display_name": "Yelena Akelina",
+      "normalized_name": "yelena akelina",
+      "name_variants": [],
+      "identity_status": "probable",
+      "affiliation_text": "Columbia University, New York, USA"
+    },
+    {
+      "id": "yoav-barnea",
+      "display_name": "Yoav Barnea",
+      "normalized_name": "yoav barnea",
+      "name_variants": [],
+      "identity_status": "probable",
+      "affiliation_text": "Tel Aviv Sourasky Medical Center, Tel Aviv"
+    },
+    {
+      "id": "yves-harder",
+      "display_name": "Yves Harder",
+      "normalized_name": "yves harder",
+      "name_variants": [],
+      "identity_status": "probable",
+      "affiliation_text": "Faculty of Biology and Medicine (FBM), University of Lausanne (UNIL), Lausanne"
+    },
+    {
+      "id": "zeng-tao-wang",
+      "display_name": "Zeng Tao Wang",
+      "normalized_name": "zeng tao wang",
+      "name_variants": [],
+      "identity_status": "probable",
+      "affiliation_text": "Shandong Provincial Hospital, China"
+    },
+    {
+      "id": "zeynep-akdeniz-dogan",
+      "display_name": "Zeynep Akdeniz Doğan",
+      "normalized_name": "zeynep akdeniz dogan",
+      "name_variants": [],
+      "identity_status": "probable",
+      "affiliation_text": "Türkiye"
+    },
+    {
+      "id": "zoltan-matrai",
+      "display_name": "Zoltán Mátrai",
+      "normalized_name": "zoltan matrai",
+      "name_variants": [],
+      "identity_status": "probable",
+      "affiliation_text": "Hamad Medical Corporation, Doha, Qatar"
+    },
+    {
+      "id": "omer-berkoz",
+      "display_name": "Ömer Berköz",
+      "normalized_name": "omer berkoz",
+      "name_variants": [],
+      "identity_status": "probable",
+      "affiliation_text": "Istanbul University, İstanbul, Türkiye"
+    },
+    {
+      "id": "omer-ozkan",
+      "display_name": "Ömer Özkan",
+      "normalized_name": "omer ozkan",
+      "name_variants": [],
+      "identity_status": "probable",
+      "affiliation_text": null
+    },
+    {
+      "id": "sukru-yazar",
+      "display_name": "Şükrü Yazar",
+      "normalized_name": "sukru yazar",
+      "name_variants": [],
+      "identity_status": "probable",
+      "affiliation_text": "Acıbadem University, Istanbul"
+    }
+  ],
+  "presentations": [
+    {
+      "id": "icals-2027-giuseppe-visconti-1",
+      "person_id": "giuseppe-visconti",
+      "edition_id": "icals-2027",
+      "role": "chair",
+      "talk_title": null,
+      "session_title": null,
+      "affiliation_as_printed": "Fondazione Policlinico Gemelli IRCCS, Rome, Italy",
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_other",
+        "url": "https://www.icals2027.com/",
+        "quote": "BOARD / CHAIRMAN / Giuseppe Visconti / Fondazione Policlinico Gemelli IRCCS Rome, Italy",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "icals-2027-akitatsu-hayashi-1",
+      "person_id": "akitatsu-hayashi",
+      "edition_id": "icals-2027",
+      "role": "chair",
+      "talk_title": null,
+      "session_title": null,
+      "affiliation_as_printed": "Kameda Medical Center, Kamogawa, Japan",
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_other",
+        "url": "https://www.icals2027.com/",
+        "quote": "CO-CHAIRMAN / Akitatsu Hayashi / Kameda Medical Center, Kamogawa, Japan",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "icals-2027-johnson-chia-shen-yang-1",
+      "person_id": "johnson-chia-shen-yang",
+      "edition_id": "icals-2027",
+      "role": "chair",
+      "talk_title": null,
+      "session_title": null,
+      "affiliation_as_printed": "Kaohsiung Chang Gung Memorial Hospital, Taiwan",
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_other",
+        "url": "https://www.icals2027.com/",
+        "quote": "CO-CHAIRMAN / Johnson Chia-Shen Yang / Kaohsiung Chang Gung Memorial Hospital, Taiwan",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "barcelona-breast-meeting-2027-jaume-masia-1",
+      "person_id": "jaume-masia",
+      "edition_id": "barcelona-breast-meeting-2027",
+      "role": "chair",
+      "talk_title": null,
+      "session_title": null,
+      "affiliation_as_printed": null,
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_other",
+        "url": "https://bbm.cat/",
+        "quote": "Jaume Masià & Jian Farhadi / BBM 2027 Co-Chairmen",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "barcelona-breast-meeting-2027-jian-farhadi-1",
+      "person_id": "jian-farhadi",
+      "edition_id": "barcelona-breast-meeting-2027",
+      "role": "chair",
+      "talk_title": null,
+      "session_title": null,
+      "affiliation_as_printed": null,
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_other",
+        "url": "https://bbm.cat/",
+        "quote": "Jaume Masià & Jian Farhadi / BBM 2027 Co-Chairmen",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "dusseldorf-breast-meeting-2027-christoph-andree-1",
+      "person_id": "christoph-andree",
+      "edition_id": "dusseldorf-breast-meeting-2027",
+      "role": "chair",
+      "talk_title": null,
+      "session_title": null,
+      "affiliation_as_printed": "Sana Kliniken Düsseldorf-Gerresheim, Düsseldorf",
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_other",
+        "url": "https://www.dusseldorf-breast-meeting.com/en/about-dbm",
+        "quote": "founded in 2026 by Prof. Andree; scientific director Prof. Andree",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "dusseldorf-breast-meeting-2027-abdallah-abdallah-1",
+      "person_id": "abdallah-abdallah",
+      "edition_id": "dusseldorf-breast-meeting-2027",
+      "role": "faculty",
+      "talk_title": null,
+      "session_title": null,
+      "affiliation_as_printed": "Evangelisches Klinikum Gelsenkirchen",
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_faculty",
+        "url": "https://www.dusseldorf-breast-meeting.com/en/faculty/abdallah-abdallah",
+        "quote": "Abdallah Abdallah | Member of the international faculty of DBM 2027",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "dusseldorf-breast-meeting-2027-alexander-d-bach-1",
+      "person_id": "alexander-d-bach",
+      "edition_id": "dusseldorf-breast-meeting-2027",
+      "role": "faculty",
+      "talk_title": null,
+      "session_title": null,
+      "affiliation_as_printed": "St.-Antonius-Hospital Eschweiler",
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_faculty",
+        "url": "https://www.dusseldorf-breast-meeting.com/en/faculty/alexander-bach",
+        "quote": "Alexander D. Bach | Member of the international faculty of DBM 2027",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "dusseldorf-breast-meeting-2027-bianca-baican-1",
+      "person_id": "bianca-baican",
+      "edition_id": "dusseldorf-breast-meeting-2027",
+      "role": "faculty",
+      "talk_title": null,
+      "session_title": null,
+      "affiliation_as_printed": "Plastische Chirurgie Frankfurt | Hochtaunus, Oberursel",
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_faculty",
+        "url": "https://www.dusseldorf-breast-meeting.com/en/faculty/bianca-baican",
+        "quote": "Bianca Baican | Member of the international faculty of DBM 2027",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "dusseldorf-breast-meeting-2027-yoav-barnea-1",
+      "person_id": "yoav-barnea",
+      "edition_id": "dusseldorf-breast-meeting-2027",
+      "role": "faculty",
+      "talk_title": null,
+      "session_title": null,
+      "affiliation_as_printed": "Tel Aviv Sourasky Medical Center, Tel Aviv",
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_faculty",
+        "url": "https://www.dusseldorf-breast-meeting.com/en/faculty/yoav-barnea",
+        "quote": "Yoav Barnea | Member of the international faculty of DBM 2027",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "dusseldorf-breast-meeting-2027-bjorn-behr-1",
+      "person_id": "bjorn-behr",
+      "edition_id": "dusseldorf-breast-meeting-2027",
+      "role": "faculty",
+      "talk_title": null,
+      "session_title": null,
+      "affiliation_as_printed": "KEM | Evang. Kliniken Essen-Mitte, Essen",
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_faculty",
+        "url": "https://www.dusseldorf-breast-meeting.com/en/faculty/bjorn-behr",
+        "quote": "Björn Behr | Member of the international faculty of DBM 2027",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "dusseldorf-breast-meeting-2027-giovanni-bistoni-1",
+      "person_id": "giovanni-bistoni",
+      "edition_id": "dusseldorf-breast-meeting-2027",
+      "role": "faculty",
+      "talk_title": null,
+      "session_title": null,
+      "affiliation_as_printed": "Consorcio Hospital General Universitario de Valencia, Valencia",
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_faculty",
+        "url": "https://www.dusseldorf-breast-meeting.com/en/faculty/giovanni-bistoni",
+        "quote": "Giovanni Bistoni | Member of the international faculty of DBM 2027",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "dusseldorf-breast-meeting-2027-alexandru-blidaru-1",
+      "person_id": "alexandru-blidaru",
+      "edition_id": "dusseldorf-breast-meeting-2027",
+      "role": "faculty",
+      "talk_title": null,
+      "session_title": null,
+      "affiliation_as_printed": "Institutul Oncologic Prof. Dr. Alexandru Trestioreanu",
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_faculty",
+        "url": "https://www.dusseldorf-breast-meeting.com/en/faculty/alexandru-blidaru",
+        "quote": "Alexandru Blidaru | Member of the international faculty of DBM 2027",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "dusseldorf-breast-meeting-2027-phillip-blondeel-1",
+      "person_id": "phillip-blondeel",
+      "edition_id": "dusseldorf-breast-meeting-2027",
+      "role": "faculty",
+      "talk_title": null,
+      "session_title": null,
+      "affiliation_as_printed": "Ghent University Hospital (UZ Gent), Ghent",
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_faculty",
+        "url": "https://www.dusseldorf-breast-meeting.com/en/faculty/phillip-blondeel",
+        "quote": "Phillip Blondeel | Member of the international faculty of DBM 2027",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "dusseldorf-breast-meeting-2027-barbara-cagli-1",
+      "person_id": "barbara-cagli",
+      "edition_id": "dusseldorf-breast-meeting-2027",
+      "role": "faculty",
+      "talk_title": null,
+      "session_title": null,
+      "affiliation_as_printed": "Policlinico Universitario Campus Bio-Medico, Rome, Italy",
+      "status": "listed",
+      "confidence": "medium",
+      "source": {
+        "type": "social",
+        "url": "https://www.instagram.com/p/Dfe0tePlYg5/",
+        "quote": "Barbara Cagli listed as DBM 2027 faculty (official social post; editor-approved, unofficial source)",
+        "checked_at": "2026-12-21",
+        "editor_approved": true
+      }
+    },
+    {
+      "id": "dusseldorf-breast-meeting-2027-peter-g-cordeiro-1",
+      "person_id": "peter-g-cordeiro",
+      "edition_id": "dusseldorf-breast-meeting-2027",
+      "role": "faculty",
+      "talk_title": null,
+      "session_title": null,
+      "affiliation_as_printed": "Memorial Sloan Kettering Cancer Center, New York",
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_faculty",
+        "url": "https://www.dusseldorf-breast-meeting.com/en/faculty/peter-cordeiro",
+        "quote": "Peter G. Cordeiro | Member of the international faculty of DBM 2027",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "dusseldorf-breast-meeting-2027-adrien-daigeler-1",
+      "person_id": "adrien-daigeler",
+      "edition_id": "dusseldorf-breast-meeting-2027",
+      "role": "faculty",
+      "talk_title": null,
+      "session_title": null,
+      "affiliation_as_printed": "BG Klinik Tübingen, Germany",
+      "status": "listed",
+      "confidence": "medium",
+      "source": {
+        "type": "social",
+        "url": "https://www.instagram.com/p/Dfhul9SFZvu/",
+        "quote": "Adrien Daigeler listed as DBM 2027 faculty (official social post; editor-approved, unofficial source)",
+        "checked_at": "2026-12-21",
+        "editor_approved": true
+      }
+    },
+    {
+      "id": "dusseldorf-breast-meeting-2027-liesl-de-graeve-1",
+      "person_id": "liesl-de-graeve",
+      "edition_id": "dusseldorf-breast-meeting-2027",
+      "role": "faculty",
+      "talk_title": null,
+      "session_title": null,
+      "affiliation_as_printed": "Ghent University Hospital (UZ Gent), Ghent",
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_faculty",
+        "url": "https://www.dusseldorf-breast-meeting.com/en/faculty/liesl-de-graeve",
+        "quote": "Liesl De Graeve | Member of the international faculty of DBM 2027",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "dusseldorf-breast-meeting-2027-roy-de-vita-1",
+      "person_id": "roy-de-vita",
+      "edition_id": "dusseldorf-breast-meeting-2027",
+      "role": "faculty",
+      "talk_title": null,
+      "session_title": null,
+      "affiliation_as_printed": "Istituto Nazionale Tumori Regina Elena, Rome",
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_faculty",
+        "url": "https://www.dusseldorf-breast-meeting.com/en/faculty/roy-de-vita",
+        "quote": "Roy de Vita | Member of the international faculty of DBM 2027",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "dusseldorf-breast-meeting-2027-jin-sup-eom-1",
+      "person_id": "jin-sup-eom",
+      "edition_id": "dusseldorf-breast-meeting-2027",
+      "role": "faculty",
+      "talk_title": null,
+      "session_title": null,
+      "affiliation_as_printed": "Asan Medical Center, Seoul",
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_faculty",
+        "url": "https://www.dusseldorf-breast-meeting.com/en/faculty/jin-sup-eom",
+        "quote": "Jin Sup Eom | Member of the international faculty of DBM 2027",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "dusseldorf-breast-meeting-2027-dora-evangelidou-1",
+      "person_id": "dora-evangelidou",
+      "edition_id": "dusseldorf-breast-meeting-2027",
+      "role": "faculty",
+      "talk_title": null,
+      "session_title": null,
+      "affiliation_as_printed": "CosmeSurge Hospital, Dubai, UAE",
+      "status": "listed",
+      "confidence": "medium",
+      "source": {
+        "type": "social",
+        "url": "https://www.instagram.com/p/DgiNojNFcv-/",
+        "quote": "Dora Evangelidou listed as DBM 2027 faculty (official social post; editor-approved, unofficial source)",
+        "checked_at": "2026-12-21",
+        "editor_approved": true
+      }
+    },
+    {
+      "id": "dusseldorf-breast-meeting-2027-jian-farhadi-1",
+      "person_id": "jian-farhadi",
+      "edition_id": "dusseldorf-breast-meeting-2027",
+      "role": "faculty",
+      "talk_title": null,
+      "session_title": null,
+      "affiliation_as_printed": "Plastic Surgery Group, Zurich",
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_faculty",
+        "url": "https://www.dusseldorf-breast-meeting.com/en/faculty/jian-farhadi",
+        "quote": "Jian Farhadi | Member of the international faculty of DBM 2027",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "dusseldorf-breast-meeting-2027-sonia-fertsch-1",
+      "person_id": "sonia-fertsch",
+      "edition_id": "dusseldorf-breast-meeting-2027",
+      "role": "faculty",
+      "talk_title": null,
+      "session_title": null,
+      "affiliation_as_printed": "Sana Krankenhaus Gerresheim, Dusseldorf",
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_faculty",
+        "url": "https://www.dusseldorf-breast-meeting.com/en/faculty/sonia-fertsch",
+        "quote": "Sonia Fertsch | Member of the international faculty of DBM 2027",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "dusseldorf-breast-meeting-2027-gunter-germann-1",
+      "person_id": "gunter-germann",
+      "edition_id": "dusseldorf-breast-meeting-2027",
+      "role": "organiser",
+      "talk_title": null,
+      "session_title": null,
+      "affiliation_as_printed": "ETHIANUM Klinik Heidelberg, Heidelberg",
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_faculty",
+        "url": "https://www.dusseldorf-breast-meeting.com/en/faculty/gunter-germann",
+        "quote": "Günter Germann | Member of the Scientific Committee of DBM 2027",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "dusseldorf-breast-meeting-2027-gretha-grilz-1",
+      "person_id": "gretha-grilz",
+      "edition_id": "dusseldorf-breast-meeting-2027",
+      "role": "faculty",
+      "talk_title": null,
+      "session_title": null,
+      "affiliation_as_printed": "Ospedale Cottolengo, Turin",
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_faculty",
+        "url": "https://www.dusseldorf-breast-meeting.com/en/faculty/gretha-grilz",
+        "quote": "Gretha Grilz | Member of the international faculty of DBM 2027",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "dusseldorf-breast-meeting-2027-mazen-hagouan-1",
+      "person_id": "mazen-hagouan",
+      "edition_id": "dusseldorf-breast-meeting-2027",
+      "role": "organiser",
+      "talk_title": null,
+      "session_title": null,
+      "affiliation_as_printed": "Sana Krankenhaus Gerresheim, Düsseldorf",
+      "status": "listed",
+      "confidence": "medium",
+      "source": {
+        "type": "social",
+        "url": "https://www.facebook.com/permalink.php?story_fbid=pfbid02bLZiXbPzR4vUCAohJowcH7xmLPu7LjxaR33sXLYkxUC8gMAV38kYxrZVytFKQDEYl&id=61592646958444",
+        "quote": "Mazen Hagouan listed as DBM 2027 faculty (official social post; editor-approved, unofficial source)",
+        "checked_at": "2026-12-21",
+        "editor_approved": true
+      }
+    },
+    {
+      "id": "dusseldorf-breast-meeting-2027-dennis-c-hammond-1",
+      "person_id": "dennis-c-hammond",
+      "edition_id": "dusseldorf-breast-meeting-2027",
+      "role": "faculty",
+      "talk_title": null,
+      "session_title": null,
+      "affiliation_as_printed": "Partners in Plastic Surgery of West Michigan, Grand Rapids, Michigan",
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_faculty",
+        "url": "https://www.dusseldorf-breast-meeting.com/en/faculty/dennis-hammond",
+        "quote": "Dennis C. Hammond | Member of the international faculty of DBM 2027",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "dusseldorf-breast-meeting-2027-hyun-ho-han-1",
+      "person_id": "hyun-ho-han",
+      "edition_id": "dusseldorf-breast-meeting-2027",
+      "role": "faculty",
+      "talk_title": null,
+      "session_title": null,
+      "affiliation_as_printed": "Asan Medical Center, Seoul",
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_faculty",
+        "url": "https://www.dusseldorf-breast-meeting.com/en/faculty/hyun-ho-han",
+        "quote": "Hyun Ho Han | Member of the international faculty of DBM 2027",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "dusseldorf-breast-meeting-2027-yves-harder-1",
+      "person_id": "yves-harder",
+      "edition_id": "dusseldorf-breast-meeting-2027",
+      "role": "faculty",
+      "talk_title": null,
+      "session_title": null,
+      "affiliation_as_printed": "Faculty of Biology and Medicine (FBM), University of Lausanne (UNIL), Lausanne",
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_faculty",
+        "url": "https://www.dusseldorf-breast-meeting.com/en/faculty/yves-harder",
+        "quote": "Yves Harder | Member of the international faculty of DBM 2027",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "dusseldorf-breast-meeting-2027-christoph-heitmann-1",
+      "person_id": "christoph-heitmann",
+      "edition_id": "dusseldorf-breast-meeting-2027",
+      "role": "organiser",
+      "talk_title": null,
+      "session_title": null,
+      "affiliation_as_printed": "SENO MVZ und Brustzentrum München Bogenhausen, Munich",
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_faculty",
+        "url": "https://www.dusseldorf-breast-meeting.com/en/faculty/christoph-heitmann",
+        "quote": "Christoph Heitmann | Member of the Scientific Committee of DBM 2027",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "dusseldorf-breast-meeting-2027-juliane-horner-rieber-1",
+      "person_id": "juliane-horner-rieber",
+      "edition_id": "dusseldorf-breast-meeting-2027",
+      "role": "faculty",
+      "talk_title": null,
+      "session_title": null,
+      "affiliation_as_printed": "Universitätsklinikum Düsseldorf, Düsseldorf",
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_faculty",
+        "url": "https://www.dusseldorf-breast-meeting.com/en/faculty/juliane-horner-rieber",
+        "quote": "Juliane Hörner-Rieber | Member of the international faculty of DBM 2027",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "dusseldorf-breast-meeting-2027-radu-ionescu-1",
+      "person_id": "radu-ionescu",
+      "edition_id": "dusseldorf-breast-meeting-2027",
+      "role": "faculty",
+      "talk_title": null,
+      "session_title": null,
+      "affiliation_as_printed": "Monza Metropolitan Hospital, Bucharest",
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_faculty",
+        "url": "https://www.dusseldorf-breast-meeting.com/en/faculty/radu-ionescu",
+        "quote": "Radu Ionescu | Member of the international faculty of DBM 2027",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "dusseldorf-breast-meeting-2027-ulrich-kneser-1",
+      "person_id": "ulrich-kneser",
+      "edition_id": "dusseldorf-breast-meeting-2027",
+      "role": "faculty",
+      "talk_title": null,
+      "session_title": null,
+      "affiliation_as_printed": "BG Klinik Ludwigshafen, Ludwigshafen",
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_faculty",
+        "url": "https://www.dusseldorf-breast-meeting.com/en/faculty/ulrich-kneser",
+        "quote": "Ulrich Kneser | Member of the international faculty of DBM 2027",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "dusseldorf-breast-meeting-2027-thomas-kremer-1",
+      "person_id": "thomas-kremer",
+      "edition_id": "dusseldorf-breast-meeting-2027",
+      "role": "faculty",
+      "talk_title": null,
+      "session_title": null,
+      "affiliation_as_printed": "Klinikum St. Georg, Leipzig",
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_faculty",
+        "url": "https://www.dusseldorf-breast-meeting.com/en/faculty/thomas-kremer",
+        "quote": "Thomas Kremer | Member of the international faculty of DBM 2027",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "dusseldorf-breast-meeting-2027-jaroslaw-krupa-1",
+      "person_id": "jaroslaw-krupa",
+      "edition_id": "dusseldorf-breast-meeting-2027",
+      "role": "faculty",
+      "talk_title": null,
+      "session_title": null,
+      "affiliation_as_printed": "University Hospitals of Leicester NHS Trust, Leicester",
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_faculty",
+        "url": "https://www.dusseldorf-breast-meeting.com/en/faculty/jaroslaw-krupa",
+        "quote": "Jaroslaw Krupa | Member of the international faculty of DBM 2027",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "dusseldorf-breast-meeting-2027-lorenz-larcher-1",
+      "person_id": "lorenz-larcher",
+      "edition_id": "dusseldorf-breast-meeting-2027",
+      "role": "faculty",
+      "talk_title": null,
+      "session_title": null,
+      "affiliation_as_printed": "Praxis Dr. Lorenz Larcher, Bolzano",
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_faculty",
+        "url": "https://www.dusseldorf-breast-meeting.com/en/faculty/lorenz-larcher",
+        "quote": "Lorenz Larcher | Member of the international faculty of DBM 2027",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "dusseldorf-breast-meeting-2027-dong-won-lee-1",
+      "person_id": "dong-won-lee",
+      "edition_id": "dusseldorf-breast-meeting-2027",
+      "role": "faculty",
+      "talk_title": null,
+      "session_title": null,
+      "affiliation_as_printed": "Severance Hospital, Seoul",
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_faculty",
+        "url": "https://www.dusseldorf-breast-meeting.com/en/faculty/dong-won-lee",
+        "quote": "Dong Won Lee | Member of the international faculty of DBM 2027",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "dusseldorf-breast-meeting-2027-marcus-lehnhardt-1",
+      "person_id": "marcus-lehnhardt",
+      "edition_id": "dusseldorf-breast-meeting-2027",
+      "role": "faculty",
+      "talk_title": null,
+      "session_title": null,
+      "affiliation_as_printed": "BG Universitätsklinikum Bergmannsheil, Bochum",
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_faculty",
+        "url": "https://www.dusseldorf-breast-meeting.com/en/faculty/marcus-lehnhardt",
+        "quote": "Marcus Lehnhardt | Member of the international faculty of DBM 2027",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "dusseldorf-breast-meeting-2027-martin-lhuaire-1",
+      "person_id": "martin-lhuaire",
+      "edition_id": "dusseldorf-breast-meeting-2027",
+      "role": "faculty",
+      "talk_title": null,
+      "session_title": null,
+      "affiliation_as_printed": "Hôpital européen Georges-Pompidou (AP-HP), Paris",
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_faculty",
+        "url": "https://www.dusseldorf-breast-meeting.com/en/faculty/martin-lhuaire",
+        "quote": "Martin Lhuaire | Member of the international faculty of DBM 2027",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "dusseldorf-breast-meeting-2027-jutta-liebau-1",
+      "person_id": "jutta-liebau",
+      "edition_id": "dusseldorf-breast-meeting-2027",
+      "role": "faculty",
+      "talk_title": null,
+      "session_title": null,
+      "affiliation_as_printed": "Florence-Nightingale-Krankenhaus, Kaiserswerther Diakonie, Dusseldorf",
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_faculty",
+        "url": "https://www.dusseldorf-breast-meeting.com/en/faculty/jutta-liebau",
+        "quote": "Jutta Liebau | Member of the international faculty of DBM 2027",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "dusseldorf-breast-meeting-2027-bjorn-wieland-lisboa-1",
+      "person_id": "bjorn-wieland-lisboa",
+      "edition_id": "dusseldorf-breast-meeting-2027",
+      "role": "faculty",
+      "talk_title": null,
+      "session_title": null,
+      "affiliation_as_printed": "Sana Krankenhaus Gerresheim, Dusseldorf",
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_faculty",
+        "url": "https://www.dusseldorf-breast-meeting.com/en/faculty/bjorn-lisboa",
+        "quote": "Björn-Wieland Lisboa | Member of the international faculty of DBM 2027",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "dusseldorf-breast-meeting-2027-jorn-lohmeyer-1",
+      "person_id": "jorn-lohmeyer",
+      "edition_id": "dusseldorf-breast-meeting-2027",
+      "role": "faculty",
+      "talk_title": null,
+      "session_title": null,
+      "affiliation_as_printed": "AGAPLESION DIAKONIEKLINIKUM HAMBURG, Hamburg",
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_faculty",
+        "url": "https://www.dusseldorf-breast-meeting.com/en/faculty/jorn-lohmeyer",
+        "quote": "Jörn Lohmeyer | Member of the international faculty of DBM 2027",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "dusseldorf-breast-meeting-2027-stephan-madel-1",
+      "person_id": "stephan-madel",
+      "edition_id": "dusseldorf-breast-meeting-2027",
+      "role": "speaker",
+      "talk_title": "Impulse talk in the marketing session",
+      "session_title": null,
+      "affiliation_as_printed": "WESTPRESS, Hamm",
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_faculty",
+        "url": "https://www.dusseldorf-breast-meeting.com/en/faculty/stephan-madel",
+        "quote": "Stephan Madel | Member of the international faculty of DBM 2027",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "dusseldorf-breast-meeting-2027-daniel-maliszewski-1",
+      "person_id": "daniel-maliszewski",
+      "edition_id": "dusseldorf-breast-meeting-2027",
+      "role": "faculty",
+      "talk_title": null,
+      "session_title": null,
+      "affiliation_as_printed": "Wojewódzki Szpital Specjalistyczny im. J. Korczaka, Słupsk, Poland",
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_faculty",
+        "url": "https://www.dusseldorf-breast-meeting.com/en/faculty/daniel-maliszewski",
+        "quote": "Daniel Maliszewski | Member of the international faculty of DBM 2027",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "dusseldorf-breast-meeting-2027-patrick-mallucci-1",
+      "person_id": "patrick-mallucci",
+      "edition_id": "dusseldorf-breast-meeting-2027",
+      "role": "faculty",
+      "talk_title": null,
+      "session_title": null,
+      "affiliation_as_printed": "Private practice, London",
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_faculty",
+        "url": "https://www.dusseldorf-breast-meeting.com/en/faculty/patrick-mallucci",
+        "quote": "Patrick Mallucci | Member of the international faculty of DBM 2027",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "dusseldorf-breast-meeting-2027-jaume-masia-1",
+      "person_id": "jaume-masia",
+      "edition_id": "dusseldorf-breast-meeting-2027",
+      "role": "faculty",
+      "talk_title": null,
+      "session_title": null,
+      "affiliation_as_printed": "Hospital de la Santa Creu i Sant Pau, Barcelona",
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_faculty",
+        "url": "https://www.dusseldorf-breast-meeting.com/en/faculty/jaume-masia",
+        "quote": "Jaume Masià | Member of the international faculty of DBM 2027",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "dusseldorf-breast-meeting-2027-zoltan-matrai-1",
+      "person_id": "zoltan-matrai",
+      "edition_id": "dusseldorf-breast-meeting-2027",
+      "role": "faculty",
+      "talk_title": null,
+      "session_title": null,
+      "affiliation_as_printed": "Hamad Medical Corporation, Doha, Qatar",
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_faculty",
+        "url": "https://www.dusseldorf-breast-meeting.com/en/faculty/zoltan-matrai",
+        "quote": "Zoltán Mátrai | Member of the international faculty of DBM 2027",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "dusseldorf-breast-meeting-2027-stephen-mcculley-1",
+      "person_id": "stephen-mcculley",
+      "edition_id": "dusseldorf-breast-meeting-2027",
+      "role": "faculty",
+      "talk_title": null,
+      "session_title": null,
+      "affiliation_as_printed": "Nottingham City Hospital (Nottingham University Hospitals NHS Trust), Nottingham",
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_faculty",
+        "url": "https://www.dusseldorf-breast-meeting.com/en/faculty/stephen-mcculley",
+        "quote": "Stephen McCulley | Member of the international faculty of DBM 2027",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "dusseldorf-breast-meeting-2027-farid-meybodi-1",
+      "person_id": "farid-meybodi",
+      "edition_id": "dusseldorf-breast-meeting-2027",
+      "role": "faculty",
+      "talk_title": null,
+      "session_title": null,
+      "affiliation_as_printed": "Westmead Breast Cancer Institute, Sydney",
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_faculty",
+        "url": "https://www.dusseldorf-breast-meeting.com/en/faculty/farid-meybodi",
+        "quote": "Farid Meybodi | Member of the international faculty of DBM 2027",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "dusseldorf-breast-meeting-2027-marzia-moio-1",
+      "person_id": "marzia-moio",
+      "edition_id": "dusseldorf-breast-meeting-2027",
+      "role": "faculty",
+      "talk_title": null,
+      "session_title": null,
+      "affiliation_as_printed": "Clinica Ruesch, Naples",
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_faculty",
+        "url": "https://www.dusseldorf-breast-meeting.com/en/faculty/marzia-moio",
+        "quote": "Marzia Moio | Member of the international faculty of DBM 2027",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "dusseldorf-breast-meeting-2027-arash-momeni-1",
+      "person_id": "arash-momeni",
+      "edition_id": "dusseldorf-breast-meeting-2027",
+      "role": "faculty",
+      "talk_title": null,
+      "session_title": null,
+      "affiliation_as_printed": "Stanford Medicine",
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_faculty",
+        "url": "https://www.dusseldorf-breast-meeting.com/en/faculty/arash-momeni",
+        "quote": "Arash Momeni | Member of the international faculty of DBM 2027",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "dusseldorf-breast-meeting-2027-paolo-montemurro-1",
+      "person_id": "paolo-montemurro",
+      "edition_id": "dusseldorf-breast-meeting-2027",
+      "role": "faculty",
+      "talk_title": null,
+      "session_title": null,
+      "affiliation_as_printed": "Akademikliniken, Stockholm",
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_faculty",
+        "url": "https://www.dusseldorf-breast-meeting.com/en/faculty/paolo-montemurro",
+        "quote": "Paolo Montemurro | Member of the international faculty of DBM 2027",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "dusseldorf-breast-meeting-2027-beatrix-munder-1",
+      "person_id": "beatrix-munder",
+      "edition_id": "dusseldorf-breast-meeting-2027",
+      "role": "faculty",
+      "talk_title": null,
+      "session_title": null,
+      "affiliation_as_printed": "Sana Krankenhaus Gerresheim, Dusseldorf",
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_faculty",
+        "url": "https://www.dusseldorf-breast-meeting.com/en/faculty/beatrix-munder",
+        "quote": "Beatrix Munder | Member of the international faculty of DBM 2027",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "dusseldorf-breast-meeting-2027-burcu-celet-ozden-1",
+      "person_id": "burcu-celet-ozden",
+      "edition_id": "dusseldorf-breast-meeting-2027",
+      "role": "faculty",
+      "talk_title": null,
+      "session_title": null,
+      "affiliation_as_printed": "Istanbul Breast Clinic, Istanbul",
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_faculty",
+        "url": "https://www.dusseldorf-breast-meeting.com/en/faculty/burcu-celet-ozden",
+        "quote": "Burcu Çelet Özden | Member of the international faculty of DBM 2027",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "dusseldorf-breast-meeting-2027-stefano-pompei-1",
+      "person_id": "stefano-pompei",
+      "edition_id": "dusseldorf-breast-meeting-2027",
+      "role": "faculty",
+      "talk_title": null,
+      "session_title": null,
+      "affiliation_as_printed": "Fakeeh University Hospital, Dubai",
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_faculty",
+        "url": "https://www.dusseldorf-breast-meeting.com/en/faculty/stefano-pompei",
+        "quote": "Stefano Pompei | Member of the international faculty of DBM 2027",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "dusseldorf-breast-meeting-2027-giada-pozzi-1",
+      "person_id": "giada-pozzi",
+      "edition_id": "dusseldorf-breast-meeting-2027",
+      "role": "faculty",
+      "talk_title": null,
+      "session_title": null,
+      "affiliation_as_printed": null,
+      "status": "listed",
+      "confidence": "medium",
+      "source": {
+        "type": "social",
+        "url": "https://www.instagram.com/p/DgfvbTZlGL_/",
+        "quote": "Giada Pozzi listed as DBM 2027 faculty (official social post; editor-approved, unofficial source)",
+        "checked_at": "2026-12-21",
+        "editor_approved": true
+      }
+    },
+    {
+      "id": "dusseldorf-breast-meeting-2027-matthias-reichenberger-1",
+      "person_id": "matthias-reichenberger",
+      "edition_id": "dusseldorf-breast-meeting-2027",
+      "role": "faculty",
+      "talk_title": null,
+      "session_title": null,
+      "affiliation_as_printed": "THE Q — Klinik für Plastische und Ästhetische Chirurgie, Mannheim",
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_faculty",
+        "url": "https://www.dusseldorf-breast-meeting.com/en/faculty/matthias-reichenberger",
+        "quote": "Matthias Reichenberger | Member of the international faculty of DBM 2027",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "dusseldorf-breast-meeting-2027-farid-rezaeian-1",
+      "person_id": "farid-rezaeian",
+      "edition_id": "dusseldorf-breast-meeting-2027",
+      "role": "faculty",
+      "talk_title": null,
+      "session_title": null,
+      "affiliation_as_printed": null,
+      "status": "listed",
+      "confidence": "medium",
+      "source": {
+        "type": "social",
+        "url": "https://www.instagram.com/p/DgfvbTZlGL_/",
+        "quote": "Farid Rezaeian listed as DBM 2027 faculty (official social post; editor-approved, unofficial source)",
+        "checked_at": "2026-12-21",
+        "editor_approved": true
+      }
+    },
+    {
+      "id": "dusseldorf-breast-meeting-2027-dirk-f-richter-1",
+      "person_id": "dirk-f-richter",
+      "edition_id": "dusseldorf-breast-meeting-2027",
+      "role": "faculty",
+      "talk_title": null,
+      "session_title": null,
+      "affiliation_as_printed": "Institut UNIQ, Bergisch Gladbach",
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_faculty",
+        "url": "https://www.dusseldorf-breast-meeting.com/en/faculty/dirk-richter",
+        "quote": "Dirk F. Richter | Member of the international faculty of DBM 2027",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "dusseldorf-breast-meeting-2027-bauback-safa-1",
+      "person_id": "bauback-safa",
+      "edition_id": "dusseldorf-breast-meeting-2027",
+      "role": "faculty",
+      "talk_title": null,
+      "session_title": null,
+      "affiliation_as_printed": "The Buncke Clinic, San Francisco",
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_faculty",
+        "url": "https://www.dusseldorf-breast-meeting.com/en/faculty/bauback-safa",
+        "quote": "Bauback Safa | Member of the international faculty of DBM 2027",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "dusseldorf-breast-meeting-2027-marzia-salgarello-1",
+      "person_id": "marzia-salgarello",
+      "edition_id": "dusseldorf-breast-meeting-2027",
+      "role": "faculty",
+      "talk_title": null,
+      "session_title": null,
+      "affiliation_as_printed": "Fondazione Policlinico Universitario Agostino Gemelli IRCCS, Rome",
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_faculty",
+        "url": "https://www.dusseldorf-breast-meeting.com/en/faculty/marzia-salgarello",
+        "quote": "Marzia Salgarello | Member of the international faculty of DBM 2027",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "dusseldorf-breast-meeting-2027-eric-santamaria-1",
+      "person_id": "eric-santamaria",
+      "edition_id": "dusseldorf-breast-meeting-2027",
+      "role": "faculty",
+      "talk_title": null,
+      "session_title": null,
+      "affiliation_as_printed": "Hospital General Dr. Manuel Gea González, Mexico City",
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_faculty",
+        "url": "https://www.dusseldorf-breast-meeting.com/en/faculty/eric-santamaria",
+        "quote": "Eric Santamaria | Member of the international faculty of DBM 2027",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "dusseldorf-breast-meeting-2027-dirk-j-schaefer-1",
+      "person_id": "dirk-j-schaefer",
+      "edition_id": "dusseldorf-breast-meeting-2027",
+      "role": "faculty",
+      "talk_title": null,
+      "session_title": null,
+      "affiliation_as_printed": "Universitätsspital Basel, Basel",
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_faculty",
+        "url": "https://www.dusseldorf-breast-meeting.com/en/faculty/dirk-schaefer",
+        "quote": "Dirk J. Schaefer | Member of the international faculty of DBM 2027",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "dusseldorf-breast-meeting-2027-katrin-seidenstucker-1",
+      "person_id": "katrin-seidenstucker",
+      "edition_id": "dusseldorf-breast-meeting-2027",
+      "role": "faculty",
+      "talk_title": null,
+      "session_title": null,
+      "affiliation_as_printed": "Sana Krankenhaus Gerresheim, Dusseldorf",
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_faculty",
+        "url": "https://www.dusseldorf-breast-meeting.com/en/faculty/katrin-seidenstucker",
+        "quote": "Katrin Seidenstücker | Member of the international faculty of DBM 2027",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "dusseldorf-breast-meeting-2027-hee-chul-shin-1",
+      "person_id": "hee-chul-shin",
+      "edition_id": "dusseldorf-breast-meeting-2027",
+      "role": "faculty",
+      "talk_title": null,
+      "session_title": null,
+      "affiliation_as_printed": "Seoul National University Bundang Hospital, Seongnam",
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_faculty",
+        "url": "https://www.dusseldorf-breast-meeting.com/en/faculty/hee-chul-shin",
+        "quote": "Hee-Chul Shin | Member of the international faculty of DBM 2027",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "dusseldorf-breast-meeting-2027-demetris-stavrou-1",
+      "person_id": "demetris-stavrou",
+      "edition_id": "dusseldorf-breast-meeting-2027",
+      "role": "faculty",
+      "talk_title": null,
+      "session_title": null,
+      "affiliation_as_printed": "European Institute of Plastic Surgery, Nicosia and Limassol, Cyprus",
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_faculty",
+        "url": "https://www.dusseldorf-breast-meeting.com/en/faculty/demetris-stavrou",
+        "quote": "Demetris Stavrou | Member of the international faculty of DBM 2027",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "dusseldorf-breast-meeting-2027-rieka-taghizadeh-1",
+      "person_id": "rieka-taghizadeh",
+      "edition_id": "dusseldorf-breast-meeting-2027",
+      "role": "faculty",
+      "talk_title": null,
+      "session_title": null,
+      "affiliation_as_printed": "Whiston Hospital, Mersey and West Lancashire Teaching Hospitals NHS Trust",
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_faculty",
+        "url": "https://www.dusseldorf-breast-meeting.com/en/faculty/rieka-taghizadeh",
+        "quote": "Rieka Taghizadeh | Member of the international faculty of DBM 2027",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "dusseldorf-breast-meeting-2027-jurgen-terhaag-1",
+      "person_id": "jurgen-terhaag",
+      "edition_id": "dusseldorf-breast-meeting-2027",
+      "role": "faculty",
+      "talk_title": null,
+      "session_title": null,
+      "affiliation_as_printed": null,
+      "status": "listed",
+      "confidence": "medium",
+      "source": {
+        "type": "social",
+        "url": "https://www.instagram.com/p/DgfvbTZlGL_/",
+        "quote": "Jürgen Terhaag listed as DBM 2027 faculty (official social post; editor-approved, unofficial source)",
+        "checked_at": "2026-12-21",
+        "editor_approved": true
+      }
+    },
+    {
+      "id": "dusseldorf-breast-meeting-2027-oliver-c-thamm-1",
+      "person_id": "oliver-c-thamm",
+      "edition_id": "dusseldorf-breast-meeting-2027",
+      "role": "faculty",
+      "talk_title": null,
+      "session_title": null,
+      "affiliation_as_printed": "Helios Klinikum Berlin-Buch, Berlin",
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_faculty",
+        "url": "https://www.dusseldorf-breast-meeting.com/en/faculty/oliver-thamm",
+        "quote": "Oliver C. Thamm | Member of the international faculty of DBM 2027",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "dusseldorf-breast-meeting-2027-marc-thill-1",
+      "person_id": "marc-thill",
+      "edition_id": "dusseldorf-breast-meeting-2027",
+      "role": "faculty",
+      "talk_title": null,
+      "session_title": null,
+      "affiliation_as_printed": "AGAPLESION MARKUS KRANKENHAUS, Frankfurt am Main",
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_faculty",
+        "url": "https://www.dusseldorf-breast-meeting.com/en/faculty/marc-thill",
+        "quote": "Marc Thill | Member of the international faculty of DBM 2027",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "dusseldorf-breast-meeting-2027-wouter-van-der-pot-1",
+      "person_id": "wouter-van-der-pot",
+      "edition_id": "dusseldorf-breast-meeting-2027",
+      "role": "faculty",
+      "talk_title": null,
+      "session_title": null,
+      "affiliation_as_printed": null,
+      "status": "listed",
+      "confidence": "medium",
+      "source": {
+        "type": "social",
+        "url": "https://www.instagram.com/p/DgfvbTZlGL_/",
+        "quote": "Wouter van der Pot listed as DBM 2027 faculty (official social post; editor-approved, unofficial source)",
+        "checked_at": "2026-12-21",
+        "editor_approved": true
+      }
+    },
+    {
+      "id": "dusseldorf-breast-meeting-2027-h-p-van-not-1",
+      "person_id": "h-p-van-not",
+      "edition_id": "dusseldorf-breast-meeting-2027",
+      "role": "faculty",
+      "talk_title": null,
+      "session_title": null,
+      "affiliation_as_printed": "Admiraal De Ruyter Ziekenhuis (Adrz), Zeeland",
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_faculty",
+        "url": "https://www.dusseldorf-breast-meeting.com/en/faculty/hp-van-not",
+        "quote": "H.P. van Not | Member of the international faculty of DBM 2027",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "dusseldorf-breast-meeting-2027-stefan-winsauer-1",
+      "person_id": "stefan-winsauer",
+      "edition_id": "dusseldorf-breast-meeting-2027",
+      "role": "faculty",
+      "talk_title": null,
+      "session_title": null,
+      "affiliation_as_printed": null,
+      "status": "listed",
+      "confidence": "medium",
+      "source": {
+        "type": "social",
+        "url": "https://www.instagram.com/p/DgfvbTZlGL_/",
+        "quote": "Stefan Winsauer listed as DBM 2027 faculty (official social post; editor-approved, unofficial source)",
+        "checked_at": "2026-12-21",
+        "editor_approved": true
+      }
+    },
+    {
+      "id": "dusseldorf-breast-meeting-2027-christian-witzel-1",
+      "person_id": "christian-witzel",
+      "edition_id": "dusseldorf-breast-meeting-2027",
+      "role": "faculty",
+      "talk_title": null,
+      "session_title": null,
+      "affiliation_as_printed": "Luzerner Kantonsspital (LUKS), Lucerne",
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_faculty",
+        "url": "https://www.dusseldorf-breast-meeting.com/en/faculty/christian-witzel",
+        "quote": "Christian Witzel | Member of the international faculty of DBM 2027",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "dusseldorf-breast-meeting-2027-roger-wixtrom-1",
+      "person_id": "roger-wixtrom",
+      "edition_id": "dusseldorf-breast-meeting-2027",
+      "role": "faculty",
+      "talk_title": null,
+      "session_title": null,
+      "affiliation_as_printed": "PhaseOne Health, Nashville",
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_faculty",
+        "url": "https://www.dusseldorf-breast-meeting.com/en/faculty/roger-wixtrom",
+        "quote": "Roger Wixtrom | Member of the international faculty of DBM 2027",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "dusseldorf-breast-meeting-2027-andreas-wolter-1",
+      "person_id": "andreas-wolter",
+      "edition_id": "dusseldorf-breast-meeting-2027",
+      "role": "faculty",
+      "talk_title": null,
+      "session_title": null,
+      "affiliation_as_printed": "Sana Krankenhaus Gerresheim, Düsseldorf",
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_faculty",
+        "url": "https://www.dusseldorf-breast-meeting.com/en/faculty/andreas-wolter",
+        "quote": "Andreas Wolter | Member of the international faculty of DBM 2027",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "dusseldorf-breast-meeting-2027-sukru-yazar-1",
+      "person_id": "sukru-yazar",
+      "edition_id": "dusseldorf-breast-meeting-2027",
+      "role": "faculty",
+      "talk_title": null,
+      "session_title": null,
+      "affiliation_as_printed": "Acıbadem University, Istanbul",
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_faculty",
+        "url": "https://www.dusseldorf-breast-meeting.com/en/faculty/sukru-yazar",
+        "quote": "Şükrü Yazar | Member of the international faculty of DBM 2027",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "dusseldorf-breast-meeting-2027-juan-carlos-zambrano-1",
+      "person_id": "juan-carlos-zambrano",
+      "edition_id": "dusseldorf-breast-meeting-2027",
+      "role": "faculty",
+      "talk_title": null,
+      "session_title": null,
+      "affiliation_as_printed": "Hospital Universitario San Ignacio, Bogotá",
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_faculty",
+        "url": "https://www.dusseldorf-breast-meeting.com/en/faculty/juan-carlos-zambrano",
+        "quote": "Juan Carlos Zambrano | Member of the international faculty of DBM 2027",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "ibsw-2027-dimitrios-antonopoulos-1",
+      "person_id": "dimitrios-antonopoulos",
+      "edition_id": "ibsw-2027",
+      "role": "chair",
+      "talk_title": "Session Lead – Implant-Based Breast Reconstruction: Materials, Devices, and Plane",
+      "session_title": null,
+      "affiliation_as_printed": "Greece",
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_faculty",
+        "url": "https://ibsw.it/faculty/",
+        "quote": "Faculty card 'Dimitrios Antonopoulos / Greece', dated 23/24 April entry: Session Lead – Implant-Based Breast Reconstruction: Materials, Devices, and Plane",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "ibsw-2027-elias-athanasopoulos-1",
+      "person_id": "elias-athanasopoulos",
+      "edition_id": "ibsw-2027",
+      "role": "speaker",
+      "talk_title": "HSPRAS President session",
+      "session_title": null,
+      "affiliation_as_printed": "Greece",
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_faculty",
+        "url": "https://ibsw.it/faculty/",
+        "quote": "Faculty card 'Elias Athanasopoulos / Greece', dated 23/24 April entry: HSPRAS President session",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "ibsw-2027-richard-c-baynosa-1",
+      "person_id": "richard-c-baynosa",
+      "edition_id": "ibsw-2027",
+      "role": "speaker",
+      "talk_title": "Most Challenging Breast Reconstruction in Patients with Prior Cosmetic Breast Surgery",
+      "session_title": null,
+      "affiliation_as_printed": "USA",
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_faculty",
+        "url": "https://ibsw.it/faculty/",
+        "quote": "Faculty card 'Richard C. Baynosa / USA', dated 23/24 April entry: Most Challenging Breast Reconstruction in Patients with Prior Cosmetic Breast Surgery",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "ibsw-2027-konstantinos-benetatos-1",
+      "person_id": "konstantinos-benetatos",
+      "edition_id": "ibsw-2027",
+      "role": "speaker",
+      "talk_title": "MRA in Preoperative Planning of DIEP Flap Breast Reconstruction",
+      "session_title": null,
+      "affiliation_as_printed": "Greece",
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_faculty",
+        "url": "https://ibsw.it/faculty/",
+        "quote": "Faculty card 'Konstantinos Benetatos / Greece', dated 23/24 April entry: MRA in Preoperative Planning of DIEP Flap Breast Reconstruction",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "ibsw-2027-pietro-berrino-1",
+      "person_id": "pietro-berrino",
+      "edition_id": "ibsw-2027",
+      "role": "speaker",
+      "talk_title": "Tuberous Breast and Tissue Handling",
+      "session_title": null,
+      "affiliation_as_printed": "Italy",
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_faculty",
+        "url": "https://ibsw.it/faculty/",
+        "quote": "Faculty card 'Pietro Berrino / Italy', dated 23/24 April entry: Tuberous Breast and Tissue Handling",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "ibsw-2027-pietro-berrino-2",
+      "person_id": "pietro-berrino",
+      "edition_id": "ibsw-2027",
+      "role": "speaker",
+      "talk_title": "SICPRE President session",
+      "session_title": null,
+      "affiliation_as_printed": "Italy",
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_faculty",
+        "url": "https://ibsw.it/faculty/",
+        "quote": "Faculty card 'Pietro Berrino / Italy', dated 23/24 April entry: SICPRE President session",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "ibsw-2027-carrie-chu-1",
+      "person_id": "carrie-chu",
+      "edition_id": "ibsw-2027",
+      "role": "speaker",
+      "talk_title": "The PAP Flap: Expanding Donor-Site Options in Autologous Breast Reconstruction",
+      "session_title": null,
+      "affiliation_as_printed": "USA",
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_faculty",
+        "url": "https://ibsw.it/faculty/",
+        "quote": "Faculty card 'Carrie Chu / USA', dated 23/24 April entry: The PAP Flap: Expanding Donor-Site Options in Autologous Breast Reconstruction",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "ibsw-2027-carrie-chu-2",
+      "person_id": "carrie-chu",
+      "edition_id": "ibsw-2027",
+      "role": "speaker",
+      "talk_title": "Omental Flap Breast Reconstruction 2.0: Patient Selection, Troubleshooting, and Rescue Strategies",
+      "session_title": null,
+      "affiliation_as_printed": "USA",
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_faculty",
+        "url": "https://ibsw.it/faculty/",
+        "quote": "Faculty card 'Carrie Chu / USA', dated 23/24 April entry: Omental Flap Breast Reconstruction 2.0: Patient Selection, Troubleshooting, and Rescue Strategies",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "ibsw-2027-henrique-cintra-1",
+      "person_id": "henrique-cintra",
+      "edition_id": "ibsw-2027",
+      "role": "speaker",
+      "talk_title": "Anatomical or Conical Profile, Selection, Criteria",
+      "session_title": null,
+      "affiliation_as_printed": "Brazil",
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_faculty",
+        "url": "https://ibsw.it/faculty/",
+        "quote": "Faculty card 'Henrique Cintra / Brazil', dated 23/24 April entry: Anatomical or Conical Profile, Selection, Criteria",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "ibsw-2027-henrique-cintra-2",
+      "person_id": "henrique-cintra",
+      "edition_id": "ibsw-2027",
+      "role": "speaker",
+      "talk_title": "Smooth or Textured: The Hamletic Dilemma",
+      "session_title": null,
+      "affiliation_as_printed": "Brazil",
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_faculty",
+        "url": "https://ibsw.it/faculty/",
+        "quote": "Faculty card 'Henrique Cintra / Brazil', dated 23/24 April entry: Smooth or Textured: The Hamletic Dilemma",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "ibsw-2027-mark-w-clemens-1",
+      "person_id": "mark-w-clemens",
+      "edition_id": "ibsw-2027",
+      "role": "speaker",
+      "talk_title": "The Emerging Role of 3D Printed Bioresorbable Implants in Breast Surgery",
+      "session_title": null,
+      "affiliation_as_printed": "USA",
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_faculty",
+        "url": "https://ibsw.it/faculty/",
+        "quote": "Faculty card 'Mark W. Clemens / USA', dated 23/24 April entry: The Emerging Role of 3D Printed Bioresorbable Implants in Breast Surgery",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "ibsw-2027-peter-g-cordeiro-1",
+      "person_id": "peter-g-cordeiro",
+      "edition_id": "ibsw-2027",
+      "role": "speaker",
+      "talk_title": "Stability of Long-Term Outcomes in Implant-Based Breast Reconstruction: The role of Radiotherapy",
+      "session_title": null,
+      "affiliation_as_printed": "USA",
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_faculty",
+        "url": "https://ibsw.it/faculty/",
+        "quote": "Faculty card 'Peter Cordeiro / USA', dated 23/24 April entry: Stability of Long-Term Outcomes in Implant-Based Breast Reconstruction: The role of Radiotherapy",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "ibsw-2027-efterpi-demiri-1",
+      "person_id": "efterpi-demiri",
+      "edition_id": "ibsw-2027",
+      "role": "speaker",
+      "talk_title": "Two Stage Subpectoral Breast Reconstruction with Textured Tissue Expanders",
+      "session_title": null,
+      "affiliation_as_printed": "Greece",
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_faculty",
+        "url": "https://ibsw.it/faculty/",
+        "quote": "Faculty card 'Efterpi Demiri / Greece', dated 23/24 April entry: Two Stage Subpectoral Breast Reconstruction with Textured Tissue Expanders",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "ibsw-2027-dimitrios-dionyssiou-1",
+      "person_id": "dimitrios-dionyssiou",
+      "edition_id": "ibsw-2027",
+      "role": "speaker",
+      "talk_title": "Preventive Post-Mastectomy Immediate Lymphatic Reconstruction",
+      "session_title": null,
+      "affiliation_as_printed": "Greece",
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_faculty",
+        "url": "https://ibsw.it/faculty/",
+        "quote": "Faculty card 'Dimitrios Dionyssiou / Greece', dated 23/24 April entry: Preventive Post-Mastectomy Immediate Lymphatic Reconstruction",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "ibsw-2027-andreas-foustanos-1",
+      "person_id": "andreas-foustanos",
+      "edition_id": "ibsw-2027",
+      "role": "chair",
+      "talk_title": "Session Lead – Mastopexy and Volume Augmentation or Reduction",
+      "session_title": null,
+      "affiliation_as_printed": "Greece",
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_faculty",
+        "url": "https://ibsw.it/faculty/",
+        "quote": "Faculty card 'Andreas Foustanos / Greece', dated 23/24 April entry: Session Lead – Mastopexy and Volume Augmentation or Reduction",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "ibsw-2027-patrick-garvey-1",
+      "person_id": "patrick-garvey",
+      "edition_id": "ibsw-2027",
+      "role": "speaker",
+      "talk_title": "Two Stage Subpectoral Breast Reconstruction with Large Volume Implants: The Athena Study",
+      "session_title": null,
+      "affiliation_as_printed": "USA",
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_faculty",
+        "url": "https://ibsw.it/faculty/",
+        "quote": "Faculty card 'Patrick Garvey / USA', dated 23/24 April entry: Two Stage Subpectoral Breast Reconstruction with Large Volume Implants: The Athena Study",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "ibsw-2027-patrick-garvey-2",
+      "person_id": "patrick-garvey",
+      "edition_id": "ibsw-2027",
+      "role": "speaker",
+      "talk_title": "Obesity Implant vs Autologous Reconstruction",
+      "session_title": null,
+      "affiliation_as_printed": "USA",
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_faculty",
+        "url": "https://ibsw.it/faculty/",
+        "quote": "Faculty card 'Patrick Garvey / USA', dated 23/24 April entry: Obesity Implant vs Autologous Reconstruction",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "ibsw-2027-ioannis-giannas-1",
+      "person_id": "ioannis-giannas",
+      "edition_id": "ibsw-2027",
+      "role": "chair",
+      "talk_title": "Session Lead – TANSINI SESSION: Autologous Breast Reconstruction",
+      "session_title": null,
+      "affiliation_as_printed": "Greece",
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_faculty",
+        "url": "https://ibsw.it/faculty/",
+        "quote": "Faculty card 'Ioannis Giannas / Greece', dated 23/24 April entry: Session Lead – TANSINI SESSION: Autologous Breast Reconstruction",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "ibsw-2027-gabriele-giunta-1",
+      "person_id": "gabriele-giunta",
+      "edition_id": "ibsw-2027",
+      "role": "speaker",
+      "talk_title": "From Tissue to Surface: A Tissue-Based Approach to Implant Selection in Aesthetic and Reconstructive Breast Surgery",
+      "session_title": null,
+      "affiliation_as_printed": "Belgium",
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_faculty",
+        "url": "https://ibsw.it/faculty/",
+        "quote": "Faculty card 'Gabriele Giunta / Belgium', dated 23/24 April entry: From Tissue to Surface: A Tissue-Based Approach to Implant Selection in Aesthetic and Reconstructive Breast Surgery",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "ibsw-2027-gabriele-giunta-2",
+      "person_id": "gabriele-giunta",
+      "edition_id": "ibsw-2027",
+      "role": "speaker",
+      "talk_title": "PU Implants as a Solution in a Complex Breast Surgery Case",
+      "session_title": null,
+      "affiliation_as_printed": "Belgium",
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_faculty",
+        "url": "https://ibsw.it/faculty/",
+        "quote": "Faculty card 'Gabriele Giunta / Belgium', dated 23/24 April entry: PU Implants as a Solution in a Complex Breast Surgery Case",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "ibsw-2027-andreas-gravvanis-1",
+      "person_id": "andreas-gravvanis",
+      "edition_id": "ibsw-2027",
+      "role": "speaker",
+      "talk_title": "One Stage Prepectoral Breast Reconstruction with ADM and Anatomic Implants",
+      "session_title": null,
+      "affiliation_as_printed": "Greece",
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_faculty",
+        "url": "https://ibsw.it/faculty/",
+        "quote": "Faculty card 'Andreas Gravvanis / Greece', dated 23/24 April entry: One Stage Prepectoral Breast Reconstruction with ADM and Anatomic Implants",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "ibsw-2027-paul-harris-1",
+      "person_id": "paul-harris",
+      "edition_id": "ibsw-2027",
+      "role": "speaker",
+      "talk_title": "Breast Implant Downsizing: Strategies for Achieving Predictable Aesthetic Outcomes",
+      "session_title": null,
+      "affiliation_as_printed": "United Kingdom",
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_faculty",
+        "url": "https://ibsw.it/faculty/",
+        "quote": "Faculty card 'Paul Harris / United Kingdom', dated 23/24 April entry: Breast Implant Downsizing: Strategies for Achieving Predictable Aesthetic Outcomes",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "ibsw-2027-karl-hasenohrl-1",
+      "person_id": "karl-hasenohrl",
+      "edition_id": "ibsw-2027",
+      "role": "speaker",
+      "talk_title": "Thirty years experience with Transaxillary Breast Augmentation",
+      "session_title": null,
+      "affiliation_as_printed": "Austria",
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_faculty",
+        "url": "https://ibsw.it/faculty/",
+        "quote": "Faculty card 'Karl Hasenöhrl / Austria', dated 23/24 April entry: Thirty years experience with Transaxillary Breast Augmentation",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "ibsw-2027-karl-hasenohrl-2",
+      "person_id": "karl-hasenohrl",
+      "edition_id": "ibsw-2027",
+      "role": "speaker",
+      "talk_title": "Building a Plastic Surgery Practice: Challenges, Decisions and Lessons Learned",
+      "session_title": null,
+      "affiliation_as_printed": "Austria",
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_faculty",
+        "url": "https://ibsw.it/faculty/",
+        "quote": "Faculty card 'Karl Hasenöhrl / Austria', dated 23/24 April entry: Building a Plastic Surgery Practice: Challenges, Decisions and Lessons Learned",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "ibsw-2027-mikkel-herly-1",
+      "person_id": "mikkel-herly",
+      "edition_id": "ibsw-2027",
+      "role": "speaker",
+      "talk_title": "Breast Implant Surface Texture is Associated with Distinct Implant Microbiome Profiles in Humans",
+      "session_title": null,
+      "affiliation_as_printed": "Denmark",
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_faculty",
+        "url": "https://ibsw.it/faculty/",
+        "quote": "Faculty card 'Mikkel Herly / Denmark', dated 23/24 April entry: Breast Implant Surface Texture is Associated with Distinct Implant Microbiome Profiles in Humans",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "ibsw-2027-raymund-e-horch-1",
+      "person_id": "raymund-e-horch",
+      "edition_id": "ibsw-2027",
+      "role": "speaker",
+      "talk_title": "Robotic DIEP Flap Surgery: the Need for a Balanced Discussion of Intra Abdominal Risks and Outcomes",
+      "session_title": null,
+      "affiliation_as_printed": "Germany",
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_faculty",
+        "url": "https://ibsw.it/faculty/",
+        "quote": "Faculty card 'Raymund E. Horch / Germany', dated 23/24 April entry: Robotic DIEP Flap Surgery: the Need for a Balanced Discussion of Intra Abdominal Risks and Outcomes",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "ibsw-2027-raymund-e-horch-2",
+      "person_id": "raymund-e-horch",
+      "edition_id": "ibsw-2027",
+      "role": "speaker",
+      "talk_title": "Latest Advances and Technical Issues in Autologous Microsurgical Breast Reconstruction",
+      "session_title": null,
+      "affiliation_as_printed": "Germany",
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_faculty",
+        "url": "https://ibsw.it/faculty/",
+        "quote": "Faculty card 'Raymund E. Horch / Germany', dated 23/24 April entry: Latest Advances and Technical Issues in Autologous Microsurgical Breast Reconstruction",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "ibsw-2027-raymund-e-horch-3",
+      "person_id": "raymund-e-horch",
+      "edition_id": "ibsw-2027",
+      "role": "speaker",
+      "talk_title": "Obesity Implant vs Autologous Reconstruction",
+      "session_title": null,
+      "affiliation_as_printed": "Germany",
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_faculty",
+        "url": "https://ibsw.it/faculty/",
+        "quote": "Faculty card 'Raymund E. Horch / Germany', dated 23/24 April entry: Obesity Implant vs Autologous Reconstruction",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "ibsw-2027-kan-hwee-1",
+      "person_id": "kan-hwee",
+      "edition_id": "ibsw-2027",
+      "role": "speaker",
+      "talk_title": "A Rare Case of Breast Implant-Associated Anaplastic Large Cell Lymphoma (BIA-ALCL) in a Transgender Patient With Exclusive Smooth Implant Exposure",
+      "session_title": null,
+      "affiliation_as_printed": "USA",
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_faculty",
+        "url": "https://ibsw.it/faculty/",
+        "quote": "Faculty card 'Kan Hwee / USA', dated 23/24 April entry: A Rare Case of Breast Implant-Associated Anaplastic Large Cell Lymphoma (BIA-ALCL) in a Transgender Patient With Exclusive Smooth Implant Exposure",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "ibsw-2027-evangelos-keramidas-1",
+      "person_id": "evangelos-keramidas",
+      "edition_id": "ibsw-2027",
+      "role": "speaker",
+      "talk_title": "One Stage Correction of Hypoplastic Tuberous Breast with the Muscle Splitting Dual Plane Technique and Round Implants",
+      "session_title": null,
+      "affiliation_as_printed": "Greece",
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_faculty",
+        "url": "https://ibsw.it/faculty/",
+        "quote": "Faculty card 'Evangelos Keramidas / Greece', dated 23/24 April entry: One Stage Correction of Hypoplastic Tuberous Breast with the Muscle Splitting Dual Plane Technique and Round Implants",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "ibsw-2027-jerzy-kolasinski-1",
+      "person_id": "jerzy-kolasinski",
+      "edition_id": "ibsw-2027",
+      "role": "speaker",
+      "talk_title": "Mastopexy Augmentation in Two Stages: How to Maximize the Effectiveness of This Procedure and Minimize the Risk of Complications",
+      "session_title": null,
+      "affiliation_as_printed": "Poland",
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_faculty",
+        "url": "https://ibsw.it/faculty/",
+        "quote": "Faculty card 'Jerzy Kolasinski / Poland', dated 23/24 April entry: Mastopexy Augmentation in Two Stages: How to Maximize the Effectiveness of This Procedure and Minimize the Risk of Complications",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "ibsw-2027-jerzy-kolasinski-2",
+      "person_id": "jerzy-kolasinski",
+      "edition_id": "ibsw-2027",
+      "role": "speaker",
+      "talk_title": "Sharing Secrets on How I Raised My Baby",
+      "session_title": null,
+      "affiliation_as_printed": "Poland",
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_faculty",
+        "url": "https://ibsw.it/faculty/",
+        "quote": "Faculty card 'Jerzy Kolasinski / Poland', dated 23/24 April entry: Sharing Secrets on How I Raised My Baby",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "ibsw-2027-georgia-koulermou-1",
+      "person_id": "georgia-koulermou",
+      "edition_id": "ibsw-2027",
+      "role": "speaker",
+      "talk_title": "The three pedicle dermal flap in NAC mastectomy and breast reconstruction",
+      "session_title": null,
+      "affiliation_as_printed": "Cyprus",
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_faculty",
+        "url": "https://ibsw.it/faculty/",
+        "quote": "Faculty card 'Georgia Koulermou / Cyprus', dated 23/24 April entry: The three pedicle dermal flap in NAC mastectomy and breast reconstruction",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "ibsw-2027-michal-lewandowicz-1",
+      "person_id": "michal-lewandowicz",
+      "edition_id": "ibsw-2027",
+      "role": "chair",
+      "talk_title": "Moderator – Session 8: How To Set Up A Successful Private Practice",
+      "session_title": null,
+      "affiliation_as_printed": "Poland",
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_faculty",
+        "url": "https://ibsw.it/faculty/",
+        "quote": "Faculty card 'Michal Lewandowicz / Poland', dated 23/24 April entry: Moderator – Session 8: How To Set Up A Successful Private Practice",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "ibsw-2027-samuel-j-lin-1",
+      "person_id": "samuel-j-lin",
+      "edition_id": "ibsw-2027",
+      "role": "speaker",
+      "talk_title": "Contemporary Monitoring and Prevention of Free-Flap Failure",
+      "session_title": null,
+      "affiliation_as_printed": "USA",
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_faculty",
+        "url": "https://ibsw.it/faculty/",
+        "quote": "Faculty card 'Samuel J. Lin / USA', dated 23/24 April entry: Contemporary Monitoring and Prevention of Free-Flap Failure",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "ibsw-2027-samuel-j-lin-2",
+      "person_id": "samuel-j-lin",
+      "edition_id": "ibsw-2027",
+      "role": "speaker",
+      "talk_title": "Opioid-Free Recovery Following Breast Reconstruction",
+      "session_title": null,
+      "affiliation_as_printed": "USA",
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_faculty",
+        "url": "https://ibsw.it/faculty/",
+        "quote": "Faculty card 'Samuel J. Lin / USA', dated 23/24 April entry: Opioid-Free Recovery Following Breast Reconstruction",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "ibsw-2027-giuseppe-lombardo-1",
+      "person_id": "giuseppe-lombardo",
+      "edition_id": "ibsw-2027",
+      "role": "speaker",
+      "talk_title": "Double-Vein DIEP Flap on the Internal Mammary Vessels: How I Do It",
+      "session_title": null,
+      "affiliation_as_printed": "Italy",
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_faculty",
+        "url": "https://ibsw.it/faculty/",
+        "quote": "Faculty card 'Giuseppe Lombardo / Italy', dated 23/24 April entry: Double-Vein DIEP Flap on the Internal Mammary Vessels: How I Do It",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "ibsw-2027-albert-losken-1",
+      "person_id": "albert-losken",
+      "edition_id": "ibsw-2027",
+      "role": "speaker",
+      "talk_title": "The Use of Synthetic Mesh in Primary Implant Based Breast Reconstruction",
+      "session_title": null,
+      "affiliation_as_printed": "USA",
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_faculty",
+        "url": "https://ibsw.it/faculty/",
+        "quote": "Faculty card 'Albert Losken / USA', dated 23/24 April entry: The Use of Synthetic Mesh in Primary Implant Based Breast Reconstruction",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "ibsw-2027-alexander-f-mericli-1",
+      "person_id": "alexander-f-mericli",
+      "edition_id": "ibsw-2027",
+      "role": "speaker",
+      "talk_title": "The MDA Experience with the Mentor Boost Implant for Prepectoral Reconstruction",
+      "session_title": null,
+      "affiliation_as_printed": "USA",
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_faculty",
+        "url": "https://ibsw.it/faculty/",
+        "quote": "Faculty card 'Alexander F. Mericli / USA', dated 23/24 April entry: The MDA Experience with the Mentor Boost Implant for Prepectoral Reconstruction",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "ibsw-2027-arash-momeni-1",
+      "person_id": "arash-momeni",
+      "edition_id": "ibsw-2027",
+      "role": "speaker",
+      "talk_title": "Microsurgical Reconstruction in Patients with Obesity",
+      "session_title": null,
+      "affiliation_as_printed": "USA",
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_faculty",
+        "url": "https://ibsw.it/faculty/",
+        "quote": "Faculty card 'Arash Momeni / USA', dated 23/24 April entry: Microsurgical Reconstruction in Patients with Obesity",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "ibsw-2027-arash-momeni-2",
+      "person_id": "arash-momeni",
+      "edition_id": "ibsw-2027",
+      "role": "speaker",
+      "talk_title": "How I Prefer to Restore Sensation",
+      "session_title": null,
+      "affiliation_as_printed": "USA",
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_faculty",
+        "url": "https://ibsw.it/faculty/",
+        "quote": "Faculty card 'Arash Momeni / USA', dated 23/24 April entry: How I Prefer to Restore Sensation",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "ibsw-2027-alexandre-munhoz-1",
+      "person_id": "alexandre-munhoz",
+      "edition_id": "ibsw-2027",
+      "role": "speaker",
+      "talk_title": "Two Stage Subpectoral Breast Reconstruction with Smooth Tissue Expanders",
+      "session_title": null,
+      "affiliation_as_printed": "Brazil",
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_faculty",
+        "url": "https://ibsw.it/faculty/",
+        "quote": "Faculty card 'Alexandre Munhoz / Brazil', dated 23/24 April entry: Two Stage Subpectoral Breast Reconstruction with Smooth Tissue Expanders",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "ibsw-2027-alexandre-munhoz-2",
+      "person_id": "alexandre-munhoz",
+      "edition_id": "ibsw-2027",
+      "role": "speaker",
+      "talk_title": "Mastopexy and Breast Augmentation One Stage",
+      "session_title": null,
+      "affiliation_as_printed": "Brazil",
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_faculty",
+        "url": "https://ibsw.it/faculty/",
+        "quote": "Faculty card 'Alexandre Munhoz / Brazil', dated 23/24 April entry: Mastopexy and Breast Augmentation One Stage",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "ibsw-2027-alexandre-munhoz-3",
+      "person_id": "alexandre-munhoz",
+      "edition_id": "ibsw-2027",
+      "role": "speaker",
+      "talk_title": "Smooth or Textured: The Hamletic Dilemma",
+      "session_title": null,
+      "affiliation_as_printed": "Brazil",
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_faculty",
+        "url": "https://ibsw.it/faculty/",
+        "quote": "Faculty card 'Alexandre Munhoz / Brazil', dated 23/24 April entry: Smooth or Textured: The Hamletic Dilemma",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "ibsw-2027-alexandre-munhoz-4",
+      "person_id": "alexandre-munhoz",
+      "edition_id": "ibsw-2027",
+      "role": "speaker",
+      "talk_title": "Interpreting Immune Responses to 0-µm and 4-µm Breast Implant Surfaces",
+      "session_title": null,
+      "affiliation_as_printed": "Brazil",
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_faculty",
+        "url": "https://ibsw.it/faculty/",
+        "quote": "Faculty card 'Alexandre Munhoz / Brazil', dated 23/24 April entry: Interpreting Immune Responses to 0-µm and 4-µm Breast Implant Surfaces",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "ibsw-2027-maurice-nahabedian-1",
+      "person_id": "maurice-nahabedian",
+      "edition_id": "ibsw-2027",
+      "role": "speaker",
+      "talk_title": "Lessons Learned from a 30-Year Career in Breast Reconstruction",
+      "session_title": null,
+      "affiliation_as_printed": "USA",
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_faculty",
+        "url": "https://ibsw.it/faculty/",
+        "quote": "Faculty card 'Maurice Nahabedian / USA', dated 23/24 April entry: Lessons Learned from a 30-Year Career in Breast Reconstruction",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "ibsw-2027-maurice-nahabedian-2",
+      "person_id": "maurice-nahabedian",
+      "edition_id": "ibsw-2027",
+      "role": "speaker",
+      "talk_title": "Axillary Vessels Vs Internal Mammary Vessels in DIEP Flap Breast Reconstruction",
+      "session_title": null,
+      "affiliation_as_printed": "USA",
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_faculty",
+        "url": "https://ibsw.it/faculty/",
+        "quote": "Faculty card 'Maurice Nahabedian / USA', dated 23/24 April entry: Axillary Vessels Vs Internal Mammary Vessels in DIEP Flap Breast Reconstruction",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "ibsw-2027-theodore-nanidis-1",
+      "person_id": "theodore-nanidis",
+      "edition_id": "ibsw-2027",
+      "role": "speaker",
+      "talk_title": "Early Discharge after DIEP Flap",
+      "session_title": null,
+      "affiliation_as_printed": "United Kingdom",
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_faculty",
+        "url": "https://ibsw.it/faculty/",
+        "quote": "Faculty card 'Theodore Nanidis / United Kingdom', dated 23/24 April entry: Early Discharge after DIEP Flap",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "ibsw-2027-demosthenes-panagiotakos-1",
+      "person_id": "demosthenes-panagiotakos",
+      "edition_id": "ibsw-2027",
+      "role": "speaker",
+      "talk_title": "The Evolution of BIA-ALCL Epidemiology From 2011 Up to Today",
+      "session_title": null,
+      "affiliation_as_printed": "Greece",
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_faculty",
+        "url": "https://ibsw.it/faculty/",
+        "quote": "Faculty card 'Demosthenes Panagiotakos / Greece', dated 23/24 April entry: The Evolution of BIA-ALCL Epidemiology From 2011 Up to Today",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "ibsw-2027-nikolaos-papadopoulos-1",
+      "person_id": "nikolaos-papadopoulos",
+      "edition_id": "ibsw-2027",
+      "role": "speaker",
+      "talk_title": "Targeted Nipple Areola Complex Reinnervation in Implant/Expander-based Breast Reconstruction",
+      "session_title": null,
+      "affiliation_as_printed": "Greece",
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_faculty",
+        "url": "https://ibsw.it/faculty/",
+        "quote": "Faculty card 'Nikolaos Papadopoulos / Greece', dated 23/24 April entry: Targeted Nipple Areola Complex Reinnervation in Implant/Expander-based Breast Reconstruction",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "ibsw-2027-paolo-persichetti-1",
+      "person_id": "paolo-persichetti",
+      "edition_id": "ibsw-2027",
+      "role": "speaker",
+      "talk_title": "The Subfascial Plane: From Anatomical Understanding to Surgical Precision",
+      "session_title": null,
+      "affiliation_as_printed": "Italy",
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_faculty",
+        "url": "https://ibsw.it/faculty/",
+        "quote": "Faculty card 'Paolo Persichetti / Italy', dated 23/24 April entry: The Subfascial Plane: From Anatomical Understanding to Surgical Precision",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "ibsw-2027-khiem-pham-1",
+      "person_id": "khiem-pham",
+      "edition_id": "ibsw-2027",
+      "role": "chair",
+      "talk_title": "Moderator – Session 4: The Intelligent Flap: Technology, Perfusion and Precision in Breast Reconstruction",
+      "session_title": null,
+      "affiliation_as_printed": "Vietnam",
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_faculty",
+        "url": "https://ibsw.it/faculty/",
+        "quote": "Faculty card 'Khiem Pham / Vietnam', dated 23/24 April entry: Moderator – Session 4: The Intelligent Flap: Technology, Perfusion and Precision in Breast Reconstruction",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "ibsw-2027-angela-pitenis-1",
+      "person_id": "angela-pitenis",
+      "edition_id": "ibsw-2027",
+      "role": "speaker",
+      "talk_title": "Biotribology in Miniature: A Breast Implant Model",
+      "session_title": null,
+      "affiliation_as_printed": "USA",
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_faculty",
+        "url": "https://ibsw.it/faculty/",
+        "quote": "Faculty card 'Angela Pitenis / USA', dated 23/24 April entry: Biotribology in Miniature: A Breast Implant Model",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "ibsw-2027-aurelio-portincasa-1",
+      "person_id": "aurelio-portincasa",
+      "edition_id": "ibsw-2027",
+      "role": "speaker",
+      "talk_title": "UEMS (Section PRAS) President session",
+      "session_title": null,
+      "affiliation_as_printed": "Italy",
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_faculty",
+        "url": "https://ibsw.it/faculty/",
+        "quote": "Faculty card 'Aurelio Portincasa / Italy', dated 23/24 April entry: UEMS (Section PRAS) President session",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "ibsw-2027-georgios-psaras-1",
+      "person_id": "georgios-psaras",
+      "edition_id": "ibsw-2027",
+      "role": "chair",
+      "talk_title": "Session Lead – MURRAY SESSION: How To Set Up A Successful Private Practice",
+      "session_title": null,
+      "affiliation_as_printed": "Cyprus",
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_faculty",
+        "url": "https://ibsw.it/faculty/",
+        "quote": "Faculty card 'Georgios Psaras / Cyprus', dated 23/24 April entry: Session Lead – MURRAY SESSION: How To Set Up A Successful Private Practice",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "ibsw-2027-fabio-santanelli-di-pompeo-1",
+      "person_id": "fabio-santanelli-di-pompeo",
+      "edition_id": "ibsw-2027",
+      "role": "speaker",
+      "talk_title": "The Autologous Hybrid Reconstruction with the FALD flap: Long Term results",
+      "session_title": null,
+      "affiliation_as_printed": "Italy",
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_faculty",
+        "url": "https://ibsw.it/faculty/",
+        "quote": "Faculty card 'Fabio Santanelli di Pompeo / Italy', dated 23/24 April entry: The Autologous Hybrid Reconstruction with the FALD flap: Long Term results",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "ibsw-2027-fabio-santanelli-di-pompeo-2",
+      "person_id": "fabio-santanelli-di-pompeo",
+      "edition_id": "ibsw-2027",
+      "role": "speaker",
+      "talk_title": "Evaluating Patient's Characteristics in BIA-ALCL Onset: A Multicenter Case-Control Study",
+      "session_title": null,
+      "affiliation_as_printed": "Italy",
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_faculty",
+        "url": "https://ibsw.it/faculty/",
+        "quote": "Faculty card 'Fabio Santanelli di Pompeo / Italy', dated 23/24 April entry: Evaluating Patient's Characteristics in BIA-ALCL Onset: A Multicenter Case-Control Study",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "ibsw-2027-michail-sorotos-1",
+      "person_id": "michail-sorotos",
+      "edition_id": "ibsw-2027",
+      "role": "speaker",
+      "talk_title": "One Stage Prepectoral Breast Reconstruction with ADM and Round Implants",
+      "session_title": null,
+      "affiliation_as_printed": "Italy",
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_faculty",
+        "url": "https://ibsw.it/faculty/",
+        "quote": "Faculty card 'Michail Sorotos / Italy', dated 23/24 April entry: One Stage Prepectoral Breast Reconstruction with ADM and Round Implants",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "ibsw-2027-michail-sorotos-2",
+      "person_id": "michail-sorotos",
+      "edition_id": "ibsw-2027",
+      "role": "speaker",
+      "talk_title": "Axillary Vessels Vs Internal Mammary Vessels in DIEP Flap Breast Reconstruction",
+      "session_title": null,
+      "affiliation_as_printed": "Italy",
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_faculty",
+        "url": "https://ibsw.it/faculty/",
+        "quote": "Faculty card 'Michail Sorotos / Italy', dated 23/24 April entry: Axillary Vessels Vs Internal Mammary Vessels in DIEP Flap Breast Reconstruction",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "ibsw-2027-antonio-tejerina-1",
+      "person_id": "antonio-tejerina",
+      "edition_id": "ibsw-2027",
+      "role": "speaker",
+      "talk_title": "How to Solve Complex Cases in Secondary Breast Augmentation",
+      "session_title": null,
+      "affiliation_as_printed": "Spain",
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_faculty",
+        "url": "https://ibsw.it/faculty/",
+        "quote": "Faculty card 'Antonio Tejerina / Spain', dated 23/24 April entry: How to Solve Complex Cases in Secondary Breast Augmentation",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "ibsw-2027-antonio-tejerina-2",
+      "person_id": "antonio-tejerina",
+      "edition_id": "ibsw-2027",
+      "role": "speaker",
+      "talk_title": "Beyond the Pocket: Strategies for Pocket Stabilization and Symmastia Correction",
+      "session_title": null,
+      "affiliation_as_printed": "Spain",
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_faculty",
+        "url": "https://ibsw.it/faculty/",
+        "quote": "Faculty card 'Antonio Tejerina / Spain', dated 23/24 April entry: Beyond the Pocket: Strategies for Pocket Stabilization and Symmastia Correction",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "ibsw-2027-dietmar-ulrich-1",
+      "person_id": "dietmar-ulrich",
+      "edition_id": "ibsw-2027",
+      "role": "speaker",
+      "talk_title": "Five Technical Pearls for LAP Flap Breast Reconstruction",
+      "session_title": null,
+      "affiliation_as_printed": "Austria",
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_faculty",
+        "url": "https://ibsw.it/faculty/",
+        "quote": "Faculty card 'Dietmar Ulrich / Austria', dated 23/24 April entry: Five Technical Pearls for LAP Flap Breast Reconstruction",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "ibsw-2027-dietmar-ulrich-2",
+      "person_id": "dietmar-ulrich",
+      "edition_id": "ibsw-2027",
+      "role": "speaker",
+      "talk_title": "EURAPS President session",
+      "session_title": null,
+      "affiliation_as_printed": "Austria",
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_faculty",
+        "url": "https://ibsw.it/faculty/",
+        "quote": "Faculty card 'Dietmar Ulrich / Austria', dated 23/24 April entry: EURAPS President session",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "ibsw-2027-mark-venturi-1",
+      "person_id": "mark-venturi",
+      "edition_id": "ibsw-2027",
+      "role": "speaker",
+      "talk_title": "Using Perfusion Imaging to Guide the Decision Between DTI or TE in Nipple Sparing Mastectomy",
+      "session_title": null,
+      "affiliation_as_printed": "USA",
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_faculty",
+        "url": "https://ibsw.it/faculty/",
+        "quote": "Faculty card 'Mark Venturi / USA', dated 23/24 April entry: Using Perfusion Imaging to Guide the Decision Between DTI or TE in Nipple Sparing Mastectomy",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "ibsw-2027-paolo-vittorini-1",
+      "person_id": "paolo-vittorini",
+      "edition_id": "ibsw-2027",
+      "role": "speaker",
+      "talk_title": "Preservation Breast Reduction Technique",
+      "session_title": null,
+      "affiliation_as_printed": "Italy",
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_faculty",
+        "url": "https://ibsw.it/faculty/",
+        "quote": "Faculty card 'Paolo Vittorini / Italy', dated 23/24 April entry: Preservation Breast Reduction Technique",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "ibsw-2027-paolo-vittorini-2",
+      "person_id": "paolo-vittorini",
+      "edition_id": "ibsw-2027",
+      "role": "speaker",
+      "talk_title": "AICPE President session",
+      "session_title": null,
+      "affiliation_as_printed": "Italy",
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_faculty",
+        "url": "https://ibsw.it/faculty/",
+        "quote": "Faculty card 'Paolo Vittorini / Italy', dated 23/24 April entry: AICPE President session",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "ibsw-2027-william-watfa-1",
+      "person_id": "william-watfa",
+      "edition_id": "ibsw-2027",
+      "role": "speaker",
+      "talk_title": "Novel Approach for Transaxillary Breast Augmentation",
+      "session_title": null,
+      "affiliation_as_printed": "Lebanon",
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_faculty",
+        "url": "https://ibsw.it/faculty/",
+        "quote": "Faculty card 'William Watfa / Lebanon', dated 23/24 April entry: Novel Approach for Transaxillary Breast Augmentation",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "ibsw-2027-william-watfa-2",
+      "person_id": "william-watfa",
+      "edition_id": "ibsw-2027",
+      "role": "speaker",
+      "talk_title": "Technical Pearls and Practical Tips in Preservation Mastopexy",
+      "session_title": null,
+      "affiliation_as_printed": "Lebanon",
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_faculty",
+        "url": "https://ibsw.it/faculty/",
+        "quote": "Faculty card 'William Watfa / Lebanon', dated 23/24 April entry: Technical Pearls and Practical Tips in Preservation Mastopexy",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "ibsw-2027-fabio-santanelli-di-pompeo-3",
+      "person_id": "fabio-santanelli-di-pompeo",
+      "edition_id": "ibsw-2027",
+      "role": "organiser",
+      "talk_title": null,
+      "session_title": null,
+      "affiliation_as_printed": "Italy",
+      "status": "listed",
+      "confidence": "medium",
+      "source": {
+        "type": "official_other",
+        "url": "https://ibsw.it/",
+        "quote": "Homepage lists Fabio Santanelli di Pompeo among Presidents/Local Hosts/Scientific Secretary for 12th IBSW Athens 2027",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "ibsw-2027-mark-w-clemens-2",
+      "person_id": "mark-w-clemens",
+      "edition_id": "ibsw-2027",
+      "role": "organiser",
+      "talk_title": null,
+      "session_title": null,
+      "affiliation_as_printed": "USA",
+      "status": "listed",
+      "confidence": "medium",
+      "source": {
+        "type": "official_other",
+        "url": "https://ibsw.it/",
+        "quote": "Homepage lists Mark W. Clemens among Presidents/Local Hosts/Scientific Secretary for 12th IBSW Athens 2027",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "ibsw-2027-efterpi-demiri-2",
+      "person_id": "efterpi-demiri",
+      "edition_id": "ibsw-2027",
+      "role": "organiser",
+      "talk_title": null,
+      "session_title": null,
+      "affiliation_as_printed": "Greece",
+      "status": "listed",
+      "confidence": "medium",
+      "source": {
+        "type": "official_other",
+        "url": "https://ibsw.it/",
+        "quote": "Homepage lists Efterpi Demiri among Presidents/Local Hosts/Scientific Secretary for 12th IBSW Athens 2027",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "ibsw-2027-elias-athanasopoulos-2",
+      "person_id": "elias-athanasopoulos",
+      "edition_id": "ibsw-2027",
+      "role": "organiser",
+      "talk_title": null,
+      "session_title": null,
+      "affiliation_as_printed": "Greece",
+      "status": "listed",
+      "confidence": "medium",
+      "source": {
+        "type": "official_other",
+        "url": "https://ibsw.it/",
+        "quote": "Homepage lists Elias Athanasopoulos among Presidents/Local Hosts/Scientific Secretary for 12th IBSW Athens 2027",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "ibsw-2027-michail-sorotos-3",
+      "person_id": "michail-sorotos",
+      "edition_id": "ibsw-2027",
+      "role": "organiser",
+      "talk_title": null,
+      "session_title": null,
+      "affiliation_as_printed": "Italy",
+      "status": "listed",
+      "confidence": "medium",
+      "source": {
+        "type": "official_other",
+        "url": "https://ibsw.it/",
+        "quote": "Homepage lists Michail Sorotos among Presidents/Local Hosts/Scientific Secretary for 12th IBSW Athens 2027",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "euraps-2027-pietro-berrino-1",
+      "person_id": "pietro-berrino",
+      "edition_id": "euraps-2027",
+      "role": "organiser",
+      "talk_title": null,
+      "session_title": null,
+      "affiliation_as_printed": "Italy",
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_other",
+        "url": "https://www.euraps.org/meetings/upcoming-meeting/letter-of-the-local-host/",
+        "quote": "Signed 'Pietro Berrino / EURAPS Local Host 2027'; welcome you to EURAPS 2027 in Genoa",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "euraps-2027-dietmar-ulrich-1",
+      "person_id": "dietmar-ulrich",
+      "edition_id": "euraps-2027",
+      "role": "organiser",
+      "talk_title": null,
+      "session_title": null,
+      "affiliation_as_printed": "Austria",
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_other",
+        "url": "https://www.euraps.org/presidents-letter/",
+        "quote": "Signed 'Dietmar Ulrich / President of EURAPS 2026-2027'; welcoming you to Genoa in 2027",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "euraps-2027-jan-jeroen-vranckx-1",
+      "person_id": "jan-jeroen-vranckx",
+      "edition_id": "euraps-2027",
+      "role": "organiser",
+      "talk_title": null,
+      "session_title": null,
+      "affiliation_as_printed": "Belgium",
+      "status": "listed",
+      "confidence": "medium",
+      "source": {
+        "type": "official_other",
+        "url": "https://www.euraps.org/council-and-committees/",
+        "quote": "Scientific Program Committee Chair / Secretary General: Jan Jeroen VRANCKX – Belgium",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "icoplast-2027-dirk-richter-1",
+      "person_id": "dirk-richter",
+      "edition_id": "icoplast-2027",
+      "role": "organiser",
+      "talk_title": null,
+      "session_title": null,
+      "affiliation_as_printed": "Germany",
+      "status": "listed",
+      "confidence": "medium",
+      "source": {
+        "type": "social",
+        "url": "https://www.instagram.com/p/DeHqAfWR6a_/",
+        "quote": "Dirk Richter, MD (President DGPRÄC, Germany)",
+        "checked_at": "2026-12-21",
+        "editor_approved": true
+      }
+    },
+    {
+      "id": "icoplast-2027-marcus-lehnhardt-1",
+      "person_id": "marcus-lehnhardt",
+      "edition_id": "icoplast-2027",
+      "role": "organiser",
+      "talk_title": null,
+      "session_title": null,
+      "affiliation_as_printed": "Germany",
+      "status": "listed",
+      "confidence": "medium",
+      "source": {
+        "type": "social",
+        "url": "https://www.instagram.com/p/DeHqAfWR6a_/",
+        "quote": "Marcus Lehnhardt, MD (Congress President DGPRÄC, Germany)",
+        "checked_at": "2026-12-21",
+        "editor_approved": true
+      }
+    },
+    {
+      "id": "icoplast-2027-eva-maria-baur-1",
+      "person_id": "eva-maria-baur",
+      "edition_id": "icoplast-2027",
+      "role": "organiser",
+      "talk_title": null,
+      "session_title": null,
+      "affiliation_as_printed": "Germany",
+      "status": "listed",
+      "confidence": "medium",
+      "source": {
+        "type": "social",
+        "url": "https://www.instagram.com/p/DeHqAfWR6a_/",
+        "quote": "Eva-Maria Baur, MD (President ICOPLAST 2025-2026, Congress President ICOPLAST, Germany)",
+        "checked_at": "2026-12-21",
+        "editor_approved": true
+      }
+    },
+    {
+      "id": "icoplast-2027-horacio-mayer-1",
+      "person_id": "horacio-mayer",
+      "edition_id": "icoplast-2027",
+      "role": "organiser",
+      "talk_title": null,
+      "session_title": null,
+      "affiliation_as_printed": "Argentina",
+      "status": "listed",
+      "confidence": "medium",
+      "source": {
+        "type": "social",
+        "url": "https://www.instagram.com/p/DeHqAfWR6a_/",
+        "quote": "Horacio Mayer, MD (ICOPLAST Education Committee Chair, Argentina)",
+        "checked_at": "2026-12-21",
+        "editor_approved": true
+      }
+    },
+    {
+      "id": "icoplast-2027-edward-chang-1",
+      "person_id": "edward-chang",
+      "edition_id": "icoplast-2027",
+      "role": "organiser",
+      "talk_title": null,
+      "session_title": null,
+      "affiliation_as_printed": "United States",
+      "status": "listed",
+      "confidence": "medium",
+      "source": {
+        "type": "social",
+        "url": "https://www.instagram.com/p/DeHqAfWR6a_/",
+        "quote": "Edward Chang, MD (ICOPLAST Education Committee Vice Chair, United States)",
+        "checked_at": "2026-12-21",
+        "editor_approved": true
+      }
+    },
+    {
+      "id": "wsrm-2027-bulent-sacak-1",
+      "person_id": "bulent-sacak",
+      "edition_id": "wsrm-2027",
+      "role": "chair",
+      "talk_title": null,
+      "session_title": null,
+      "affiliation_as_printed": "Türkiye",
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_other",
+        "url": "https://www.wsrm2027.org/committees/",
+        "quote": "Congress Chair / SAÇAK, Bülent",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "wsrm-2027-mehmet-armangil-1",
+      "person_id": "mehmet-armangil",
+      "edition_id": "wsrm-2027",
+      "role": "chair",
+      "talk_title": null,
+      "session_title": null,
+      "affiliation_as_printed": "Türkiye",
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_other",
+        "url": "https://www.wsrm2027.org/committees/",
+        "quote": "Scientific Committee / ARMANGİL, Mehmet / Chair",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "wsrm-2027-zeynep-akdeniz-dogan-1",
+      "person_id": "zeynep-akdeniz-dogan",
+      "edition_id": "wsrm-2027",
+      "role": "chair",
+      "talk_title": null,
+      "session_title": null,
+      "affiliation_as_printed": "Türkiye",
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_other",
+        "url": "https://www.wsrm2027.org/committees/",
+        "quote": "Scientific Committee / AKDENİZ DOĞAN, Zeynep / Co-chair",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "wsrm-2027-burak-ozkan-1",
+      "person_id": "burak-ozkan",
+      "edition_id": "wsrm-2027",
+      "role": "chair",
+      "talk_title": null,
+      "session_title": null,
+      "affiliation_as_printed": "Türkiye",
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_other",
+        "url": "https://www.wsrm2027.org/committees/",
+        "quote": "Web & Social Media Committee / ÖZKAN, Burak / Chair",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "wsrm-2027-asl-datl-1",
+      "person_id": "asl-datl",
+      "edition_id": "wsrm-2027",
+      "role": "faculty",
+      "talk_title": null,
+      "session_title": null,
+      "affiliation_as_printed": "Istinye University, İstanbul",
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_other",
+        "url": "https://www.wsrm2027.org/committees/",
+        "quote": "Basic Microsurgery Course Faculty: Dr. Aslı Datlı",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "wsrm-2027-joon-pio-hong-1",
+      "person_id": "joon-pio-hong",
+      "edition_id": "wsrm-2027",
+      "role": "faculty",
+      "talk_title": "IRM Imaging for Reconstructive Microsurgery course Coordinator",
+      "session_title": null,
+      "affiliation_as_printed": "Asan Medical Center, Seoul, Korea",
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_faculty",
+        "url": "https://www.wsrm2027.com/irm-imaging-for-reconstructive-microsurgery/",
+        "quote": "Joon-Pio Hong listed as IRM Imaging for Reconstructive Microsurgery course Coordinator",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "wsrm-2027-giuseppe-visconti-1",
+      "person_id": "giuseppe-visconti",
+      "edition_id": "wsrm-2027",
+      "role": "faculty",
+      "talk_title": "IRM Imaging for Reconstructive Microsurgery course Coordinator",
+      "session_title": null,
+      "affiliation_as_printed": "University Hospital Agostino Gemelli, Rome, Italy",
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_faculty",
+        "url": "https://www.wsrm2027.com/irm-imaging-for-reconstructive-microsurgery/",
+        "quote": "Giuseppe Visconti listed as IRM Imaging for Reconstructive Microsurgery course Coordinator",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "wsrm-2027-akitatsu-hayashi-1",
+      "person_id": "akitatsu-hayashi",
+      "edition_id": "wsrm-2027",
+      "role": "faculty",
+      "talk_title": "IRM Imaging for Reconstructive Microsurgery course Coordinator",
+      "session_title": null,
+      "affiliation_as_printed": "Kameda General Hospital, Japan",
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_faculty",
+        "url": "https://www.wsrm2027.com/irm-imaging-for-reconstructive-microsurgery/",
+        "quote": "Akitatsu Hayashi listed as IRM Imaging for Reconstructive Microsurgery course Coordinator",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "wsrm-2027-yelena-akelina-1",
+      "person_id": "yelena-akelina",
+      "edition_id": "wsrm-2027",
+      "role": "faculty",
+      "talk_title": "Basic Microsurgery Course Coordinator",
+      "session_title": null,
+      "affiliation_as_printed": "Columbia University, New York, USA",
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_faculty",
+        "url": "https://www.wsrm2027.com/basic-microsurgery-course/",
+        "quote": "Yelena Akelina listed as Basic Microsurgery Course Coordinator",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "wsrm-2027-omer-berkoz-1",
+      "person_id": "omer-berkoz",
+      "edition_id": "wsrm-2027",
+      "role": "faculty",
+      "talk_title": "Basic Microsurgery Course Coordinator",
+      "session_title": null,
+      "affiliation_as_printed": "Istanbul University, İstanbul, Türkiye",
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_faculty",
+        "url": "https://www.wsrm2027.com/basic-microsurgery-course/",
+        "quote": "Ömer Berköz listed as Basic Microsurgery Course Coordinator",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "wsrm-2027-georgios-pafitanis-1",
+      "person_id": "georgios-pafitanis",
+      "edition_id": "wsrm-2027",
+      "role": "faculty",
+      "talk_title": "Basic Microsurgery Course Faculty",
+      "session_title": null,
+      "affiliation_as_printed": "Barts Health and UCLH, London, United Kingdom",
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_faculty",
+        "url": "https://www.wsrm2027.com/basic-microsurgery-course/",
+        "quote": "Georgios Pafitanis listed as Basic Microsurgery Course Faculty",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "wsrm-2027-naomi-lammens-1",
+      "person_id": "naomi-lammens",
+      "edition_id": "wsrm-2027",
+      "role": "faculty",
+      "talk_title": "Basic Microsurgery Course Faculty",
+      "session_title": null,
+      "affiliation_as_printed": "Centre for Surgical Technologies, KU Leuven, Belgium",
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_faculty",
+        "url": "https://www.wsrm2027.com/basic-microsurgery-course/",
+        "quote": "Naomi Lammens listed as Basic Microsurgery Course Faculty",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "wsrm-2027-bilsev-ince-1",
+      "person_id": "bilsev-ince",
+      "edition_id": "wsrm-2027",
+      "role": "faculty",
+      "talk_title": "Basic Microsurgery Course Faculty",
+      "session_title": null,
+      "affiliation_as_printed": "Karşıyaka, İzmir, Türkiye",
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_faculty",
+        "url": "https://www.wsrm2027.com/basic-microsurgery-course/",
+        "quote": "Bilsev İnce listed as Basic Microsurgery Course Faculty",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "wsrm-2027-erol-kozanoglu-1",
+      "person_id": "erol-kozanoglu",
+      "edition_id": "wsrm-2027",
+      "role": "faculty",
+      "talk_title": "Basic Microsurgery Course Faculty",
+      "session_title": null,
+      "affiliation_as_printed": "Istanbul University, Istanbul Faculty of Medicine",
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_faculty",
+        "url": "https://www.wsrm2027.com/basic-microsurgery-course/",
+        "quote": "Erol Kozanoğlu listed as Basic Microsurgery Course Faculty",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "wsrm-2027-alexandru-nistor-1",
+      "person_id": "alexandru-nistor",
+      "edition_id": "wsrm-2027",
+      "role": "faculty",
+      "talk_title": "Basic Microsurgery Course Faculty",
+      "session_title": null,
+      "affiliation_as_printed": "UZ Brussel, Belgium",
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_faculty",
+        "url": "https://www.wsrm2027.com/basic-microsurgery-course/",
+        "quote": "Alexandru Nistor listed as Basic Microsurgery Course Faculty",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "wsrm-2027-chao-chen-1",
+      "person_id": "chao-chen",
+      "edition_id": "wsrm-2027",
+      "role": "faculty",
+      "talk_title": "Cadaveric Flap Dissection Course Coordinator",
+      "session_title": null,
+      "affiliation_as_printed": "Shandong Provincial Hospital, China",
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_faculty",
+        "url": "https://www.wsrm2027.com/cadaveric-flap-dissection-course/",
+        "quote": "Chao Chen listed as Cadaveric Flap Dissection Course Coordinator",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "wsrm-2027-ahmet-hamdi-sakarya-1",
+      "person_id": "ahmet-hamdi-sakarya",
+      "edition_id": "wsrm-2027",
+      "role": "faculty",
+      "talk_title": "Cadaveric Flap Dissection Course Coordinator",
+      "session_title": null,
+      "affiliation_as_printed": "Istanbul, Türkiye",
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_faculty",
+        "url": "https://www.wsrm2027.com/cadaveric-flap-dissection-course/",
+        "quote": "Ahmet Hamdi Sakarya listed as Cadaveric Flap Dissection Course Coordinator",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "wsrm-2027-zeng-tao-wang-1",
+      "person_id": "zeng-tao-wang",
+      "edition_id": "wsrm-2027",
+      "role": "faculty",
+      "talk_title": "Cadaveric Flap Dissection Course Coordinator",
+      "session_title": null,
+      "affiliation_as_printed": "Shandong Provincial Hospital, China",
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_faculty",
+        "url": "https://www.wsrm2027.com/cadaveric-flap-dissection-course/",
+        "quote": "Zeng Tao Wang listed as Cadaveric Flap Dissection Course Coordinator",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "wsrm-2027-dicle-aksoyler-1",
+      "person_id": "dicle-aksoyler",
+      "edition_id": "wsrm-2027",
+      "role": "faculty",
+      "talk_title": "Cadaveric Flap Dissection Course Faculty",
+      "session_title": null,
+      "affiliation_as_printed": "Türkiye",
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_faculty",
+        "url": "https://www.wsrm2027.com/cadaveric-flap-dissection-course/",
+        "quote": "Dicle Aksöyler listed as Cadaveric Flap Dissection Course Faculty",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "wsrm-2027-gokhan-sert-1",
+      "person_id": "gokhan-sert",
+      "edition_id": "wsrm-2027",
+      "role": "faculty",
+      "talk_title": "Cadaveric Flap Dissection Course Faculty",
+      "session_title": null,
+      "affiliation_as_printed": "Türkiye",
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_faculty",
+        "url": "https://www.wsrm2027.com/cadaveric-flap-dissection-course/",
+        "quote": "Gökhan Sert listed as Cadaveric Flap Dissection Course Faculty",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "wsrm-2027-ahmet-bicer-1",
+      "person_id": "ahmet-bicer",
+      "edition_id": "wsrm-2027",
+      "role": "faculty",
+      "talk_title": "Cadaveric Flap Dissection Course Faculty",
+      "session_title": null,
+      "affiliation_as_printed": "Türkiye",
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_faculty",
+        "url": "https://www.wsrm2027.com/cadaveric-flap-dissection-course/",
+        "quote": "Ahmet Biçer listed as Cadaveric Flap Dissection Course Faculty",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "wsrm-2027-juan-larsson-1",
+      "person_id": "juan-larsson",
+      "edition_id": "wsrm-2027",
+      "role": "faculty",
+      "talk_title": "Cadaveric Flap Dissection Course Faculty",
+      "session_title": null,
+      "affiliation_as_printed": "Argentina",
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_faculty",
+        "url": "https://www.wsrm2027.com/cadaveric-flap-dissection-course/",
+        "quote": "Juan Larsson listed as Cadaveric Flap Dissection Course Faculty",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "wsrm-2027-bassem-daniel-1",
+      "person_id": "bassem-daniel",
+      "edition_id": "wsrm-2027",
+      "role": "faculty",
+      "talk_title": "Cadaveric Flap Dissection Course Faculty",
+      "session_title": null,
+      "affiliation_as_printed": "Germany",
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_faculty",
+        "url": "https://www.wsrm2027.com/cadaveric-flap-dissection-course/",
+        "quote": "Bassem Daniel listed as Cadaveric Flap Dissection Course Faculty",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "wsrm-2027-burak-yasar-1",
+      "person_id": "burak-yasar",
+      "edition_id": "wsrm-2027",
+      "role": "faculty",
+      "talk_title": "Cadaveric Flap Dissection Course Faculty",
+      "session_title": null,
+      "affiliation_as_printed": "Türkiye",
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_faculty",
+        "url": "https://www.wsrm2027.com/cadaveric-flap-dissection-course/",
+        "quote": "Burak Yaşar listed as Cadaveric Flap Dissection Course Faculty",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "wsrm-2027-fatih-kabakas-1",
+      "person_id": "fatih-kabakas",
+      "edition_id": "wsrm-2027",
+      "role": "faculty",
+      "talk_title": "International Symposium on Microsurgery Coordinator",
+      "session_title": null,
+      "affiliation_as_printed": "Özel Gebze Medicalpark Hospital, Kocaeli, Türkiye",
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_faculty",
+        "url": "https://www.wsrm2027.com/international-symposium/",
+        "quote": "Fatih Kabakaş listed as International Symposium on Microsurgery Coordinator",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "wsrm-2027-pierluigi-tos-1",
+      "person_id": "pierluigi-tos",
+      "edition_id": "wsrm-2027",
+      "role": "faculty",
+      "talk_title": "International Symposium on Microsurgery Coordinator",
+      "session_title": null,
+      "affiliation_as_printed": "Gaetano Pini – CTO Hospital, Milan, Italy",
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_faculty",
+        "url": "https://www.wsrm2027.com/international-symposium/",
+        "quote": "Pierluigi Tos listed as International Symposium on Microsurgery Coordinator",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "wsrm-2027-hari-venkatramani-1",
+      "person_id": "hari-venkatramani",
+      "edition_id": "wsrm-2027",
+      "role": "faculty",
+      "talk_title": "International Symposium on Microsurgery Faculty",
+      "session_title": null,
+      "affiliation_as_printed": "Ganga Hospital, Coimbatore, India",
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_faculty",
+        "url": "https://www.wsrm2027.com/international-symposium/",
+        "quote": "Hari Venkatramani listed as International Symposium on Microsurgery Faculty",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "wsrm-2027-xin-wang-1",
+      "person_id": "xin-wang",
+      "edition_id": "wsrm-2027",
+      "role": "faculty",
+      "talk_title": "International Symposium on Microsurgery Faculty",
+      "session_title": null,
+      "affiliation_as_printed": "Ningbo No. 6 Hospital, Ningbo, China",
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_faculty",
+        "url": "https://www.wsrm2027.com/international-symposium/",
+        "quote": "Xin Wang listed as International Symposium on Microsurgery Faculty",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "wsrm-2027-bauback-safa-1",
+      "person_id": "bauback-safa",
+      "edition_id": "wsrm-2027",
+      "role": "faculty",
+      "talk_title": "International Symposium on Microsurgery Faculty",
+      "session_title": null,
+      "affiliation_as_printed": null,
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_faculty",
+        "url": "https://www.wsrm2027.com/international-symposium/",
+        "quote": "Bauback Safa listed as International Symposium on Microsurgery Faculty",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "wsrm-2027-dominic-power-1",
+      "person_id": "dominic-power",
+      "edition_id": "wsrm-2027",
+      "role": "faculty",
+      "talk_title": "International Symposium on Microsurgery Faculty",
+      "session_title": null,
+      "affiliation_as_printed": "Queen Elizabeth Hospital, University Hospitals Birmingham, UK",
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_faculty",
+        "url": "https://www.wsrm2027.com/international-symposium/",
+        "quote": "Dominic Power listed as International Symposium on Microsurgery Faculty",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "wsrm-2027-jane-shen-1",
+      "person_id": "jane-shen",
+      "edition_id": "wsrm-2027",
+      "role": "faculty",
+      "talk_title": "International Symposium on Microsurgery Faculty",
+      "session_title": null,
+      "affiliation_as_printed": "Children's Hospital of Soochow University, Suzhou, China",
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_faculty",
+        "url": "https://www.wsrm2027.com/international-symposium/",
+        "quote": "Jane Shen listed as International Symposium on Microsurgery Faculty",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "wsrm-2027-liu-lingfeng-1",
+      "person_id": "liu-lingfeng",
+      "edition_id": "wsrm-2027",
+      "role": "faculty",
+      "talk_title": "International Symposium on Microsurgery Faculty",
+      "session_title": null,
+      "affiliation_as_printed": null,
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_faculty",
+        "url": "https://www.wsrm2027.com/international-symposium/",
+        "quote": "Liu Lingfeng listed as International Symposium on Microsurgery Faculty",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "wsrm-2027-omer-ozkan-1",
+      "person_id": "omer-ozkan",
+      "edition_id": "wsrm-2027",
+      "role": "faculty",
+      "talk_title": "International Symposium on Microsurgery Faculty",
+      "session_title": null,
+      "affiliation_as_printed": null,
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_faculty",
+        "url": "https://www.wsrm2027.com/international-symposium/",
+        "quote": "Ömer Özkan listed as International Symposium on Microsurgery Faculty",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "wsrm-2027-pedro-cavadas-1",
+      "person_id": "pedro-cavadas",
+      "edition_id": "wsrm-2027",
+      "role": "faculty",
+      "talk_title": "International Symposium on Microsurgery Faculty",
+      "session_title": null,
+      "affiliation_as_printed": "Clínica Cavadas, Valencia, Spain",
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_faculty",
+        "url": "https://www.wsrm2027.com/international-symposium/",
+        "quote": "Pedro Cavadas listed as International Symposium on Microsurgery Faculty",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "wsrm-2027-roberto-adani-1",
+      "person_id": "roberto-adani",
+      "edition_id": "wsrm-2027",
+      "role": "faculty",
+      "talk_title": "International Symposium on Microsurgery Faculty",
+      "session_title": null,
+      "affiliation_as_printed": null,
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_faculty",
+        "url": "https://www.wsrm2027.com/international-symposium/",
+        "quote": "Roberto Adani listed as International Symposium on Microsurgery Faculty",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "wsrm-2027-scott-levin-1",
+      "person_id": "scott-levin",
+      "edition_id": "wsrm-2027",
+      "role": "faculty",
+      "talk_title": "International Symposium on Microsurgery Faculty",
+      "session_title": null,
+      "affiliation_as_printed": "University of Pennsylvania, Philadelphia, USA",
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_faculty",
+        "url": "https://www.wsrm2027.com/international-symposium/",
+        "quote": "Scott Levin listed as International Symposium on Microsurgery Faculty",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "wsrm-2027-mehmet-bayramicli-1",
+      "person_id": "mehmet-bayramicli",
+      "edition_id": "wsrm-2027",
+      "role": "faculty",
+      "talk_title": "Multidisciplinary Symposium on Gender Affirming Surgery Coordinator",
+      "session_title": null,
+      "affiliation_as_printed": "Marmara University School of Medicine, Istanbul",
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_faculty",
+        "url": "https://www.wsrm2027.com/multidisciplinary-symposium-on-gender-affirming-surgery/",
+        "quote": "Mehmet Bayramiçli listed as Multidisciplinary Symposium on Gender Affirming Surgery Coordinator",
+        "checked_at": "2026-12-21"
+      }
+    },
+    {
+      "id": "wsrm-2027-gabriel-del-corral-1",
+      "person_id": "gabriel-del-corral",
+      "edition_id": "wsrm-2027",
+      "role": "faculty",
+      "talk_title": "Multidisciplinary Symposium on Gender Affirming Surgery Coordinator",
+      "session_title": null,
+      "affiliation_as_printed": "MedStar Georgetown University Medical Center, USA",
+      "status": "listed",
+      "confidence": "high",
+      "source": {
+        "type": "official_faculty",
+        "url": "https://www.wsrm2027.com/multidisciplinary-symposium-on-gender-affirming-surgery/",
+        "quote": "Gabriel Del Corral listed as Multidisciplinary Symposium on Gender Affirming Surgery Coordinator",
+        "checked_at": "2026-12-21"
+      }
+    }
+  ],
+  "coverage": [
+    {
+      "edition_id": "icals-2027",
+      "status": "faculty_only",
+      "checked_at": "2026-12-21",
+      "checked_urls": [
+        "https://www.icals2027.com/",
+        "https://www.microchirurgia.org/wp-content/uploads/2026/04/Brochure-iCALS2027.pdf"
+      ],
+      "note": "Programme/faculty not published; only Chairman + 2 Co-Chairmen named. Count is chairs only, partial by design."
+    },
+    {
+      "edition_id": "barcelona-breast-meeting-2027",
+      "status": "faculty_only",
+      "checked_at": "2026-12-21",
+      "checked_urls": [
+        "https://bbm.cat/",
+        "https://bbm.cat/bbm-streaming/",
+        "https://bbm.cat/about/"
+      ],
+      "note": "2027 programme/faculty not published; only 2 Co-Chairmen named. Past-edition faculty excluded, not substituted."
+    },
+    {
+      "edition_id": "dusseldorf-breast-meeting-2027",
+      "status": "published",
+      "checked_at": "2026-12-21",
+      "checked_urls": [
+        "https://dusseldorf-breast-meeting.com/en/call-for-abstracts",
+        "https://www.dusseldorf-breast-meeting.com/en/program",
+        "https://www.dusseldorf-breast-meeting.com/en/about-dbm"
+      ],
+      "note": "Faculty published in full (official count 73, extracted 73 incl. chair/scientific committee; 9 social-only, editor-approved and labelled). Programme talk titles published without named speakers, so talks are mostly unlinked. Abstract presenters not yet known."
+    },
+    {
+      "edition_id": "ibsw-2027",
+      "status": "faculty_only",
+      "checked_at": "2026-12-21",
+      "checked_urls": [
+        "https://ibsw.it/",
+        "https://ibsw.it/faculty/",
+        "https://ibsw.it/program/"
+      ],
+      "note": "Faculty page carries timed talks 23-24 Apr 2027 (47 faculty); programme page still shows 2026 edition and was not used. Stale faculty-page header names excluded pending editor verification. Organiser roles from homepage, medium confidence."
+    },
+    {
+      "edition_id": "euraps-2027",
+      "status": "faculty_only",
+      "checked_at": "2026-12-21",
+      "checked_urls": [
+        "https://www.euraps.org/meetings/upcoming-meeting/",
+        "https://www.euraps.org/meetings/upcoming-meeting/letter-of-the-local-host/",
+        "https://www.euraps.org/presidents-letter/"
+      ],
+      "note": "Programme/faculty not published (official post 2026-12-17: full program coming soon). 0 presenters; 3 edition-linked organisers listed. Society committees excluded."
+    },
+    {
+      "edition_id": "wsrm-2027",
+      "status": "faculty_only",
+      "checked_at": "2026-12-21",
+      "checked_urls": [
+        "https://www.wsrm2027.com/",
+        "https://www.wsrm2027.org/committees/",
+        "https://www.wsrm2027.com/istanbul-call-for-faculty-recruit/",
+        "https://www.wsrm2027.com/international-symposium/",
+        "https://www.wsrm2027.com/basic-microsurgery-course/",
+        "https://www.wsrm2027.com/cadaveric-flap-dissection-course/",
+        "https://www.wsrm2027.com/irm-imaging-for-reconstructive-microsurgery/"
+      ],
+      "note": "Main-congress programme/faculty not published (call for faculty open). Published: chairs + satellite course/symposium faculty. The 100-person committee list was extracted in research but is not published here as presenters: committee membership does not confirm presenting."
+    },
+    {
+      "edition_id": "icoplast-2027",
+      "status": "faculty_only",
+      "checked_at": "2026-12-21",
+      "checked_urls": [
+        "https://icoplast.org/congress/",
+        "https://www.icoplast-dgpraec-2027.com/invited-faculty/",
+        "https://www.icoplast-dgpraec-2027.com/program-at-a-glance/"
+      ],
+      "note": "PARTIAL: official Invited Faculty page exists (~58 entries) but names are not text-extractable (cards/images/JS); live-browser visual extraction required. Only 5 organisers from official social graphics listed, editor-approved and labelled. Do not treat as the faculty list."
+    },
+    {
+      "edition_id": "eba-2027",
+      "status": "not_published",
+      "checked_at": "2026-12-21",
+      "checked_urls": [
+        "https://www.euroburn.org/event/22nd-eba-congress/",
+        "https://www.euroburn.org/news/eba-newsletter-december-2026/",
+        "https://www.ebacongress.org/",
+        "https://www.ebacongress.org/abstract-submission/"
+      ],
+      "note": "No programme/faculty/speakers published for 22nd Congress (save-the-date; abstracts open 11 Jan 2027). Count 0; 2025 faculty not substituted."
+    }
+  ]
+}
