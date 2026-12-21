@@ -1,6 +1,6 @@
 # ConferenceHub: plan, beslutninger og status
 
-Opdateret 23. november 2026.
+Opdateret 21. december 2026.
 
 - Opgaver og ansvarlige: Asana-projektet [ConferenceHub](https://app.asana.com/1/1199525921817881/project/1220566207179174)
 - Fuld plan for version 1: [plandokument](https://claude.ai/artifact/DdEGUCu7NkkLsE1WwgLfk7)
@@ -79,7 +79,7 @@ Alle regler håndhæves i databasen med rækkesikkerhed (RLS), ikke kun på side
 | Fase 1: læsbar side | Online |
 | Fase 2: overvågning (html, pdf) | Ugentlig fra 16. nov.; køres lokalt indtil redaktøren er planlagt |
 | Fase 2: redaktørens kontrol og godkendelsesliste | Bygget og testet lokalt 16. nov. |
-| Fase 2: redaktøren som planlagt opgave, seriesider, browserhentning | Mangler |
+| Fase 2: redaktøren som planlagt opgave, seriesider, browserhentning | Seriesider konfigureret (11 nye seriesider plus de 8 eksisterende overvågningssider); første kørsel 30. nov. gav 18 basislinjer, 1 robots-blokeret side og 0 hentefejl. Redaktørens gennemgang af basislinje og forslag samt køreplan og browserhentning mangler |
 | Fase 3 beta: login, grupper, deltagelse, Vis aktivitet, forslag | Google er slået fra i Supabase. Der var ingen registrerede konti ved kontrollen 27. nov. |
 | Privatlivsside og "slet min konto" | I gang på `test` |
 | Mail-login, personligt kalenderfeed, admin-side | Mangler |
@@ -97,3 +97,7 @@ Alle regler håndhæves i databasen med rækkesikkerhed (RLS), ikke kun på side
 ## Godkendelseskø: afgrænset kladde 28. november
 
 - Offline forslagstriage er implementeret på `chatgpt/suggestion-triage-20261128`: dubletindikatorer, adresseflag og krav om manuel gennemgang. Se [triagekontrakt og resterende sikkerhedskrav](SUGGESTION_TRIAGE.md). 20 syntetiske tests bestået; ingen live brugerdata eller udgivelse. Fuld uafhængig gennemgang og live kø mangler. Ingen aktivering før sikkerhedsgennemgang.
+
+## Seriesider: status 21. december 2026
+
+Overvågningslisten indeholder 11 `kind: "series"`-sider (alle 10 serier uden kommende udgave pr. 28. november 2026 plus EBA) ud over de 8 eksisterende udgave-specifikke sider; se proceduren i [EDITOR.md](EDITOR.md). Første kørsel 30. november 2026 dannede 18 basislinjer, sprang 1 robots-blokeret side over og gav 0 hentefejl og 0 falske ændringsforslag. Nye udgaver venter fortsat altid på godkendelse; de dokumenterede ASPS-, IFSO- og WSLS-2027-spor i EDITOR.md er kun spor, indtil redaktøren har kontrolleret de officielle sider og oprettet forslag efter den normale godkendelsesprocedure. Ingen konferencedatoer er ændret. Asana: [Overvågning: seriesider for næste udgave](https://app.asana.com/1/1199525921817881/project/1220566207179174/task/1220566157074873).
