@@ -100,7 +100,7 @@ BEGIN
       OR ((item->>'field') = 'venue' AND item->>'value' IS NOT NULL AND (item->>'value') !~ '[^[:space:]]')
       OR jsonb_typeof(item->'source_url') IS DISTINCT FROM 'string'
       OR length(item->>'source_url') > 2048
-      OR (item->>'source_url') !~* '^https://([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]([a-z0-9-]{0,61}[a-z0-9])?([/?#][^[:space:][:cntrl:]]*)?$'
+      OR (item->>'source_url') !~* '^https://([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]([a-z0-9-]{0,61}[a-z0-9])?([/?#][^\u0001-\u0020\u007f-\u00a0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000\ufeff]*)?$'
       OR jsonb_typeof(item->'quote') IS DISTINCT FROM 'string'
       OR length(item->>'quote') NOT BETWEEN 1 AND 4000
       OR (item->>'quote') !~ '[^[:space:]]'

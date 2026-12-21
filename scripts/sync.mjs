@@ -92,7 +92,7 @@ export function validateEvidenceSnapshot(raw, editionIds = null) {
     const prefix = `https://${source.hostname}`;
     const raw = item.source_url.toLowerCase();
     if (source.protocol !== 'https:' || source.username || source.password || source.port ||
-      !PLAIN_HOST.test(source.hostname) || /[\s\u0000-\u001f\u007f]/.test(item.source_url) ||
+      !PLAIN_HOST.test(source.hostname) || /[\u0000-\u0020\u007f-\u00a0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000\ufeff]/.test(item.source_url) ||
       !raw.startsWith(prefix) || !/^([/?#]|$)/.test(raw.slice(prefix.length))) {
       throw new Error(`Invalid evidence source URL in row ${index + 1}`);
     }
