@@ -179,3 +179,5 @@ fieldset.panel legend + * { clear: both; }
 .filters select, .filters input[type="date"] { font: inherit; font-size: 1rem; min-height: 2.5rem;
   padding: .3rem .6rem; border: 1px solid var(--line, #ccc); border-radius: .5rem; background: inherit; color: inherit; }
 .filters label.check { display: flex; align-items: center; gap: .45rem; min-height: 2.5rem; }
+.filters label.check:has(input:disabled) { opacity: .55; }
+.filters .range-note { align-self: center; font-size: .875rem; }
