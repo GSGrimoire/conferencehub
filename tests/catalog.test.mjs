@@ -68,3 +68,26 @@ test("malformed conference links leave the catalogue usable", () => {
   location.hash = "#e-%E0%A4%A";
   assert.doesNotThrow(openFromHash);
 });
+
+test("Danish spellings without special letters find the conference", () => {
+  const { state, matches } = setup();
+  const danish = { ...event, name: "Nordisk møde", venue: "København og Århus" };
+  for (const q of ["Koebenhavn", "Kobenhavn", "København", "Aarhus", "Arhus", "Århus", "moede", "mode"]) {
+    state.q = q;
+    assert.equal(matches(danish), true, q);
+  }
+  state.q = "Odense";
+  assert.equal(matches(danish), false);
+});
+
+test("the date line shows start and end sources, and one quote only once", () => {
+  const { state, row } = setup();
+  const withEnd = { ...event, end: "2026-12-12" };
+  state.evidence["meeting|start"] = { quote: "Opens 10 December", source_url: "https://example.org/a" };
+  state.evidence["meeting|end"] = { quote: "Closes 12 December", source_url: "https://example.org/b" };
+  const both = row(withEnd);
+  assert.match(both, /Opens 10 December/);
+  assert.match(both, /Closes 12 December/);
+  state.evidence["meeting|end"] = { quote: "Opens 10 December", source_url: "https://example.org/a" };
+  assert.equal(row(withEnd).match(/Opens 10 December/g).length, 1);
+});
