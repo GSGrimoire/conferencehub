@@ -58,7 +58,56 @@ function inDays(n) {
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
 // ---------- tilstand ----------
-const state = { editions: [], series: {}, evidence: {}, topic: "all", q: "", today: todayDay() };
+// Nye filteretiketter på da+en. Resten af siden er endnu kun dansk på test;
+// sprog vælges med ?lang=en eller sidens lang-attribut, standard dansk.
+const STRINGS = {
+  da: {
+    search: "Søg",
+    searchPlaceholder: "Fx DSPR, Barcelona, mikrokirurgi",
+    filtersAria: "Flere filtre",
+    area: "Område",
+    from: "Fra",
+    to: "Til",
+    price: "Maks. pris",
+    unknownPrice: "Vis også uden kendt pris",
+    soon: "Frist inden for 6 uger",
+    rangeInvalid: "Fra-datoen er efter til-datoen, så ingen konferencer vises. Ret perioden.",
+    priceLabel: "Pris",
+    priceSource: "kilde",
+    priceDeadline: "frist",
+    priceTiers: "takster",
+    priceNotPublished: "Endnu ikke offentliggjort",
+    priceNotConfirmed: "Ikke bekræftet på arrangørens side",
+    areas: ["Alle områder", "Danmark", "Norden (uden DK)", "Europa (uden Norden)", "Uden for Europa", "Sted ukendt"],
+    prices: ["Alle priser", "Op til 500 EUR", "Op til 750 EUR", "Op til 1.000 EUR", "Op til 1.500 EUR"]
+  },
+  en: {
+    search: "Search",
+    searchPlaceholder: "E.g. DSPR, Barcelona, microsurgery",
+    filtersAria: "More filters",
+    area: "Area",
+    from: "From",
+    to: "To",
+    price: "Max. price",
+    unknownPrice: "Also show without a known price",
+    soon: "Deadline within 6 weeks",
+    rangeInvalid: "The from date is after the to date, so no conferences are shown. Fix the range.",
+    priceLabel: "Price",
+    priceSource: "source",
+    priceDeadline: "deadline",
+    priceTiers: "rates",
+    priceNotPublished: "Not yet published",
+    priceNotConfirmed: "Not confirmed on the organiser's page",
+    areas: ["All areas", "Denmark", "Nordics (excl. DK)", "Europe (excl. Nordics)", "Outside Europe", "Venue unknown"],
+    prices: ["All prices", "Up to EUR 500", "Up to EUR 750", "Up to EUR 1,000", "Up to EUR 1,500"]
+  },
+};
+// ?lang=da/en vinder altid; ellers sidens lang-attribut, standard dansk.
+const LANG_PARAM = new URLSearchParams(location.search).get("lang");
+const LANG = LANG_PARAM === "en" || LANG_PARAM === "da" ? LANG_PARAM
+  : document.documentElement.lang === "en" ? "en" : "da";
+const state = { editions: [], series: {}, evidence: {}, topic: "all", q: "", today: todayDay(),
+  filters: { area: "all", from: null, to: null, maxPrice: null, includeUnknownPrice: true, deadlineSoon: false } };
 window.CH = { state, dayOf, fmtRange, esc };
 
 function nextDeadline(e) {
@@ -72,6 +121,13 @@ function nextDeadline(e) {
 }
 function matches(e) {
   if (state.topic !== "all" && !(TOPIC_MAP[e.topic] || []).includes(state.topic)) return false;
+  const f = state.filters;
+  const filtersActive = f.area !== "all" || f.from || f.to || f.maxPrice != null || f.deadlineSoon;
+  // Fejl lukket, ikke åbent: er filterlogikken ikke indlæst, må et aktivt
+  // filter ikke ignoreres i stilhed.
+  if (filtersActive && !window.CHFilters) return false;
+  if (window.CHFilters && !CHFilters.passes(e, state.filters,
+    { today: state.today, soonDays: SOON_DAYS, deadlineFields: DEADLINES.map(([f]) => f) })) return false;
   if (!state.q) return true;
   const s = state.series[e.series] || {};
   const hay = [e.name, e.venue, e.topic, s.name, s.short_name].join(" ").toLowerCase();
@@ -163,12 +219,13 @@ function row(e) {
     } else if (note) dl.push([label, esc(note)]);
   }
   if (e.prices) {
+    const t = STRINGS[LANG];
     const cur = currentPriceTier(e);
-    const srcLink = ` <a class="src" href="${esc(e.prices.source_url)}" rel="noopener">kilde</a>`;
+    const srcLink = ` <a class="src" href="${esc(e.prices.source_url)}" rel="noopener">${t.priceSource}</a>`;
     if (e.prices.status === "published" && cur) {
-      dl.push(["Pris", `${cur.amount} ${esc(cur.currency)} (${esc(cur.label)}${cur.deadline ? ", frist " + fmtDate(cur.deadline) : ""}; ${e.prices.tiers.length} takster)${srcLink}`]);
-    } else if (e.prices.status === "not_published") dl.push(["Pris", `Endnu ikke offentliggjort${srcLink}`]);
-    else dl.push(["Pris", `Ikke bekræftet på arrangørens side${srcLink}`]);
+      dl.push([t.priceLabel, `${cur.amount} ${esc(cur.currency)} (${esc(cur.label)}${cur.deadline ? ", " + t.priceDeadline + " " + fmtDate(cur.deadline) : ""}; ${e.prices.tiers.length} ${t.priceTiers})${srcLink}`]);
+    } else if (e.prices.status === "not_published") dl.push([t.priceLabel, `${t.priceNotPublished}${srcLink}`]);
+    else dl.push([t.priceLabel, `${t.priceNotConfirmed}${srcLink}`]);
   }
   if (e.note) dl.push(["Note", esc(e.note)]);
   const links = (e.links || []).map((l) => `<a href="${esc(l.url)}" rel="noopener">${esc(l.label)}</a>`).join("");
@@ -271,6 +328,47 @@ function renderChips() {
   };
 }
 document.getElementById("q").addEventListener("input", (ev) => { state.q = ev.target.value.trim(); render(); });
+
+// ---------- ekstra filtre (område, periode, pris, frist snart) ----------
+function initFilters() {
+  const t = STRINGS[LANG];
+  const set = (id, text) => { const el = document.getElementById(id); if (el) el.textContent = text; };
+  set("lbl-search", t.search); set("lbl-area", t.area); set("lbl-from", t.from); set("lbl-to", t.to);
+  set("lbl-price", t.price); set("lbl-unknown-price", t.unknownPrice); set("lbl-soon", t.soon);
+  const filtersEl = document.getElementById("filters");
+  if (filtersEl) filtersEl.setAttribute("aria-label", t.filtersAria);
+  const q = document.getElementById("q");
+  if (q) q.setAttribute("placeholder", t.searchPlaceholder);
+  document.querySelectorAll("#f-area option").forEach((o, i) => { o.textContent = t.areas[i]; });
+  document.querySelectorAll("#f-price option").forEach((o, i) => { o.textContent = t.prices[i]; });
+  // "Vis også uden kendt pris" giver kun mening med en valgt maks. pris;
+  // uden prisvalg er den deaktiveret i stedet for en stille no-op.
+  const syncUnknownPrice = () => {
+    const el = document.getElementById("f-unknown-price");
+    if (el) el.disabled = state.filters.maxPrice == null;
+  };
+  const syncRangeNote = () => {
+    const el = document.getElementById("f-range-note");
+    if (!el) return;
+    const { from, to } = state.filters;
+    const invalid = Boolean(from && to && from > to);
+    el.hidden = !invalid;
+    el.textContent = invalid ? t.rangeInvalid : "";
+  };
+  const on = (id, fn) => {
+    const el = document.getElementById(id);
+    if (el) el.addEventListener("change", (ev) => { fn(ev.target); render(); });
+  };
+  on("f-area", (el) => { state.filters.area = el.value; });
+  on("f-from", (el) => { state.filters.from = el.value || null; syncRangeNote(); });
+  on("f-to", (el) => { state.filters.to = el.value || null; syncRangeNote(); });
+  on("f-price", (el) => { state.filters.maxPrice = el.value ? Number(el.value) : null; syncUnknownPrice(); });
+  on("f-unknown-price", (el) => { state.filters.includeUnknownPrice = el.checked; });
+  on("f-soon", (el) => { state.filters.deadlineSoon = el.checked; });
+  syncUnknownPrice();
+  syncRangeNote();
+}
+initFilters();
 
 // Et link til en konference (#e-id) åbner rækken.
 function openFromHash() {
