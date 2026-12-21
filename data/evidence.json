@@ -110,5 +110,29 @@
     "source_url": "https://dusseldorf-breast-meeting.com/en/book",
     "quote": "Early registration until January 15, 2027",
     "fetched_at": "2026-11-16"
+  },
+  {
+    "edition_id": "eba-2027",
+    "field": "venue",
+    "value": "University of Antwerp",
+    "source_url": "https://www.ebacongress.org/",
+    "quote": "Venue University of Antwerp",
+    "fetched_at": "2026-12-21"
+  },
+  {
+    "edition_id": "eba-2027",
+    "field": "abstract_deadline",
+    "value": "2027-04-01",
+    "source_url": "https://www.ebacongress.org/abstract-submission/",
+    "quote": "Deadline abstract submission: 1 April, 2027 (23:59 CET)",
+    "fetched_at": "2026-12-21"
+  },
+  {
+    "edition_id": "euraps-2027",
+    "field": "early_bird_deadline",
+    "value": "2027-03-21",
+    "source_url": "https://www.euraps.org/meetings/upcoming-meeting/registration-fees/",
+    "quote": "Early 21.03.2027",
+    "fetched_at": "2026-12-21"
   }
 ]

@@ -46,5 +46,41 @@
     "edition_id": "eba-2027",
     "kind": "main",
     "mode": "html"
+  },
+  {
+    "url": "https://www.ebacongress.org/abstract-submission/",
+    "edition_id": "eba-2027",
+    "kind": "main",
+    "mode": "html"
+  },
+  {
+    "url": "https://www.euraps.org/meetings/upcoming-meeting/registration-fees/",
+    "edition_id": "euraps-2027",
+    "kind": "main",
+    "mode": "html"
+  },
+  {
+    "url": "https://www.wsrm2027.com/abstracts/",
+    "edition_id": "wsrm-2027",
+    "kind": "main",
+    "mode": "html"
+  },
+  {
+    "url": "https://www.wsrm2027.com/registration/",
+    "edition_id": "wsrm-2027",
+    "kind": "main",
+    "mode": "html"
+  },
+  {
+    "url": "https://www.icoplast-dgpraec-2027.com/venue-travel/",
+    "edition_id": "icoplast-2027",
+    "kind": "main",
+    "mode": "html"
+  },
+  {
+    "url": "https://ibsw.it/registration/",
+    "edition_id": "ibsw-2027",
+    "kind": "main",
+    "mode": "html"
   }
 ]
