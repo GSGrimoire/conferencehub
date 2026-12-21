@@ -444,7 +444,7 @@
       "status": "published",
       "checked_at": "2026-12-21",
       "source_url": "https://www.euraps.org/meetings/upcoming-meeting/registration-fees/",
-      "note": "EURAPS Meeting only table. The combined EURAPS + Research Council table on the same page is not included. Column dates are read as the deadline for that rate; payment must be received before the stated date.",
+      "note": "EURAPS Meeting only table. The combined EURAPS + Research Council table on the same page is not included. Column dates are read as the deadline for that rate; payment must be received before the stated date. The reduced-country and accompanying-person rates appear only in the Early column with the other columns blank, so no phase or deadline is recorded for them (phase/deadline null) rather than asserting they are early-only.",
       "tiers": [
         {
           "kind": "member",
@@ -641,11 +641,11 @@
         },
         {
           "kind": "other",
-          "phase": "early",
+          "phase": null,
           "label": "Non Member from North Macedonia, Bosnia, Ukraine, Serbia, and Albania (social events included)",
           "amount": 620,
           "currency": "EUR",
-          "deadline": "2027-03-21",
+          "deadline": null,
           "includes": "Admittance to scientific sessions and exhibition area, congress bag, certificate of attendance, luncheons and coffee breaks, admittance to the EURAPS welcome reception, social dinner and farewell dinner.",
           "source_url": "https://www.euraps.org/meetings/upcoming-meeting/registration-fees/",
           "quote": "Non Member from North Macedonia, Bosnia, Ukraine, Serbia, and Albania (social events included) | € 620.00",
@@ -653,23 +653,23 @@
         },
         {
           "kind": "other",
-          "phase": "early",
+          "phase": null,
           "label": "Non Member from North Macedonia, Bosnia, Ukraine, Serbia, and Albania (social events excluded)",
           "amount": 350,
           "currency": "EUR",
-          "deadline": "2027-03-21",
-          "includes": null,
+          "deadline": null,
+          "includes": "Admittance to scientific sessions and exhibition area, congress bag, certificate of attendance, luncheons and coffee breaks (social events excluded).",
           "source_url": "https://www.euraps.org/meetings/upcoming-meeting/registration-fees/",
           "quote": "Non Member from North Macedonia, Bosnia, Ukraine, Serbia, and Albania (social events excluded) | € 350.00",
           "last_verified": "2026-12-21"
         },
         {
           "kind": "other",
-          "phase": "early",
+          "phase": null,
           "label": "Accompanying person(s) only Social Programme",
           "amount": 400,
           "currency": "EUR",
-          "deadline": "2027-03-21",
+          "deadline": null,
           "includes": "Admittance to the EURAPS welcome reception, social dinner and farewell dinner.",
           "source_url": "https://www.euraps.org/meetings/upcoming-meeting/registration-fees/",
           "quote": "Accompanying person(s) only Social Programme | € 400.00",
@@ -707,7 +707,7 @@
       "note": "Member discounts are mentioned on the page but no discounted amounts are published there, so no member tier is recorded. Regular fee has no published end date.",
       "tiers": [
         {
-          "kind": "early",
+          "kind": "regular",
           "phase": "early",
           "label": "Physician",
           "amount": 875,

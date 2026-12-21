@@ -48,8 +48,13 @@ Hver kommende udgave har `prices: { status, checked_at, source_url, note, tiers 
 (arrangøren har endnu ikke offentliggjort priser) eller `unknown` (tjekket, men
 beløb kunne ikke bekræftes på arrangørens egen side, fx kun i en booking-widget
 eller på sociale medier). Gæt aldrig et tal, og før aldrig forrige udgaves priser
-videre. Hver takst har `kind` (early/regular/member/student/other), `phase`
-(early/standard/late/on_site), arrangørens egen `label`, `amount`, `currency`,
-`deadline`, `includes`, `source_url`, ordret `quote` og `last_verified`. Præcis
-én takst pr. published udgave markeres `representative` (billigste almindeligt
-tilgængelige deltagertakst); den bruges til prisfilter og sammenligning.
+videre. Hver takst har `kind` (deltagerkategori: regular/member/student/other;
+aldrig "early" — fasen bæres af `phase`), `phase`
+(early/standard/late/on_site, eller null når arrangøren ikke knytter taksten
+til en fase; så er `deadline` også null, og tvetydigheden noteres i `note`),
+arrangørens egen `label`, `amount`, `currency`, `deadline`, `includes`,
+`source_url`, ordret `quote` og `last_verified`. Præcis én takst pr. published
+udgave markeres `representative` (billigste almindeligt tilgængelige
+deltagertakst); dens kategori bruges til prisfilter, prisvisning og
+sammenligning, altid med den fase, der gælder i dag, så en udløbet
+early-bird-pris ikke vises eller filtreres på, som om den stadig gjaldt.

@@ -116,6 +116,29 @@ function renderStrip() {
     <div class="today" style="left:${pct(state.today).toFixed(2)}%" aria-hidden="true"><span>I dag</span></div>`;
 }
 
+
+// Aktuel takst i representative-kategorien (kind+label+valuta): tidligste
+// fase, hvis frist ikke er passeret; ellers seneste fase. Spejler
+// currentRepresentativeTier i scripts/lib/prices.mjs og currentPrice i
+// site/filter-logic.js. Viser aldrig billigste takst på tværs af kategorier
+// eller valutaer, så særpriser ikke skævvrider sammenligningen.
+const PRICE_PHASES = ["early", "standard", "late", "on_site"];
+function currentPriceTier(e) {
+  if (!e.prices || e.prices.status !== "published") return null;
+  const rep = (e.prices.tiers || []).find((t) => t.representative);
+  if (!rep) return null;
+  const today = isoOf(state.today);
+  const rank = (t) => (t.phase == null ? -1 : PRICE_PHASES.indexOf(t.phase));
+  const category = e.prices.tiers.filter(
+    (t) => t.kind === rep.kind && t.label === rep.label && t.currency === rep.currency);
+  const laterPhaseExpired = (t) => category.some(
+    (x) => rank(x) > rank(t) && x.deadline && x.deadline < today);
+  const live = category.filter((t) =>
+    t.deadline ? t.deadline >= today : !laterPhaseExpired(t));
+  const pool = live.length ? live : category;
+  return [...pool].sort((a, b) => live.length ? rank(a) - rank(b) : rank(b) - rank(a))[0];
+}
+
 // ---------- rækker ----------
 function row(e) {
   const s = state.series[e.series] || {};
@@ -140,11 +163,10 @@ function row(e) {
     } else if (note) dl.push([label, esc(note)]);
   }
   if (e.prices) {
-    const rep = (e.prices.tiers || []).find((t) => t.representative);
+    const cur = currentPriceTier(e);
     const srcLink = ` <a class="src" href="${esc(e.prices.source_url)}" rel="noopener">kilde</a>`;
-    if (e.prices.status === "published" && rep) {
-      const cheapest = Math.min(...e.prices.tiers.map((t) => t.amount));
-      dl.push(["Pris", `fra ${cheapest} ${esc(rep.currency)} (${esc(rep.label)} ${rep.amount} ${esc(rep.currency)}${rep.deadline ? ", frist " + fmtDate(rep.deadline) : ""}; ${e.prices.tiers.length} takster)${srcLink}`]);
+    if (e.prices.status === "published" && cur) {
+      dl.push(["Pris", `${cur.amount} ${esc(cur.currency)} (${esc(cur.label)}${cur.deadline ? ", frist " + fmtDate(cur.deadline) : ""}; ${e.prices.tiers.length} takster)${srcLink}`]);
     } else if (e.prices.status === "not_published") dl.push(["Pris", `Endnu ikke offentliggjort${srcLink}`]);
     else dl.push(["Pris", `Ikke bekræftet på arrangørens side${srcLink}`]);
   }
