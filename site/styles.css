@@ -39,20 +39,53 @@ h1 { font: 800 clamp(2rem, 5vw, 3.25rem)/1.05 var(--display); letter-spacing: -.
 .lede { margin: 0 0 1.5rem; max-width: 46rem; font-size: 1.125rem; }
 .lede strong { color: var(--urgent); }
 
-.strip-scroll { overflow-x: auto; background: var(--sheet); border: 1px solid var(--rule); border-radius: 6px; }
-.strip { position: relative; min-width: 56rem; padding: 0 0 1.6rem; }
-.months { display: grid; grid-template-columns: repeat(12, 1fr); border-bottom: 1px solid var(--rule); }
-.months span { padding: .5rem .5rem .4rem; font-size: .875rem; color: var(--ink-soft); border-left: 1px solid var(--rule); }
-.months span:first-child { border-left: 0; }
+.strip-bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin: 0 0 .5rem; }
+.strip-hint { margin: 0; font-size: .9375rem; color: var(--ink-soft); }
+.now { font: 700 .9375rem/1 var(--body); min-height: 2.25rem; padding: .35rem 1rem; border-radius: 4px; cursor: pointer;
+  border: 1px solid var(--marker); background: var(--sheet); color: var(--marker);
+  transition: background-color 150ms ease-out, color 150ms ease-out; }
+.now.away { background: var(--marker); color: #fff; }
+.now:active { transform: scale(.97); }
+
+.strip-scroll { overflow-x: auto; overscroll-behavior-x: contain; background: var(--sheet); border: 1px solid var(--rule);
+  border-radius: 6px; cursor: grab; scrollbar-width: thin; position: relative;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 1.5rem, #000 calc(100% - 1.5rem), transparent);
+  mask-image: linear-gradient(to right, transparent, #000 1.5rem, #000 calc(100% - 1.5rem), transparent); }
+.strip-scroll.dragging { cursor: grabbing; user-select: none; }
+.strip-scroll.dragging .bar { pointer-events: none; }
+/* Udfoldet: rammen går fra skærmkant til skærmkant; lærredet bliver liggende. */
+.board.engaged .strip-scroll { border-radius: 0; border-left: 0; border-right: 0; }
+.strip-scroll.opening { animation: strip-open 240ms cubic-bezier(.05, .7, .1, 1); }
+@keyframes strip-open {
+  from { clip-path: inset(0 var(--open-r, 0) 0 var(--open-l, 0) round 6px); }
+  to { clip-path: inset(0 0 0 0 round 0); }
+}
+.strip { position: relative; padding: 0 0 1.6rem; min-height: 100%; }
+.past-zone { position: absolute; left: 0; top: 0; bottom: 0;
+  background: repeating-linear-gradient(135deg, #f1f4f6 0 6px, #e9eef1 6px 7px); pointer-events: none; }
+.months { position: relative; height: 2.15rem; border-bottom: 1px solid var(--rule); }
+.months span { position: absolute; top: 0; bottom: 0; padding: .5rem .5rem .4rem; font-size: .875rem; color: var(--ink-soft);
+  border-left: 1px solid var(--rule); white-space: nowrap; overflow: hidden; }
 .months .jan { color: var(--ink); font-weight: 700; }
+.months .gone { color: #6b7884; }
 .lanes { position: relative; margin-top: .6rem; }
 .bar { position: absolute; height: 1.9rem; display: flex; align-items: center; padding: 0 .45rem; min-width: .5rem;
   background: var(--marker-tint); border-left: 3px solid var(--marker); color: var(--ink); font-size: .8125rem; font-weight: 700;
-  white-space: nowrap; text-decoration: none; border-radius: 0 3px 3px 0; }
-.bar:hover { background: #e3d6f2; }
-.bar.done { background: #e9edf0; border-left-color: #8796a3; color: var(--ink-soft); font-weight: 400; }
-.today { position: absolute; top: 2.4rem; bottom: 0; width: 0; border-left: 2px dashed var(--marker); pointer-events: none; }
-.today span { position: absolute; bottom: .1rem; left: .35rem; white-space: nowrap; font-size: .75rem; font-weight: 700; color: var(--marker); background: var(--sheet); padding: 0 .2rem; }
+  white-space: nowrap; text-decoration: none; border-radius: 0 3px 3px 0; transform-origin: 0 50%;
+  transition: transform 170ms cubic-bezier(.05, .7, .1, 1), box-shadow 170ms ease-out; }
+.bar.done { background: #e4e9ed; border-left-color: #8796a3; color: #55626e; font-weight: 400; }
+.bar.lift { z-index: 3; background: #e3d6f2;
+  box-shadow: 0 1px 2px rgb(24 34 46 / .10), 0 4px 10px rgb(24 34 46 / .10), 0 10px 24px rgb(24 34 46 / .06); }
+.bar.done.lift { background: #d9e0e5; }
+@media (hover: hover) and (pointer: fine) { .bar:hover { background: #e3d6f2; } .bar.done:hover { background: #d9e0e5; } }
+.bar:focus-visible { z-index: 3; }
+.today { position: absolute; top: 0; bottom: 0; width: 0; border-left: 2px solid var(--marker); pointer-events: none; z-index: 2; }
+.today span { position: absolute; bottom: .2rem; left: .35rem; white-space: nowrap; font-size: .75rem; font-weight: 700;
+  color: #fff; background: var(--marker); padding: .1rem .35rem; border-radius: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  .bar, .now { transition: none; }
+  .strip-scroll.opening { animation: none; }
+}
 .tick { position: absolute; width: 0; height: .55rem; border-left: 2px dashed var(--urgent); }
 
 /* ---------- værktøjer ---------- */
@@ -103,6 +136,8 @@ details[open] .chev { transform: rotate(90deg); }
 .past > summary h2 { display: inline-block; }
 .past > summary h2::after { content: "  vis"; font: 400 1rem var(--body); color: var(--drape); text-decoration: underline; }
 .past[open] > summary h2::after { content: "  skjul"; }
+:lang(en) .past > summary h2::after { content: "  show"; }
+:lang(en) .past[open] > summary h2::after { content: "  hide"; }
 .empty { padding: 1.5rem 0; color: var(--ink-soft); }
 
 .foot { margin-top: 3rem; border-top: 1px solid var(--rule); background: var(--sheet); color: var(--ink-soft); font-size: .9375rem; }
@@ -120,7 +155,8 @@ details[open] .chev { transform: rotate(90deg); }
 @media (prefers-reduced-motion: reduce) { .chev { transition: none; } }
 
 /* ---------- beta: konto, login, deltagelse, Min side ---------- */
-.account { margin-left: auto; display: flex; gap: .9rem; align-items: center; }
+.corner { margin-left: auto; display: flex; gap: .6rem; align-items: center; }
+.account { display: flex; gap: .9rem; align-items: center; }
 .account a { font-weight: 700; }
 .linklike { font: inherit; background: none; border: 0; padding: 0; color: var(--drape); text-decoration: underline; text-underline-offset: .18em; cursor: pointer; min-height: 1.5rem; }
 .btn.solid { background: var(--marker); color: #fff; }
@@ -172,3 +208,22 @@ fieldset.panel legend + * { clear: both; }
   padding: .7rem 1rem; border-radius: 6px; max-width: calc(100vw - 2rem); transition: transform .2s; z-index: 20; }
 .toast.show { transform: translateX(-50%) translateY(0); }
 @media (prefers-reduced-motion: reduce) { .toast { transition: none; } }
+
+/* ---------- sprogvælger: valgt flag i hjørnet, de andre folder sig ud ved hover, fokus eller tryk ---------- */
+.lang { position: relative; align-self: center; }
+.lang-current { display: grid; place-items: center; width: 2.75rem; height: 2.5rem; padding: 0; border: 1px solid transparent;
+  border-radius: 6px; background: none; cursor: pointer; }
+.lang-current:hover, .lang.open .lang-current { border-color: var(--rule); background: var(--paper); }
+.lang svg { display: block; width: 1.75rem; height: 1.25rem; border-radius: 2px; box-shadow: 0 0 0 1px rgb(24 34 46 / .18); }
+/* padding-top er en usynlig bro, så musen kan nå menuen uden at den lukker. */
+.lang-menu { position: absolute; right: 0; top: 100%; z-index: 15; list-style: none; margin: 0; padding: .35rem 0 0;
+  visibility: hidden; opacity: 0; transform: translateY(-.35rem);
+  transition: opacity 140ms ease-out, transform 140ms ease-out, visibility 0s linear 140ms; }
+.lang-menu li { background: var(--sheet); border: 1px solid var(--rule); border-radius: 6px; box-shadow: 0 6px 18px rgb(24 34 46 / .12); }
+.lang-menu li + li { margin-top: .25rem; }
+.lang-menu button { display: flex; align-items: center; gap: .55rem; min-height: 2.5rem; padding: .35rem .75rem; width: 100%;
+  font: inherit; font-size: .9375rem; color: var(--ink); background: none; border: 0; border-radius: 6px; cursor: pointer; white-space: nowrap; }
+.lang-menu button:hover { background: var(--marker-tint); }
+@media (hover: hover) { .lang:hover .lang-menu { visibility: visible; opacity: 1; transform: none; transition-delay: 0s; } }
+.lang.open .lang-menu { visibility: visible; opacity: 1; transform: none; transition-delay: 0s; }
+@media (prefers-reduced-motion: reduce) { .lang-menu { transition: none; } }
