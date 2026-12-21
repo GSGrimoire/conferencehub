@@ -46,5 +46,71 @@
     "edition_id": "eba-2027",
     "kind": "main",
     "mode": "html"
+  },
+  {
+    "url": "https://www.plasticsurgery.org/for-medical-professionals/education/events/symposia-calendar",
+    "series_id": "asps-the-meeting",
+    "kind": "series",
+    "mode": "html"
+  },
+  {
+    "url": "https://www.dspr.dk/Dspr/Meetings?showNationalMeetings=True",
+    "series_id": "dspr-foraarsmoede",
+    "kind": "series",
+    "mode": "html"
+  },
+  {
+    "url": "https://dspr.dk/Dspr/Messages",
+    "series_id": "dspr-efteraarsmoede",
+    "kind": "series",
+    "mode": "html"
+  },
+  {
+    "url": "https://www.euroburn.org/event/",
+    "series_id": "eba",
+    "kind": "series",
+    "mode": "html"
+  },
+  {
+    "url": "https://www.efsm-euromicro.com/congresses.php",
+    "series_id": "efsm",
+    "kind": "series",
+    "mode": "html"
+  },
+  {
+    "url": "https://espras.org/meeting-calendar/",
+    "series_id": "espras",
+    "kind": "series",
+    "mode": "html"
+  },
+  {
+    "url": "https://dsr.dk/faglige-selskaber/plastikkirurgiske-sygeplejersker/landskursus/",
+    "series_id": "fsp-landskursus",
+    "kind": "series",
+    "mode": "html"
+  },
+  {
+    "url": "https://www.ifso.com/world-congress/",
+    "series_id": "ifso",
+    "kind": "series",
+    "mode": "html"
+  },
+  {
+    "url": "https://londonbreastmeeting.com/live/en/page/home",
+    "series_id": "london-breast-meeting",
+    "kind": "series",
+    "mode": "html"
+  },
+  {
+    "url": "https://www.scaplascongress.org/",
+    "series_id": "scaplas",
+    "kind": "series",
+    "mode": "html"
+  },
+  {
+    "url": "https://www.lymphaticsurg.org/",
+    "series_id": "wsls",
+    "kind": "series",
+    "mode": "html"
   }
 ]
