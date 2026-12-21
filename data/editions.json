@@ -308,7 +308,7 @@
     "note": "Abstract max 300 ord. Accepterede abstracts giver reduceret deltagergebyr",
     "status": "confirmed",
     "source": "conference-calendar skill, sidst verificeret okt.–nov. 2026",
-    "last_verified_at": "2026-11-16"
+    "last_verified_at": "2026-12-21"
   },
   {
     "id": "barcelona-breast-meeting-2027",
@@ -330,7 +330,8 @@
     ],
     "note": "25 % rabat ved samtidig LBM-deltagelse",
     "status": "confirmed",
-    "source": "conference-calendar skill, sidst verificeret okt.–nov. 2026"
+    "source": "conference-calendar skill, sidst verificeret okt.–nov. 2026",
+    "last_verified_at": "2026-12-21"
   },
   {
     "id": "dusseldorf-breast-meeting-2027",
@@ -353,7 +354,7 @@
     "note": "Første udgave. Rekonstruktiv, onkologisk og æstetisk brystkirurgi. Abstract åbnede 19-10-2026, frist kl. 23.59 CET. Tilmelding: dusseldorf-breast-meeting.com/en/book",
     "status": "confirmed",
     "source": "conference-calendar skill, sidst verificeret okt.–nov. 2026",
-    "last_verified_at": "2026-11-27"
+    "last_verified_at": "2026-12-21"
   },
   {
     "id": "ibsw-2027",
@@ -376,7 +377,7 @@
     "note": "Hvert andet år. Fokus på minimalt invasiv og robotassisteret brystkirurgi",
     "status": "confirmed",
     "source": "conference-calendar skill, sidst verificeret okt.–nov. 2026",
-    "last_verified_at": "2026-11-16"
+    "last_verified_at": "2026-12-21"
   },
   {
     "id": "euraps-2027",
@@ -387,18 +388,23 @@
     "end": "2027-05-29",
     "venue": "Porto Antico di Genova, Genova, Italien",
     "abstract_deadline": null,
-    "early_bird_deadline": null,
+    "early_bird_deadline": "2027-03-21",
     "registration_deadline": null,
     "deadline_notes": {},
     "links": [
       {
         "label": "euraps.org – kommende møde",
         "url": "https://www.euraps.org/meetings/upcoming-meeting/"
+      },
+      {
+        "label": "euraps.org – registration fees",
+        "url": "https://www.euraps.org/meetings/upcoming-meeting/registration-fees/"
       }
     ],
     "note": "Streng abstractudvælgelse (ca. 1 af 4)",
     "status": "confirmed",
-    "source": "conference-calendar skill, sidst verificeret okt.–nov. 2026"
+    "source": "conference-calendar skill, sidst verificeret okt.–nov. 2026",
+    "last_verified_at": "2026-12-21"
   },
   {
     "id": "wsrm-2027",
@@ -421,7 +427,7 @@
     "note": "Hvert andet år",
     "status": "confirmed",
     "source": "conference-calendar skill, sidst verificeret okt.–nov. 2026",
-    "last_verified_at": "2026-11-16"
+    "last_verified_at": "2026-12-21"
   },
   {
     "id": "icoplast-2027",
@@ -439,12 +445,16 @@
       {
         "label": "icoplast.org – kongres",
         "url": "https://icoplast.org/congress/"
+      },
+      {
+        "label": "icoplast-dgpraec-2027.com – kongresside",
+        "url": "https://www.icoplast-dgpraec-2027.com/venue-travel/"
       }
     ],
     "note": "Vært: DGPRÄC. DSPR er ICOPLAST-medlem",
     "status": "confirmed",
     "source": "conference-calendar skill, sidst verificeret okt.–nov. 2026",
-    "last_verified_at": "2026-11-16"
+    "last_verified_at": "2026-12-21"
   },
   {
     "id": "eba-2027",
@@ -453,8 +463,8 @@
     "topic": "Forbrænding",
     "start": "2027-09-15",
     "end": "2027-09-18",
-    "venue": null,
-    "abstract_deadline": null,
+    "venue": "University of Antwerp",
+    "abstract_deadline": "2027-04-01",
     "early_bird_deadline": null,
     "registration_deadline": null,
     "deadline_notes": {},
@@ -462,11 +472,15 @@
       {
         "label": "euroburn.org – 22. kongres",
         "url": "https://www.euroburn.org/event/22nd-eba-congress/"
+      },
+      {
+        "label": "ebacongress.org – kongresside",
+        "url": "https://www.ebacongress.org/"
       }
     ],
-    "note": "Hvert andet år. Sted ikke annonceret. EMSB-kursus i Antwerpen 14-09-2027",
+    "note": "Hvert andet år. Antwerpen, Belgien. EMSB-kursus i Antwerpen 14-09-2027",
     "status": "confirmed",
     "source": "conference-calendar skill, sidst verificeret okt.–nov. 2026",
-    "last_verified_at": "2026-11-16"
+    "last_verified_at": "2026-12-21"
   }
 ]
