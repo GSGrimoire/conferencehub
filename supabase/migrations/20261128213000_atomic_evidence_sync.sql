@@ -16,6 +16,8 @@
 --   same generation, other commit, or the same
 --   commit with another generation            -> conflicting_catalogue_revision
 -- An error rolls back every write; the held revision and catalogue stay as they were.
+-- The conflicts are permanent, so they use PT409 (PostgREST answers HTTP 409). Never use
+-- 40001 here: it means "try again", and affected PostgREST versions then retry forever.
 
 -- Which source revision the database holds. Nobody but service_role can read or change it.
 CREATE TABLE IF NOT EXISTS public.catalogue_sync_state (
@@ -125,10 +127,10 @@ BEGIN
   IF FOUND THEN
     IF rev_sha = held.revision_sha THEN
       IF rev_generation <> held.revision_generation THEN
-        RAISE EXCEPTION 'conflicting_catalogue_revision' USING ERRCODE = '40001';
+        RAISE EXCEPTION 'conflicting_catalogue_revision' USING ERRCODE = 'PT409';
       END IF;
       IF digest <> held.payload_sha256 THEN
-        RAISE EXCEPTION 'conflicting_catalogue_payload' USING ERRCODE = '40001';
+        RAISE EXCEPTION 'conflicting_catalogue_payload' USING ERRCODE = 'PT409';
       END IF;
       -- Retry of the same commit (same run or a re-run): already held, nothing to write.
       RETURN 'unchanged';
@@ -138,7 +140,7 @@ BEGIN
     END IF;
     IF rev_generation = held.revision_generation THEN
       -- Two different commits with one generation cannot both be on a fast-forward main.
-      RAISE EXCEPTION 'conflicting_catalogue_revision' USING ERRCODE = '40001';
+      RAISE EXCEPTION 'conflicting_catalogue_revision' USING ERRCODE = 'PT409';
     END IF;
   END IF;
 
@@ -165,7 +167,9 @@ BEGIN
     links = excluded.links, note = excluded.note, status = excluded.status,
     last_verified_at = excluded.last_verified_at, updated_at = excluded.updated_at;
 
-  DELETE FROM public.evidence;
+  -- Every row, on purpose. Hosted Supabase loads safeupdate for API connections, which
+  -- rejects a DELETE without a WHERE clause, also inside a function.
+  DELETE FROM public.evidence WHERE true;
   INSERT INTO public.evidence (edition_id, field, value, source_url, quote, fetched_at)
   SELECT edition_id, field, value, source_url, quote, fetched_at::timestamptz
   FROM jsonb_to_recordset(evidence) AS row_data (

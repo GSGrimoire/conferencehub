@@ -229,6 +229,19 @@ test('rejected transactional replacement never issues compensating or table requ
   assert.deepEqual(paths, [RPC]);
 });
 
+test('a request that never answers is aborted and fails the run', async () => {
+  let signal;
+  // Like fetch: pending until the signal aborts. The guard timer fails a missing timeout.
+  const hanging = (url, options) => new Promise((resolve, reject) => {
+    signal = options.signal;
+    const guard = setTimeout(() => reject(new Error('no timeout')), 2000);
+    signal?.addEventListener('abort', () => { clearTimeout(guard); reject(signal.reason); });
+  });
+  await assert.rejects(runSync({ env, readJson: fixtureReader(), fetchImpl: hanging,
+    readRevision: () => revision, log: () => {}, timeoutMs: 20 }), { name: 'TimeoutError' });
+  assert.equal(signal.aborted, true);
+});
+
 test('overlapping runs each send their own revision; ordering is decided by the database', async () => {
   const submissions = [];
   const fetchImpl = async (url, options) => {
@@ -260,5 +273,22 @@ test('migration restricts execution, locks, and checks the generation under the 
   assert.ok(order > 0 && order < sql.search(/INSERT INTO public\.series/));
   // Ordering never uses the committer clock.
   assert.doesNotMatch(sql.replace(/--.*$/gm, ''), /committed_at|revision_time/);
-  assert.match(sql, /DELETE FROM public\.evidence;[\s\S]*INSERT INTO public\.evidence/i);
+  assert.match(sql, /DELETE FROM public\.evidence WHERE true;[\s\S]*INSERT INTO public\.evidence/i);
+});
+
+// Text checks only: PGlite and embedded-postgres load neither safeupdate nor PostgREST.
+test('migration suits hosted Supabase: qualified DELETE/UPDATE and no retryable error codes', () => {
+  const sql = readFileSync(new URL('../supabase/migrations/20261128213000_atomic_evidence_sync.sql', import.meta.url), 'utf8')
+    .replace(/--.*$/gm, '');
+  // safeupdate rejects any DELETE or UPDATE statement without a WHERE clause.
+  // Matched anywhere, not only at a statement start; GRANT and DO UPDATE SET are not writes.
+  const writes = sql.match(/\b(DELETE\s+FROM|UPDATE\s+(?!SET\b|ON\b))[^;]*/gi) ?? [];
+  assert.equal(writes.length, 1);
+  for (const statement of writes) assert.match(statement, /\sWHERE\s+\S/i);
+  // Class 40 (40001, 40P01) means "try again"; a conflict here is permanent.
+  assert.doesNotMatch(sql, /'40[0-9A-Z]{3}'|serialization_failure|deadlock_detected/i);
+  const conflicts = [...sql.matchAll(/RAISE EXCEPTION '(conflicting_\w+)' USING ERRCODE = '(\w{5})'/g)];
+  assert.deepEqual(conflicts.map((m) => [m[1], m[2]]), [['conflicting_catalogue_revision', 'PT409'],
+    ['conflicting_catalogue_payload', 'PT409'], ['conflicting_catalogue_revision', 'PT409']]);
+  assert.equal([...sql.matchAll(/conflicting_/g)].length, conflicts.length);
 });

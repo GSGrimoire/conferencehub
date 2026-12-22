@@ -21,6 +21,7 @@ const isCalendarDate = (value) => {
 const SOURCE_REF = 'refs/heads/main';
 const DATA_FILES = ['data/series.json', 'data/editions.json', 'data/evidence.json'];
 const MAX_GENERATION = 999_999_999_999_999; // Matches the migration's 15-digit bound.
+const REQUEST_TIMEOUT_MS = 60_000; // Well inside the 5-minute job limit in sync.yml.
 const git = (args) => execFileSync('git', args, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
 
 // The commit the data files were read from, and its generation: the number of commits
@@ -111,7 +112,7 @@ export async function runSync({
   env = process.env, fetchImpl = fetch,
   readJson = (path) => JSON.parse(readFileSync(path, 'utf8')),
   readRevision = () => readGitRevision(),
-  log = console.log,
+  log = console.log, timeoutMs = REQUEST_TIMEOUT_MS,
 } = {}) {
   const url = env.SUPABASE_URL?.replace(/\/$/, '');
   const key = env.SUPABASE_SECRET_KEY;
@@ -158,9 +159,12 @@ export async function runSync({
   // evidence are replaced together, or not at all. Older revisions are refused there.
   // The payload depends only on the commit (the database sets updated_at), so a retry of
   // the same commit sends the same payload and the database answers 'unchanged'.
+  // A timeout fails the run without saying whether the database committed; running the
+  // same commit again is safe for the same reason.
   const response = await fetchImpl(`${url}/rest/v1/rpc/sync_catalogue_snapshot`, {
     method: 'POST', headers,
     body: JSON.stringify({ revision, series, editions, evidence }),
+    signal: AbortSignal.timeout(timeoutMs),
   });
   // Never reflect untrusted provider errors, which could include request data.
   if (!response.ok) throw new Error(`Supabase synchronization rejected: HTTP ${response.status}`);
