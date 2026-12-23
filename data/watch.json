@@ -118,5 +118,11 @@
     "series_id": "sos-symposium",
     "kind": "series",
     "mode": "html"
+  },
+  {
+    "url": "https://www.sos-live-symposium.com/",
+    "edition_id": "sos-symposium-2027",
+    "kind": "main",
+    "mode": "html"
   }
 ]

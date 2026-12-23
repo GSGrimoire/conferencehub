@@ -14,5 +14,40 @@
       "reason": "ændrer en eksisterende værdi",
       "created": "2026-11-16"
     }
+  },
+  {
+    "id": "da04172c69",
+    "decision": "approved",
+    "date": "2026-12-23",
+    "item": {
+      "id": "da04172c69",
+      "type": "new_edition",
+      "edition": {
+        "id": "sos-symposium-2027",
+        "series": "sos-symposium",
+        "name": "SOS Symposium 2027",
+        "topic": "Plastik",
+        "start": "2027-12-03",
+        "end": "2027-12-04",
+        "venue": "Andaz Munich Schwabinger Tor, München, Tyskland",
+        "abstract_deadline": null,
+        "early_bird_deadline": null,
+        "registration_deadline": null,
+        "deadline_notes": {},
+        "links": [
+          {
+            "label": "sos-live-symposium.com",
+            "url": "https://www.sos-live-symposium.com/"
+          }
+        ],
+        "note": "Komplikationer og korrektionskirurgi efter æstetisk kirurgi. Dag 1: live-kirurgi, dag 2: foredrag",
+        "status": "confirmed",
+        "source": "sos-live-symposium.com, verificeret 23. dec. 2026"
+      },
+      "url": "https://www.sos-live-symposium.com/",
+      "quote": "3–4 December 2027 · Munich, Germany",
+      "check": "citat og startdato bekræftet",
+      "created": "2026-12-23"
+    }
   }
 ]
