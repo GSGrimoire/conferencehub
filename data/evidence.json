@@ -110,5 +110,21 @@
     "source_url": "https://dusseldorf-breast-meeting.com/en/book",
     "quote": "Early registration until January 15, 2027",
     "fetched_at": "2026-11-16"
+  },
+  {
+    "edition_id": "sos-symposium-2027",
+    "field": "start",
+    "value": "2027-12-03",
+    "source_url": "https://www.sos-live-symposium.com/",
+    "quote": "3–4 December 2027 · Munich, Germany",
+    "fetched_at": "2026-12-23"
+  },
+  {
+    "edition_id": "sos-symposium-2027",
+    "field": "end",
+    "value": "2027-12-04",
+    "source_url": "https://www.sos-live-symposium.com/",
+    "quote": "3–4 December 2027 · Munich, Germany",
+    "fetched_at": "2026-12-23"
   }
 ]

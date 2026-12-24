@@ -112,5 +112,17 @@
     "series_id": "wsls",
     "kind": "series",
     "mode": "html"
+  },
+  {
+    "url": "https://www.bb-mc.com/eventkalender/?s=SOS+Symposium",
+    "series_id": "sos-symposium",
+    "kind": "series",
+    "mode": "html"
+  },
+  {
+    "url": "https://www.sos-live-symposium.com/",
+    "edition_id": "sos-symposium-2027",
+    "kind": "main",
+    "mode": "html"
   }
 ]

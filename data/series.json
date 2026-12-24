@@ -80,6 +80,11 @@
     "short_name": "SCAPLAS"
   },
   {
+    "id": "sos-symposium",
+    "name": "SOS Symposium – Salvage Procedures after Pitfalls in Aesthetic Surgery",
+    "short_name": "SOS"
+  },
+  {
     "id": "wsls",
     "name": "World Symposium for Lymphedema Surgery",
     "short_name": "WSLS"
