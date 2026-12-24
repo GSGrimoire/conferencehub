@@ -86,6 +86,14 @@ Alle regler håndhæves i databasen med rækkesikkerhed (RLS), ikke kun på side
 | Supabase-synkronisering | Venter på GitHub Actions-minutter (1. dec.); siden læser data direkte fra repo'et og påvirkes ikke |
 | Supabase-aktivitet | Skrivebeskyttet læseprøve bestået. Automatisk redaktørkøreplan afventer godkendelse |
 
+## Issue #10: atomisk synkronisering af kildebeviser (28. november)
+
+- Kandidat på `chatgpt/atomic-evidence-sync-20261128` fra `test`; koden er endnu ikke flettet eller udgivet. Skriveomfang: `scripts/sync.mjs`, ny migration, `tests/sync.test.mjs` og denne plan.
+- `scripts/sync.mjs` afviser manglende, tomme og ugyldige `data/evidence.json` før første netværksskrivning. Både serier, udgaver og beviser læses før skrivning. Bevislisten erstattes gennem ét `replace_evidence_snapshot`-kald i stedet for DELETE efterfulgt af POST.
+- Migrationen bruger `SECURITY INVOKER`, giver kun `service_role` ret til at kalde funktionen og holder en transaktionslåst erstatning. Ingen rigtige beviser, nøgler eller brugerkonti er ændret.
+- Implementørens lokale Node 22-syntetiske kontroller: 9/9 bestået (`node --test tests/sync.test.mjs`). Testene bekræfter request-kontrakten, afvisning før netværkskald og sikker håndtering af fejl og overlap i kald. De **er ikke en rigtig PostgreSQL-transaktions- eller samtidighedstest**.
+- **BLOKERET for integration og udgivelse:** Separat Full review af database- og synkroniseringsstien, derefter isoleret PostgreSQL/PGlite-test af rollback, samtidige transaktioner og rolleprivilegier på den endelige commit; øvrige krævede checks. Migrationen må ikke anvendes på Supabase før denne kontrol og en særskilt godkendt udgivelse. GitHub Actions er ikke startet, og Cloudflare er ikke udgivet.
+
 ## Udgivelsesstatus
 
 - Kontrol 27. november: Produktionen leverer `main` ved `3def461`. Den seneste aktive Cloudflare-udgivelse er fra 16. november. Den eneste fundne Cloudflare-udløser for denne Worker bygger en preview af mail-login-grenen. Kontrollér og verificér en særskilt produktionsudgivelse i Cloudflare efter en godkendt integration.
